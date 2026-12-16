@@ -34,6 +34,22 @@ jobs:
           rm -rf overlay
           # Only the synthetic initialization SQL must be readable by the MySQL container user.
           chmod 0644 init.sql
+          # Repair synthetic fixture provenance and parse Cache-Control as a directive list.
+          # The verified application source and archive are unchanged.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("seed.php")
+          s = p.read_text()
+          old = "'schema'=>3,'collection'=>'natale'"
+          assert s.count(old) == 1
+          p.write_text(s.replace(old, "'schema'=>3,'collection'=>'natale','search_keyword'=>'Natale'"))
+          p = Path("test-http.php")
+          s = p.read_text()
+          old = "stripos($b[2],'Cache-Control: no-store')!==false"
+          assert s.count(old) == 1 and s.count("function req(") == 1
+          helper = 'function hasNoStore(string $headers): bool {foreach(explode("\\n",$headers) as $h){if(stripos($h,"Cache-Control:")!==0)continue;foreach(explode(",",substr($h,14)) as $directive){if(strcasecmp(trim($directive),"no-store")===0)return true;}}return false;}\n'
+          p.write_text(s.replace("function req(", helper+"function req(", 1).replace(old,"hasNoStore($b[2])"))
+          PY
       - name: Execute full original PHP rendering in isolated MySQL fixture
         shell: bash
         run: |
