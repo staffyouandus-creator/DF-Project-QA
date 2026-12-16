@@ -1,0 +1,73 @@
+name: DealFinder v3.7.31 - complete HTML acceptance
+on:
+  push:
+    branches: [main]
+    paths: ['df-v3731-html-lab.tar.gz.gpg']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  html:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Verify and decrypt source-only lab in temporary runner
+        env:
+          DF_QA_LAB_KEY: ${{ secrets.DF_QA_LAB_KEY }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          test -n "$DF_QA_LAB_KEY" || { echo "Missing repository secret DF_QA_LAB_KEY"; exit 1; }
+          echo "70cc9a1b3fc5daf0949a08cd22eedcb810dd0bf57b735376f1dafc794f1aee6f  df-v3731-html-lab.tar.gz.gpg" | sha256sum -c -
+          mkdir -p "$RUNNER_TEMP/df-html"
+          printf '%s\n' "$DF_QA_LAB_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --decrypt df-v3731-html-lab.tar.gz.gpg > "$RUNNER_TEMP/df-html.tgz" 2>/dev/null
+          echo "a2831804b5c8c9964ebe6ebf5a67430f29487a331da4837f3034cb889dc05cb1  $RUNNER_TEMP/df-html.tgz" | sha256sum -c -
+          tar xzf "$RUNNER_TEMP/df-html.tgz" -C "$RUNNER_TEMP/df-html" --no-same-owner
+          rm "$RUNNER_TEMP/df-html.tgz"
+          cd "$RUNNER_TEMP/df-html"
+          cp -a generated/base generated/candidate
+          cp -a overlay/. generated/candidate/
+          rm -rf overlay
+      - name: Execute full original PHP rendering in isolated MySQL fixture
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          cd "$RUNNER_TEMP/df-html"
+          trap 'docker compose -p df3731htmlqa down -v --remove-orphans >> "$RUNNER_TEMP/df-html.log" 2>&1 || true' EXIT
+          rc=0
+          docker compose -p df3731htmlqa up --build --abort-on-container-exit --exit-code-from qa > "$RUNNER_TEMP/df-html.log" 2>&1 || rc=$?
+          grep -E '^qa-[0-9]+[[:space:]]*\| TOTAL [0-9]+; FAILURES [0-9]+[[:space:]]*$' "$RUNNER_TEMP/df-html.log" | tail -1 || true
+          test "$rc" -eq 0
+          grep -Eq '^qa-[0-9]+[[:space:]]*\| TOTAL [0-9]+; FAILURES 0[[:space:]]*$' "$RUNNER_TEMP/df-html.log"
+      - name: Encrypt diagnostic logs (no plaintext artifact)
+        if: always()
+        shell: bash
+        env:
+          DF_QA_LAB_KEY: ${{ secrets.DF_QA_LAB_KEY }}
+        run: |
+          set -euo pipefail
+          umask 077
+          if [ -f "$RUNNER_TEMP/df-html.log" ] && [ -n "$DF_QA_LAB_KEY" ]; then
+            mkdir -p "$RUNNER_TEMP/df-diagnostics"
+            cp "$RUNNER_TEMP/df-html.log" "$RUNNER_TEMP/df-diagnostics/"
+            for mode in base candidate; do
+              f="$RUNNER_TEMP/df-html/generated/$mode-http.log"
+              if [ -f "$f" ]; then cp "$f" "$RUNNER_TEMP/df-diagnostics/"; fi
+            done
+            tar czf "$RUNNER_TEMP/df-diagnostics.tgz" -C "$RUNNER_TEMP/df-diagnostics" .
+            printf '%s\n' "$DF_QA_LAB_KEY" | gpg --batch --yes --pinentry-mode loopback --passphrase-fd 0 --symmetric --cipher-algo AES256 --s2k-digest-algo SHA512 --s2k-mode 3 --compress-algo none --output "$RUNNER_TEMP/df-diagnostics.tgz.gpg" "$RUNNER_TEMP/df-diagnostics.tgz" 2>/dev/null
+          fi
+          rm -rf "$RUNNER_TEMP/df-html" "$RUNNER_TEMP/df-html.tgz" "$RUNNER_TEMP/df-html.log" "$RUNNER_TEMP/df-diagnostics" "$RUNNER_TEMP/df-diagnostics.tgz"
+      - name: Preserve encrypted diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: df-v3731-html-encrypted-diagnostics
+          path: ${{ runner.temp }}/df-diagnostics.tgz.gpg
+          if-no-files-found: warn
+          retention-days: 7
