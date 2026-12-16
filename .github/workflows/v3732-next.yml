@@ -1,0 +1,52 @@
+name: DealFinder v3.7.32 - Next frontend
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3732-next.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  next:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: 3bef31219022667919e3e1ae1fb6d4afc74e32f7
+          path: development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source archive
+        run: |
+          set -euo pipefail
+          mkdir source
+          base64 -d development/replatform/v3.7.32/source.tar.gz.b64 > source.tgz
+          echo '25887d051fe1bb775afdc0b113c5aa8be2ea5e28c73cc95a6d841efa904b92d4  source.tgz' | sha256sum -c -
+          tar xzf source.tgz -C source --no-same-owner
+      - name: Install pinned dependencies
+        working-directory: source
+        run: npm ci
+      - name: Dependency audit
+        working-directory: source
+        run: npm audit --audit-level=high
+      - name: Contract tests, Next build and strict typecheck
+        working-directory: source
+        run: |
+          npm run test:contract
+          npm run build
+          npm run typecheck
+      - name: Chromium browser acceptance with synthetic API responses
+        working-directory: source
+        run: |
+          npx playwright install --with-deps chromium
+          npm run test:e2e
+      - name: Preserve static frontend
+        uses: actions/upload-artifact@v4
+        with:
+          name: df-v3732-next-static
+          path: source/out/
+          retention-days: 30
