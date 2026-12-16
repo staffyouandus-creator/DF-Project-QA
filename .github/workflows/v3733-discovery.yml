@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: staffyouandus-creator/dealfinder-next
-          ref: edaee9929d0199155c6e631176f594b8a006a59c
+          ref: 933bf221e06c8c69783b9d6fd423128d856d8311
           path: development
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -28,7 +28,7 @@ jobs:
           echo '25887d051fe1bb775afdc0b113c5aa8be2ea5e28c73cc95a6d841efa904b92d4  source.tgz' | sha256sum -c -
           tar xzf source.tgz -C source --no-same-owner
           base64 -d development/replatform/v3.7.33/discovery-source.tar.gz.b64 > discovery.tgz
-          echo '3c48cf2e346be196f119af94008a221070a3e075c86c7698fa9c6d09a61d4b76  discovery.tgz' | sha256sum -c -
+          echo 'cd316b0060687ee60b6154a35fe7f92042b2508333c34dd6117243a0e32eb47e  discovery.tgz' | sha256sum -c -
           tar xzf discovery.tgz -C source --no-same-owner
       - name: Build React discovery asset using Next toolchain
         working-directory: source
