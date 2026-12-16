@@ -14,7 +14,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           repository: staffyouandus-creator/dealfinder-next
-          ref: 933bf221e06c8c69783b9d6fd423128d856d8311
+          ref: c71cb213ecd45d72bb086479456c911407263516
           path: development
           persist-credentials: false
       - uses: actions/setup-node@v4
@@ -30,10 +30,12 @@ jobs:
           base64 -d development/replatform/v3.7.33/discovery-source.tar.gz.b64 > discovery.tgz
           echo 'cd316b0060687ee60b6154a35fe7f92042b2508333c34dd6117243a0e32eb47e  discovery.tgz' | sha256sum -c -
           tar xzf discovery.tgz -C source --no-same-owner
-      - name: Build React discovery asset using Next toolchain
+          cp development/replatform/v3.7.33/build-discovery.cjs source/build-discovery.cjs
+      - name: Build standalone React discovery asset
         working-directory: source
         run: |
           npm ci
+          npm install --save-dev --save-exact esbuild@0.25.12
           npm audit --audit-level=high
           node build-discovery.cjs
       - name: Chromium parity and fallback
@@ -41,6 +43,9 @@ jobs:
         run: |
           npx playwright install --with-deps chromium
           node test-discovery.mjs
+      - name: Preserve build dependency lock
+        working-directory: source
+        run: cp package-lock.json discovery-out/build-package-lock.json
       - uses: actions/upload-artifact@v4
         with:
           name: df-v3733-discovery-runtime
