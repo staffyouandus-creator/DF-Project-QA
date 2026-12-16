@@ -1,0 +1,48 @@
+name: DealFinder v3.7.33 - discovery DOM parity
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3733-discovery.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: edaee9929d0199155c6e631176f594b8a006a59c
+          path: development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source archives
+        run: |
+          set -euo pipefail
+          mkdir source
+          base64 -d development/replatform/v3.7.32/source.tar.gz.b64 > source.tgz
+          echo '25887d051fe1bb775afdc0b113c5aa8be2ea5e28c73cc95a6d841efa904b92d4  source.tgz' | sha256sum -c -
+          tar xzf source.tgz -C source --no-same-owner
+          base64 -d development/replatform/v3.7.33/discovery-source.tar.gz.b64 > discovery.tgz
+          echo '3c48cf2e346be196f119af94008a221070a3e075c86c7698fa9c6d09a61d4b76  discovery.tgz' | sha256sum -c -
+          tar xzf discovery.tgz -C source --no-same-owner
+      - name: Build React discovery asset using Next toolchain
+        working-directory: source
+        run: |
+          npm ci
+          npm audit --audit-level=high
+          node build-discovery.cjs
+      - name: Chromium parity and fallback
+        working-directory: source
+        run: |
+          npx playwright install --with-deps chromium
+          node test-discovery.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: df-v3733-discovery-runtime
+          path: source/discovery-out/
+          retention-days: 30
