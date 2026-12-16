@@ -1,0 +1,163 @@
+name: v3.7.35 Next.js collection index synthetic QA
+on:
+  push:
+    branches: ['qa/v3.7.35-collection-index']
+permissions:
+  contents: read
+jobs:
+  next-collection-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Create isolated synthetic Next app
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/collezioni/'[variant]' tools
+          cat > package.json <<'EOF'
+          {"private":true,"scripts":{"build":"next build","typecheck":"tsc --noEmit"},"dependencies":{"next":"16.5.1","react":"19.2.1","react-dom":"19.2.1"},"devDependencies":{"@types/node":"22.15.30","@types/react":"19.1.8","typescript":"5.9.3"}}
+          EOF
+          cat > next.config.mjs <<'EOF'
+          export default {output:'export',trailingSlash:true,images:{unoptimized:true},poweredByHeader:false};
+          EOF
+          cat > tsconfig.json <<'EOF'
+          {"compilerOptions":{"target":"ES2022","lib":["dom","dom.iterable","es2022"],"strict":true,"noEmit":true,"esModuleInterop":true,"module":"esnext","moduleResolution":"bundler","jsx":"react-jsx","resolveJsonModule":true,"isolatedModules":true,"skipLibCheck":true,"plugins":[{"name":"next"}]},"include":["next-env.d.ts","app/**/*.tsx",".next/types/**/*.ts"],"exclude":["node_modules"]}
+          EOF
+          cat > app/layout.tsx <<'EOF'
+          import type {ReactNode} from 'react';
+          export default function Layout({children}:{children:ReactNode}){return <html lang="it"><body>{children}</body></html>}
+          EOF
+          cat > app/page.tsx <<'EOF'
+          export default function Page(){return null}
+          EOF
+          cat > app/collezioni/'[variant]'/page.tsx <<'EOF'
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {notFound} from 'next/navigation';
+          type Link={href:string;image:string;label:string;description:string};
+          type Group={label:string;intro:string;links:Link[]};
+          type Entry={key:string;model:Group[];legacyHtml:string};
+          const rows:Entry[]=JSON.parse(readFileSync(join(process.cwd(),'models-collections.json'),'utf8'));
+          export const dynamicParams=false;
+          export function generateStaticParams(){return rows.map(({key})=>({variant:key}));}
+          export default async function Page({params}:{params:Promise<{variant:string}>}){
+           const {variant}=await params;const row=rows.find(x=>x.key===variant);if(!row)notFound();
+           return <><template id="df-next-v3735-begin"/><template id="df-next-v3735-hero"/>
+            <div className="df-collection-index">{row.model.map((g,i)=><section key={i} className="df-collection-index-group">
+             <header className="section-header df-portal-section-header df-catalog-group-heading motion-item is-visible"><span className="section-kicker">COLLEZIONI</span><h2>{g.label}</h2><span className="colored-line" aria-hidden="true"/><p className="section-description">{g.intro}</p></header>
+             <div className="df-collection-index-links">{g.links.map((l,j)=><a key={j} className="df-collection-photo-card" href={l.href}><img className="df-collection-thumb" src={l.image} alt="" loading="lazy" decoding="async"/><span className="df-collection-photo-copy"><strong>{l.label}</strong><small>{l.description}</small></span></a>)}</div>
+            </section>)}</div><template id="df-next-v3735-advice"/><template id="df-next-v3735-note"/><template id="df-next-v3735-bottom"/><template id="df-next-v3735-end"/></>;
+          }
+          EOF
+          cat > tools/make-fixtures.mjs <<'EOF'
+          import fs from 'node:fs';
+          import crypto from 'node:crypto';
+          const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+          const markets=['IT','DE','FR','ES','UK','NL','PL'];const rows=[];
+          for(const market of markets){
+           const model=[];
+           for(let gi=0;gi<4;gi++){
+            const links=[];
+            for(let li=0;li<7;li++){
+             const slug=market.toLowerCase()+'-g'+gi+'-c'+li;
+             links.push({href:'/collezioni/'+slug+'/',image:'/assets/img/'+slug+'.webp',label:'Collection '+market+' '+slug,description:'Description '+market+' '+slug});
+            }
+            model.push({label:'Group '+market+' '+gi,intro:'Intro '+market+' '+gi,links});
+           }
+           let legacy='<div class="df-collection-index">';
+           for(const group of model){
+            legacy+='<section class="df-collection-index-group"><header class="section-header df-portal-section-header df-catalog-group-heading motion-item is-visible"><span class="section-kicker">COLLEZIONI</span><h2>'+esc(group.label)+'</h2><span class="colored-line" aria-hidden="true"></span><p class="section-description">'+esc(group.intro)+'</p></header><div class="df-collection-index-links">';
+            for(const link of group.links)legacy+='<a class="df-collection-photo-card" href="'+esc(link.href)+'"><img class="df-collection-thumb" src="'+esc(link.image)+'" alt="" loading="lazy" decoding="async"><span class="df-collection-photo-copy"><strong>'+esc(link.label)+'</strong><small>'+esc(link.description)+'</small></span></a>';
+            legacy+='</div></section>';
+           }
+           legacy+='</div>';
+           const key=crypto.createHash('sha256').update(JSON.stringify(model)).digest('hex');
+           rows.push({key,model,legacyHtml:legacy});
+          }
+          fs.writeFileSync('models-collections.json',JSON.stringify(rows));
+          
+          EOF
+          cat > tools/compile-collections.py <<'EOF'
+          #!/usr/bin/env python3
+          import argparse,hashlib,json,pathlib,re
+          from html.parser import HTMLParser
+          H=lambda x:hashlib.sha256(x).hexdigest()
+          VOID={'img','area','base','br','col','embed','hr','input','link','meta','param','source','track','wbr'}
+          class Tokens(HTMLParser):
+           def __init__(self,s):super().__init__(convert_charrefs=True);self.tokens=[];self.feed(s);self.close()
+           def handle_starttag(self,t,a):
+            if len(dict(a))!=len(a):raise ValueError('duplicate attribute')
+            self.tokens.append(('start',t,tuple(sorted(a))))
+           def handle_startendtag(self,t,a):
+            self.handle_starttag(t,a)
+            if t not in VOID:self.handle_endtag(t)
+           def handle_endtag(self,t):
+            if t not in VOID:self.tokens.append(('end',t))
+           def handle_data(self,d):
+            if d:
+             if self.tokens and self.tokens[-1][0]=='text':self.tokens[-1]=('text',self.tokens[-1][1]+d)
+             else:self.tokens.append(('text',d))
+          def marker(x):return '<template id="df-next-v3735-'+x+'"></template>'
+          def compile_bundle(models,out,dest):
+           rows=json.loads(models.read_text());seen=set();fragments={}
+           if not isinstance(rows,list) or len(rows)!=7:raise ValueError('seven models required')
+           for row in rows:
+            key=row['key'];model=row['model'];legacy=row['legacyHtml']
+            if not re.fullmatch('[a-f0-9]{64}',key) or key in seen:raise ValueError('key')
+            seen.add(key)
+            if H(json.dumps(model,ensure_ascii=False,separators=(',',':')).encode())!=key:raise ValueError('model digest')
+            if len(model)!=4:raise ValueError('four groups required')
+            count=0
+            for group in model:
+             if set(group)!={'label','intro','links'} or len(group['links'])!=7:raise ValueError('group schema')
+             for link in group['links']:
+              if set(link)!={'href','image','label','description'}:raise ValueError('link schema')
+              if not re.fullmatch(r'/collezioni/[a-z0-9-]+/',link['href']):raise ValueError('href')
+              if not re.fullmatch(r'/assets/[A-Za-z0-9_./%-]+',link['image']):raise ValueError('image')
+              count+=1
+            if count!=28:raise ValueError('28 links required')
+            doc=(out/'collezioni'/key/'index.html').read_text()
+            begin,end=marker('begin'),marker('end')
+            if doc.count(begin)!=1 or doc.count(end)!=1:raise ValueError('boundaries')
+            fragment=doc.split(begin,1)[1].split(end,1)[0]
+            expected=marker('hero')+legacy+marker('advice')+marker('note')+marker('bottom')
+            if Tokens(fragment).tokens!=Tokens(expected).tokens:raise ValueError('DOM parity')
+            if '<script' in fragment.lower() or len(fragment.encode())>262144:raise ValueError('unsafe export')
+            fragments[key]={'html':fragment,'sha256':H(fragment.encode())}
+           raw=json.dumps({'schema':1,'renderer':'next-static-collection-index-v3735','fragments':fragments},ensure_ascii=False,separators=(',',':')).encode()
+           dest.mkdir(parents=True,exist_ok=True)
+           (dest/'next-collection-index-v1.json').write_bytes(raw)
+           (dest/'next-collection-index-v1.sha256').write_text(H(raw)+'\n')
+           print('PASS: 7 synthetic locale/market routes, DOM parity')
+          if __name__=='__main__':
+           p=argparse.ArgumentParser();p.add_argument('models',type=pathlib.Path);p.add_argument('out',type=pathlib.Path);p.add_argument('dest',type=pathlib.Path);a=p.parse_args();compile_bundle(a.models,a.out,a.dest)
+          
+          EOF
+          npm install --no-audit --no-fund
+          node tools/make-fixtures.mjs
+      - name: Typecheck and static export
+        run: |
+          npm run typecheck
+          npm run build
+          python tools/compile-collections.py models-collections.json out synthetic-data
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('synthetic-data/next-collection-index-v1.json')
+          d=json.loads(p.read_text())
+          assert len(d['fragments'])==7
+          print('PASS: 7 static collection route variants; synthetic only')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3735-synthetic-collection-export
+          path: |
+            out/
+            synthetic-data/
+          retention-days: 7
