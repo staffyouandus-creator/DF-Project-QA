@@ -2,7 +2,7 @@ name: DealFinder v3.7.31 - complete HTML acceptance
 on:
   push:
     branches: [main]
-    paths: ['df-v3731-html-lab.tar.gz.gpg']
+    paths: ['df-v3731-html-lab.tar.gz.gpg', '.github/workflows/v3731-html-acceptance.yml']
   workflow_dispatch:
 permissions:
   contents: read
@@ -32,6 +32,8 @@ jobs:
           cp -a generated/base generated/candidate
           cp -a overlay/. generated/candidate/
           rm -rf overlay
+          # Only the synthetic initialization SQL must be readable by the MySQL container user.
+          chmod 0644 init.sql
       - name: Execute full original PHP rendering in isolated MySQL fixture
         shell: bash
         run: |
