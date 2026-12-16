@@ -34,9 +34,9 @@ jobs:
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/df-captures" "$RUNNER_TEMP/df-next"
-          base64 -d qa/v3.7.36-real-dom/captures/php-reference-captures.tar.gz.b64 \
-            > "$RUNNER_TEMP/php-reference-captures.tar.gz"
-          tar -xzf "$RUNNER_TEMP/php-reference-captures.tar.gz" -C "$RUNNER_TEMP/df-captures"
+          cat qa/v3.7.36-real-dom/captures/part-*.txt | base64 -d > "$RUNNER_TEMP/php-reference-captures.tar.zst"
+          zstd -d "$RUNNER_TEMP/php-reference-captures.tar.zst" -o "$RUNNER_TEMP/php-reference-captures.tar"
+          tar -xf "$RUNNER_TEMP/php-reference-captures.tar" -C "$RUNNER_TEMP/df-captures"
           test "$(find "$RUNNER_TEMP/df-captures" -name 'models-*.json' | wc -l)" -eq 7
           python qa/v3.7.36-real-dom/NEXT/tools/capture-to-models.py \
             "$RUNNER_TEMP/df-captures" "$RUNNER_TEMP/models-collection-details.json"
