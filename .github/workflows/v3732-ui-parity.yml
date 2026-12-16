@@ -1,0 +1,48 @@
+name: DealFinder v3.7.32 - unchanged UI component
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3732-ui-parity.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  parity:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: 888264440a56743ec333528672641981bcf3ea6a
+          path: development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Verify source and fixture
+        run: |
+          set -euo pipefail
+          mkdir source
+          base64 -d development/replatform/v3.7.32/source.tar.gz.b64 > source.tgz
+          echo '25887d051fe1bb775afdc0b113c5aa8be2ea5e28c73cc95a6d841efa904b92d4  source.tgz' | sha256sum -c -
+          tar xzf source.tgz -C source --no-same-owner
+          base64 -d development/replatform/v3.7.32/home-category-parity.json.gz.b64 > fixture.gz
+          echo '5fa635a6c61eeed7357e54cb5a56c05fbc8f29a46504186dfe15fd5cb3c31f56  fixture.gz' | sha256sum -c -
+          python3 - <<'PY'
+          import gzip, json, pathlib
+          p=json.loads(gzip.decompress(pathlib.Path("fixture.gz").read_bytes()))
+          pathlib.Path("source/home-category-fixture.json").write_text(json.dumps(p["fixture"],ensure_ascii=False),encoding="utf-8")
+          pathlib.Path("source/build-fragment.mjs").write_text(p["build"],encoding="utf-8")
+          PY
+      - name: Install pinned Next and React dependencies
+        working-directory: source
+        run: npm ci
+      - name: Build React category component and assert exact legacy markup
+        working-directory: source
+        run: node build-fragment.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: df-v3732-home-category-parity
+          path: source/home-category-grid-v1.json
+          retention-days: 30
