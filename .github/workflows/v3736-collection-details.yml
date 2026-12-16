@@ -1,0 +1,65 @@
+name: v3.7.36 Next.js collection detail synthetic QA
+on:
+  push:
+    branches: ['qa/v3.7.36-collection-details']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  collection-detail-static-export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Assemble isolated synthetic Next app
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p app/collezioni/'[variant]'/'[slug]' tools
+          cp qa/v3.7.36/app/collezioni/'[variant]'/'[slug]'/page.tsx app/collezioni/'[variant]'/'[slug]'/page.tsx
+          cp qa/v3.7.36/tools/compile-collection-details.py tools/
+          cp qa/v3.7.36/tools/make-fixtures.mjs tools/
+          cat > package.json <<'EOF'
+          {"private":true,"scripts":{"build":"next build","typecheck":"tsc --noEmit"},"dependencies":{"next":"16.5.1","react":"19.2.1","react-dom":"19.2.1"},"devDependencies":{"@types/node":"22.15.30","@types/react":"19.1.8","typescript":"5.9.3"}}
+          EOF
+          cat > next.config.mjs <<'EOF'
+          export default {output:'export',trailingSlash:true,images:{unoptimized:true},poweredByHeader:false};
+          EOF
+          cat > tsconfig.json <<'EOF'
+          {"compilerOptions":{"target":"ES2022","lib":["dom","dom.iterable","es2022"],"strict":true,"noEmit":true,"esModuleInterop":true,"module":"esnext","moduleResolution":"bundler","jsx":"react-jsx","resolveJsonModule":true,"isolatedModules":true,"skipLibCheck":true,"plugins":[{"name":"next"}]},"include":["next-env.d.ts","app/**/*.tsx",".next/types/**/*.ts"],"exclude":["node_modules"]}
+          EOF
+          cat > app/layout.tsx <<'EOF'
+          import type {ReactNode} from 'react';
+          export default function Layout({children}:{children:ReactNode}){return <html lang="it"><body>{children}</body></html>}
+          EOF
+          cat > app/page.tsx <<'EOF'
+          export default function Page(){return null}
+          EOF
+          npm install --no-audit --no-fund
+          node tools/make-fixtures.mjs
+      - name: Typecheck and build all static routes
+        run: |
+          npm run typecheck
+          npm run build
+          python tools/compile-collection-details.py models-collection-details.json out synthetic-data
+          python - <<'PY'
+          import json,pathlib
+          p=pathlib.Path('synthetic-data/next-collection-details-v1.json')
+          d=json.loads(p.read_text())
+          assert len(d['routes'])==196
+          assert len(list(pathlib.Path('out/collezioni').glob('*/*/index.html')))==196
+          print('PASS: 196 synthetic collection detail routes and verified bundle')
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3736-synthetic-collection-details
+          path: |
+            out/
+            synthetic-data/
+          retention-days: 7
