@@ -1,0 +1,121 @@
+name: v3.7.34 - Next category index synthetic QA
+on:
+  push:
+    branches: ['qa/v3.7.34-category-index']
+permissions:
+  contents: read
+jobs:
+  next-route:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Recover pinned dependencies and create isolated route
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir source
+          curl -fsSL https://raw.githubusercontent.com/staffyouandus-creator/dealfinder-next/3bef31219022667919e3e1ae1fb6d4afc74e32f7/replatform/v3.7.32/source.tar.gz.b64 | base64 -d | tar xz -C source
+          cd source
+          rm -rf app components tests
+          mkdir -p 'app/categorie/[variant]'
+          cat > next.config.mjs <<'EOF'
+          export default {output:'export',trailingSlash:true,images:{unoptimized:true},poweredByHeader:false};
+          EOF
+          cat > app/layout.tsx <<'EOF'
+          import type {ReactNode} from 'react';
+          export default function Layout({children}:{children:ReactNode}) {
+            return <html lang="it"><body>{children}</body></html>;
+          }
+          EOF
+          cat > app/page.tsx <<'EOF'
+          export default function Page(){return null;}
+          EOF
+          cat > 'app/categorie/[variant]/page.tsx' <<'EOF'
+          import {readFileSync} from 'node:fs';
+          import {join} from 'node:path';
+          import {notFound} from 'next/navigation';
+
+          type Card={href:string;ariaLabel:string;image:string;label:string};
+          type Model={market:string;cards:Card[]};
+          type Entry={key:string;model:Model;legacyGrid:string};
+          const entries:Entry[]=JSON.parse(readFileSync(join(process.cwd(),'models.json'),'utf8'));
+          export const dynamicParams=false;
+          export function generateStaticParams(){return entries.map(({key})=>({variant:key}));}
+          export default async function CategoryIndex({params}:{params:Promise<{variant:string}>}){
+           const {variant}=await params;
+           const entry=entries.find(x=>x.key===variant); if(!entry)notFound();
+           const {market,cards}=entry.model;
+           return <>
+             <template id="df-next-v3734-begin"/>
+             <template id="df-next-v3734-hero"/>
+             <div className="df-category-grid df-catalog-category-grid">
+               {cards.map((card,i)=><a key={i} className="df-category-card" href={card.href} aria-label={card.ariaLabel}><img src={card.image} alt="" loading="lazy" decoding="async"/><span className="df-category-label">{card.label}</span></a>)}
+             </div>
+             <template id="df-next-v3734-advice"/>
+             <div className="df-catalog-bottom-links"><a href={'/offerte/?market='+encodeURIComponent(market)}>Vedi le migliori offerte</a></div>
+             <template id="df-next-v3734-end"/>
+           </>;
+          }
+          EOF
+          node --input-type=module <<'JS'
+          import fs from 'node:fs'; import crypto from 'node:crypto';
+          const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
+          const labels=['Tecnologia & casa','Elektronik','Électronique','Electrónica','Electronics','Elektronica','Elektronika Łódź'];
+          const rows=['IT','DE','FR','ES','UK','NL','PL'].map((market,i)=>{
+            const cards=[{href:'/categorie/demo/?market='+market,ariaLabel:'Explore '+labels[i],image:'/assets/demo.webp',label:labels[i]}];
+            const model={market,cards};
+            const legacyGrid='<div class="df-category-grid df-catalog-category-grid">'+cards.map(c=>'<a class="df-category-card" href="'+esc(c.href)+'" aria-label="'+esc(c.ariaLabel)+'"><img src="'+esc(c.image)+'" alt="" loading="lazy" decoding="async"><span class="df-category-label">'+esc(c.label)+'</span></a>').join('')+'</div>';
+            return {key:crypto.createHash('sha256').update(JSON.stringify(model)).digest('hex'),model,legacyGrid};
+          });
+          fs.writeFileSync('models.json',JSON.stringify(rows));
+          JS
+          npm ci
+          npm run build
+          npx playwright install --with-deps chromium
+      - name: Verify static route and browser parity (synthetic only)
+        shell: bash
+        run: |
+          cd source
+          node --input-type=module <<'JS'
+          import fs from 'node:fs';
+          import assert from 'node:assert/strict';
+          import {chromium} from 'playwright';
+          const b=await chromium.launch();
+          const marker=x=>'<template id="df-next-v3734-'+x+'"></template>';
+          let checks=0;
+          for(const row of JSON.parse(fs.readFileSync('models.json','utf8'))){
+            const raw=fs.readFileSync('out/categorie/'+row.key+'/index.html','utf8');
+            assert.equal(raw.split(marker('begin')).length,2);
+            assert.equal(raw.split(marker('end')).length,2);
+            const fragment=raw.split(marker('begin'))[1].split(marker('end'))[0];
+            const reference=marker('hero')+row.legacyGrid+marker('advice')+'<div class="df-catalog-bottom-links"><a href="/offerte/?market='+row.model.market+'">Vedi le migliori offerte</a></div>';
+            const compose=s=>s.replace(marker('hero'),'<h1>Hero fixture</h1>').replace(marker('advice'),'<p>Advice fixture</p>');
+            assert(!fragment.includes('<script'));
+            for(const width of [375,1280]){
+              const p=await b.newPage({viewport:{width,height:800}});
+              const css='<style>.df-category-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}a{display:block}img{width:50px;height:30px}</style>';
+              const make=s=>css+'<main>'+compose(s)+'</main>';
+              await p.setContent(make(reference));
+              const expected=await p.locator('main').evaluate(e=>e.innerHTML);
+              const shot=await p.screenshot();
+              await p.setContent(make(fragment));
+              assert.equal(await p.locator('main').evaluate(e=>e.innerHTML),expected);
+              assert(shot.equals(await p.screenshot()));
+              await p.keyboard.press('Tab');
+              assert.equal(await p.evaluate(()=>document.activeElement?.getAttribute('href')),row.model.cards[0].href);
+              checks++;
+              await p.close();
+            }
+          }
+          await b.close(); console.log('PASS '+checks+' browser cases (synthetic, not production)');
+          JS
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3734-synthetic-static-export
+          path: |
+            source/out/
+            source/models.json
+          retention-days: 7
