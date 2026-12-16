@@ -1,0 +1,63 @@
+name: DealFinder v3.7.31 - acceptance regression
+on:
+  push:
+    branches: [main]
+    paths: ['.github/workflows/v3731-regression.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    name: ${{ matrix.suite }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - suite: innodb
+            fixture: qa/v3.7.31/fixture.tar.gz.b64
+            sha256: f76a843f0f600f985a5b05357371c2a8c1e98f14a580ebf72ebea166ed84bec3
+          - suite: http
+            fixture: qa/v3.7.31-http/fixture.tar.gz.b64
+            sha256: cf6649efe2971c449f23a61324e242b382c9030ff3c67839ed2a9bc99cf2ea63
+          - suite: cms-vault
+            fixture: qa/v3.7.31-cms-vault/fixture.tar.gz.b64
+            sha256: 941fe050dae0d021a97c6e5d139e6f04d117d511deef9b1069aa30393ef1e516
+    steps:
+      - name: Checkout previously published synthetic fixtures at pinned commit
+        uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: 504e7e5c37abc69671a39e9827ee513d176f9e2a
+          persist-credentials: false
+          path: published-fixtures
+      - name: Verify and extract fixture
+        shell: bash
+        env:
+          FIXTURE: ${{ matrix.fixture }}
+          EXPECTED: ${{ matrix.sha256 }}
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/dfqa"
+          base64 --decode "published-fixtures/$FIXTURE" > "$RUNNER_TEMP/fixture.tar.gz"
+          echo "$EXPECTED  $RUNNER_TEMP/fixture.tar.gz" | sha256sum -c -
+          tar --extract --gzip --file "$RUNNER_TEMP/fixture.tar.gz" --directory "$RUNNER_TEMP/dfqa" --no-same-owner
+          cd "$RUNNER_TEMP/dfqa"
+          if [ -f SOURCE-SHA256.txt ]; then sha256sum -c SOURCE-SHA256.txt; fi
+      - name: Execute isolated regression suite
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/dfqa"
+          trap 'docker compose -p dfqa down -v --remove-orphans' EXIT
+          docker compose -p dfqa up --build --abort-on-container-exit --exit-code-from qa 2>&1 | tee "$RUNNER_TEMP/dfqa.log"
+          grep -E '^qa-[0-9]+[[:space:]]*\| TOTAL [0-9]+[[:space:]]*$' "$RUNNER_TEMP/dfqa.log"
+      - name: Preserve synthetic QA log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: df-v3731-${{ matrix.suite }}-log
+          path: ${{ runner.temp }}/dfqa.log
+          if-no-files-found: warn
+          retention-days: 7
