@@ -76,6 +76,7 @@ jobs:
             --dest qa/v3.7.36-real-dom/build-output | tee "$RUNNER_TEMP/compile.log"
           test "$(find "$RUNNER_TEMP/df-next/out/collezioni" -name index.html | wc -l)" -eq 196
           grep -q 'PASS: 196 real PHP/Next DOM-equivalent routes' "$RUNNER_TEMP/compile.log"
+          zstd -19 -q -c qa/v3.7.36-real-dom/build-output/next-collection-details-v1.json | base64 -w0 > qa/v3.7.36-real-dom/build-output/next-collection-details-v1.json.zst.b64
           {
             echo "v3.7.36 real PHP/Next static export QA"
             cat "$RUNNER_TEMP/compile.log"
