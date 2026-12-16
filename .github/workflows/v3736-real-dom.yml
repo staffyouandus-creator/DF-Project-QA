@@ -1,0 +1,104 @@
+name: v3.7.36 — real PHP/Next DOM parity
+
+on:
+  push:
+    branches: ['qa/v3.7.36-real-dom']
+    paths:
+      - '.github/workflows/v3736-real-dom.yml'
+      - 'qa/v3.7.36-real-dom/**'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  real-dom:
+    if: github.actor != 'github-actions[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: qa/v3.7.36-real-dom/NEXT/package-lock.json
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Restore PHP-derived public static references
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/df-captures" "$RUNNER_TEMP/df-next"
+          base64 -d qa/v3.7.36-real-dom/captures/php-reference-captures.tar.gz.b64 \
+            > "$RUNNER_TEMP/php-reference-captures.tar.gz"
+          tar -xzf "$RUNNER_TEMP/php-reference-captures.tar.gz" -C "$RUNNER_TEMP/df-captures"
+          test "$(find "$RUNNER_TEMP/df-captures" -name 'models-*.json' | wc -l)" -eq 7
+          python qa/v3.7.36-real-dom/NEXT/tools/capture-to-models.py \
+            "$RUNNER_TEMP/df-captures" "$RUNNER_TEMP/models-collection-details.json"
+
+      - name: Prepare isolated Next.js static export
+        shell: bash
+        run: |
+          set -euo pipefail
+          NEXT="$RUNNER_TEMP/df-next"
+          mkdir -p "$NEXT/app/collezioni/[variant]/[slug]" "$NEXT/tools"
+          cp qa/v3.7.36-real-dom/NEXT/package.json "$NEXT/package.json"
+          cp qa/v3.7.36-real-dom/NEXT/package-lock.json "$NEXT/package-lock.json"
+          cp qa/v3.7.36-real-dom/NEXT/next.config.mjs "$NEXT/next.config.mjs"
+          cp qa/v3.7.36-real-dom/NEXT/tsconfig.json "$NEXT/tsconfig.json"
+          cp qa/v3.7.36-real-dom/NEXT/next-env.d.ts "$NEXT/next-env.d.ts"
+          cp qa/v3.7.36-real-dom/NEXT/app/layout.tsx "$NEXT/app/layout.tsx"
+          cp qa/v3.7.36-real-dom/NEXT/app/page.tsx "$NEXT/app/page.tsx"
+          cp 'qa/v3.7.36-real-dom/NEXT/app/collezioni/[variant]/[slug]/page.tsx' \
+            "$NEXT/app/collezioni/[variant]/[slug]/page.tsx"
+          cp qa/v3.7.36-real-dom/NEXT/tools/compile-collection-details.py "$NEXT/tools/"
+          cp "$RUNNER_TEMP/models-collection-details.json" "$NEXT/models-collection-details.json"
+          cd "$NEXT"
+          npm ci --no-audit --no-fund
+          npm run typecheck
+          npm run build
+
+      - name: Compile and compare all 196 real PHP reference DOMs
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p qa/v3.7.36-real-dom/build-output
+          FINGERPRINT="$(tr -d '\r\n' < qa/v3.7.36-real-dom/SOURCE-FINGERPRINT.txt)"
+          python "$RUNNER_TEMP/df-next/tools/compile-collection-details.py" \
+            "$RUNNER_TEMP/models-collection-details.json" \
+            "$RUNNER_TEMP/df-next/out" \
+            --source-fingerprint "$FINGERPRINT" \
+            --dest qa/v3.7.36-real-dom/build-output | tee "$RUNNER_TEMP/compile.log"
+          test "$(find "$RUNNER_TEMP/df-next/out/collezioni" -name index.html | wc -l)" -eq 196
+          grep -q 'PASS: 196 real PHP/Next DOM-equivalent routes' "$RUNNER_TEMP/compile.log"
+          {
+            echo "v3.7.36 real PHP/Next static export QA"
+            cat "$RUNNER_TEMP/compile.log"
+            echo "Reference provenance: PHP-rendered from sanitized v3.7.35 ROOT after v3.7.36 integration."
+            echo "No credentials, PHP source, product offers, prices or database snapshots are present in this public QA branch."
+          } > qa/v3.7.36-real-dom/build-output/QA-REPORT.txt
+
+      - name: Commit verified public static bundle for private import
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add qa/v3.7.36-real-dom/build-output
+          if git diff --cached --quiet; then
+            echo "No bundle changes."
+          else
+            git commit -m 'qa: publish verified v3.7.36 real PHP/Next static bundle'
+            git push
+          fi
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v3736-real-php-next-dom-bundle
+          path: qa/v3.7.36-real-dom/build-output/**
+          retention-days: 30
