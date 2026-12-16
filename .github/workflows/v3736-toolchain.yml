@@ -1,0 +1,88 @@
+name: DealFinder pinned Next toolchain offline
+on:
+  push:
+    branches: ['qa/v3.7.36-toolchain-offline']
+permissions:
+  contents: read
+jobs:
+  pack:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          repository: staffyouandus-creator/dealfinder-next
+          ref: 90600b8e7e8d5fa31c6d18a30a31ff730cedccba
+          path: development
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.16.0'
+      - name: Install pinned dependencies only
+        run: |
+          set -euo pipefail
+          mkdir toolchain
+          cp development/ci/next-package.json toolchain/package.json
+          cp development/ci/next-package-lock.json toolchain/package-lock.json
+          cd toolchain
+          npm ci --no-audit --no-fund
+          node -p "require('next/package.json').version"
+          node -p "require('react/package.json').version"
+          node -p "process.platform + ' ' + process.arch"
+      - name: Archive dependencies with symlinks preserved
+        run: |
+          set -euo pipefail
+          mkdir parts
+          tar --zstd -cf toolchain.tar.zst -C toolchain node_modules package.json package-lock.json
+          sha256sum toolchain.tar.zst > parts/SHA256SUMS.txt
+          split -b 24M -d -a 2 toolchain.tar.zst parts/toolchain.part-
+          ls -lh parts/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: toolchain-manifest
+          path: parts/SHA256SUMS.txt
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-00') != ''
+        with:
+          name: toolchain-part-00
+          path: parts/toolchain.part-00
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-01') != ''
+        with:
+          name: toolchain-part-01
+          path: parts/toolchain.part-01
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-02') != ''
+        with:
+          name: toolchain-part-02
+          path: parts/toolchain.part-02
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-03') != ''
+        with:
+          name: toolchain-part-03
+          path: parts/toolchain.part-03
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-04') != ''
+        with:
+          name: toolchain-part-04
+          path: parts/toolchain.part-04
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-05') != ''
+        with:
+          name: toolchain-part-05
+          path: parts/toolchain.part-05
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        if: hashFiles('parts/toolchain.part-06') != ''
+        with:
+          name: toolchain-part-06
+          path: parts/toolchain.part-06
+          retention-days: 7
+      - name: Bound split count
+        run: test "$(find parts -name 'toolchain.part-*' | wc -l)" -le 7
