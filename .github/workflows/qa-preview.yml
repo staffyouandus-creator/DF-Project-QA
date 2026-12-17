@@ -1,0 +1,108 @@
+name: QA browser and MySQL qualification
+on:
+  push:
+    branches: ['qa/v3.7.43.4-browser-gate']
+    paths: ['.github/workflows/qa-preview.yml']
+  workflow_dispatch:
+permissions: {}
+jobs:
+  qualification:
+    if: github.repository == 'staffyouandus-creator/dealfinder-qa' && github.ref == 'refs/heads/qa/v3.7.43.4-browser-gate'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: fixture-only-local-root
+          MYSQL_DATABASE: df_qa
+          MYSQL_USER: qa
+          MYSQL_PASSWORD: fixture-only-local-user
+        ports:
+          - 3306/tcp
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    env:
+      QA_DB_PORT: ${{ job.services.mysql.ports[3306] }}
+    steps:
+      - name: Prepare isolated synthetic PHP/MySQL application
+        shell: bash
+        run: |
+          set -euo pipefail
+          php -v
+          php -r 'if (!in_array("mysql",PDO::getAvailableDrivers(),true)) exit(1);'
+          mkdir -p "$RUNNER_TEMP/df-qa/public" "$RUNNER_TEMP/df-qa/evidence"
+          cd "$RUNNER_TEMP/df-qa"
+          cat > public/style.css <<'CSS'
+          body{font:16px system-ui;margin:0;color:#17263a;background:#fff}main{max-width:1280px;margin:auto;padding:16px}header{background:#ff6b00;color:white;padding:18px}form{display:flex;gap:8px}input{min-width:0;flex:1;padding:12px}button{padding:10px;border:1px solid #c5cbd3;background:white;border-radius:8px;color:#17263a}button:focus-visible,input:focus-visible{outline:3px solid #1469b5}.viewport{overflow-x:auto;scroll-snap-type:x mandatory}.products{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 36px)/4);gap:12px}.card{scroll-snap-align:start;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:12px;box-sizing:border-box}.card p{overflow-wrap:anywhere}.controls{display:flex;gap:8px;justify-content:end;margin:8px 0}.visual{height:100px;border-radius:8px;background:#ffeddb;display:grid;place-items:center;color:#954500}@media(max-width:1000px){.products{grid-auto-columns:calc((100% - 24px)/3)}}@media(max-width:600px){.products{grid-auto-columns:calc((100% - 12px)/2)}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+          CSS
+          cat > public/index.php <<'PHP'
+          <?php
+          declare(strict_types=1);
+          $db=new PDO('mysql:host=127.0.0.1;port='.getenv('QA_DB_PORT').';dbname=df_qa;charset=utf8mb4','qa','fixture-only-local-user',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION]);
+          $db->exec('CREATE TABLE IF NOT EXISTS fixture_offers (id INT PRIMARY KEY, title VARCHAR(100), market CHAR(2), cents INT, expires_at DATETIME)');
+          $db->exec('DELETE FROM fixture_offers');
+          $s=$db->prepare('INSERT INTO fixture_offers VALUES (?, ?, ?, ?, UTC_TIMESTAMP() + INTERVAL ? MINUTE)');
+          for($i=1;$i<=12;$i++)$s->execute([$i,'Articolo sintetico '.$i,'IT',1000+$i*100,60]);
+          $s->execute([13,'SCADUTO','IT',1000,-60]);$s->execute([14,'ALTRO MERCATO','DE',1000,60]);
+          $q=$db->prepare('SELECT * FROM fixture_offers WHERE market=? AND expires_at>UTC_TIMESTAMP() AND cents<=? ORDER BY id LIMIT 12');
+          $q->execute(['IT',5000]);$rows=$q->fetchAll(PDO::FETCH_ASSOC);
+          $digest=base64_encode(hash_file('sha256',__DIR__.'/style.css',true));
+          $bad=isset($_GET['bad']);if($bad)$digest=base64_encode(str_repeat("x",32));
+          header('Cache-Control: no-store');
+          ?><!doctype html><html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>QA sintetico</title><link rel="stylesheet" href="/style.css" integrity="sha256-<?= $digest ?>"></head><body><header>Laboratorio QA — non è DealFinder in produzione</header><main><h1>Idee regalo — fixture</h1><form><input aria-label="Descrivi il regalo" placeholder="Interesse"><button type="submit">Suggerisci</button></form><h2>Offerte sintetiche</h2><div class="controls"><button id="prev" aria-label="Precedente">←</button><button id="next" aria-label="Successivo">→</button></div><div class="viewport" tabindex="0" aria-label="Offerte"><div class="products"><?php foreach($rows as $r): ?><article class="card"><div class="visual">QA</div><p><?= htmlspecialchars($r['title'],ENT_QUOTES,'UTF-8') ?></p><p><?= number_format($r['cents']/100,2,',','.') ?> €</p></article><?php endforeach ?></div></div></main><script>const v=document.querySelector('.viewport');document.querySelector('#next').onclick=()=>v.scrollBy({left:v.clientWidth,behavior:'instant'});document.querySelector('#prev').onclick=()=>v.scrollBy({left:-v.clientWidth,behavior:'instant'});</script></body></html>
+          PHP
+          php -S 127.0.0.1:8089 -t public > "$RUNNER_TEMP/df-qa/evidence/php.log" 2>&1 &
+          echo $! > server.pid
+          for i in {1..20}; do curl --fail --silent http://127.0.0.1:8089/ -o /dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Install pinned browser test tool
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/df-qa"
+          npm init -y >/dev/null
+          npm install --save-exact --ignore-scripts --no-fund --no-audit playwright@1.56.1
+          npx playwright install --with-deps chromium
+      - name: Real browser, computed CSS, SRI negative control and SQL selection
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd "$RUNNER_TEMP/df-qa"
+          cat > verify.mjs <<'JS'
+          import {chromium} from 'playwright';
+          import assert from 'node:assert/strict';
+          import fs from 'node:fs';
+          const browser=await chromium.launch();
+          const result=[];
+          try{
+            for(const [name,width,height,count] of [['desktop',1440,1000,4],['tablet',800,1000,3],['mobile',390,844,2]]){
+              const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
+              const errors=[],failed=[];
+              page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+              page.on('pageerror',e=>errors.push(String(e)));
+              page.on('requestfailed',r=>failed.push(r.url()));
+              await page.goto('http://127.0.0.1:8089/',{waitUntil:'networkidle'});
+              const data=await page.evaluate(()=>{const v=document.querySelector('.viewport'),g=document.querySelector('.products'),c=[...g.children];return {count:c.length,visible:c.filter(x=>x.getBoundingClientRect().right<=v.getBoundingClientRect().right+1).length,display:getComputedStyle(g).display,snap:getComputedStyle(v).scrollSnapType,bodyOverflow:document.documentElement.scrollWidth>innerWidth,invalid:document.body.innerText.includes('SCADUTO')||document.body.innerText.includes('ALTRO MERCATO'),css:[...document.styleSheets].some(x=>x.href?.endsWith('/style.css'))}});
+              assert.equal(data.count,12);assert.equal(data.visible,count);assert.equal(data.display,'grid');assert.ok(data.snap.startsWith('x'));assert.equal(data.bodyOverflow,false);assert.equal(data.invalid,false);assert.equal(data.css,true);
+              await page.screenshot({path:'evidence/'+name+'.png',fullPage:true});
+              await page.locator('#next').click();await page.waitForFunction(()=>document.querySelector('.viewport').scrollLeft>0);await page.locator('#prev').click();await page.waitForFunction(()=>document.querySelector('.viewport').scrollLeft===0);
+              assert.deepEqual(errors,[]);assert.deepEqual(failed,[]);result.push({name,...data,scroll:true,consoleErrors:errors.length});await page.close();
+            }
+            const page=await browser.newPage();const errors=[];page.on('console',m=>{if(m.type()==='error')errors.push(m.text())});
+            await page.goto('http://127.0.0.1:8089/?bad=1',{waitUntil:'networkidle'});
+            const blocked=await page.evaluate(()=>getComputedStyle(document.querySelector('.products')).display!=='grid');
+            assert.ok(blocked);assert.ok(errors.some(e=>/integrity|digest/i.test(e)));result.push({negativeSRI:'detected',blocked});
+            await page.close();
+          }finally{await browser.close();fs.writeFileSync('evidence/result.json',JSON.stringify({scope:'synthetic toolchain qualification only, not portal candidate',result},null,2));console.log('DF_QA_RESULT '+JSON.stringify(result));}
+          JS
+          node verify.mjs
+      - name: Preserve synthetic QA screenshots and results
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-browser-mysql-synthetic-evidence
+          path: ${{ runner.temp }}/df-qa/evidence/
+          retention-days: 7
+          if-no-files-found: warn
