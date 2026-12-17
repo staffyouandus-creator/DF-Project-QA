@@ -8,7 +8,7 @@ permissions: {}
 jobs:
   qualification:
     if: github.repository == 'staffyouandus-creator/dealfinder-qa' && github.ref == 'refs/heads/qa/v3.7.43.4-browser-gate'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
     services:
       mysql:
