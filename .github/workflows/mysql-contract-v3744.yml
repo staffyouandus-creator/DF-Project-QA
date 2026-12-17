@@ -1,0 +1,57 @@
+name: DealFinder synthetic MySQL contract
+on:
+  push:
+    paths:
+      - '.github/workflows/mysql-contract-v3744.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.4']
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ROOT_PASSWORD: qa_fixture_only
+          MYSQL_DATABASE: df_synthetic_qa
+          MYSQL_USER: qa
+          MYSQL_PASSWORD: qa_fixture_only
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping -h localhost"
+          --health-interval=10s --health-timeout=5s --health-retries=12
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          extensions: pdo_mysql
+          coverage: none
+      - name: Synthetic SQL contract (no application sources)
+        run: |
+          php <<'PHP'
+          <?php
+          $pdo=new PDO('mysql:host=127.0.0.1;port=3306;dbname=df_synthetic_qa;charset=utf8mb4','qa','qa_fixture_only',[PDO::ATTR_ERRMODE=>PDO::ERRMODE_EXCEPTION,PDO::ATTR_EMULATE_PREPARES=>false,PDO::ATTR_DEFAULT_FETCH_MODE=>PDO::FETCH_ASSOC]);
+          $n=0;
+          function check($ok,$label){global $n;if(!$ok)throw new RuntimeException($label);echo "PASS $label\n";$n++;}
+          $pdo->exec('CREATE TEMPORARY TABLE qa_snapshot (id VARCHAR(255) PRIMARY KEY, observed BIGINT NOT NULL, expires BIGINT NOT NULL, body MEDIUMBLOB NOT NULL, digest BINARY(32) NOT NULL) ENGINE=InnoDB');
+          $now=time(); $put=$pdo->prepare('INSERT INTO qa_snapshot VALUES (?,?,?,?,UNHEX(?))');
+          for($i=0;$i<37;$i++){ $body=json_encode(['scope'=>$i,'items'=>array_fill(0,50,['title'=>'Synthetic product 18 V','amount'=>25])],JSON_THROW_ON_ERROR);$put->execute(['scope-'.$i,$now-20,$now+3280,$body,hash('sha256',$body)]);}
+          $read=$pdo->prepare('SELECT observed,expires,CASE WHEN OCTET_LENGTH(body)<=4194304 THEN body ELSE NULL END AS body,HEX(digest) AS digest FROM qa_snapshot WHERE id=?');
+          $start=microtime(true);
+          for($i=0;$i<37;$i++){$read->execute(['scope-'.$i]);$r=$read->fetch();$read->closeCursor();check(is_array($r)&&hash_equals(strtoupper(hash('sha256',$r['body'])),$r['digest'])&&(int)$r['expires']>$now,'exact indexed scope '.$i);}
+          printf("37 point reads: %.2f ms (CI only)\n",(microtime(true)-$start)*1000);
+          $read->execute(["scope-0' OR '1'='1"]);check($read->fetch()===false,'bound input not SQL');$read->closeCursor();
+          $read->execute(['missing']);check($read->fetch()===false,'absent row');$read->closeCursor();
+          $big=str_repeat('x',4194305);$put->execute(['big',$now,$now+3300,$big,hash('sha256',$big)]);
+          $read->execute(['big']);$r=$read->fetch();$read->closeCursor();check($r['body']===null,'payload ceiling');
+          $ex=$pdo->prepare('EXPLAIN SELECT body FROM qa_snapshot WHERE id=?');$ex->execute(['scope-0']);$plan=$ex->fetch();check($plan['key']==='PRIMARY','primary-key lookup');
+          check($pdo->getAttribute(PDO::ATTR_DRIVER_NAME)==='mysql'&&!$pdo->getAttribute(PDO::ATTR_EMULATE_PREPARES),'native PDO MySQL');
+          echo "PASS TOTAL $n; synthetic contract only, not DealFinder runtime\n";
+          PHP
