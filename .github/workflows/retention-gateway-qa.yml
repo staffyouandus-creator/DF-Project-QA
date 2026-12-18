@@ -1,0 +1,27 @@
+name: DealFinder retention gateway QA
+on:
+  workflow_dispatch:
+permissions: {}
+jobs:
+  unauthenticated-contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Verify installed gateway rejects unauthorised HTTP requests
+        shell: bash
+        run: |
+          set -euo pipefail
+          endpoint='https://dealfinder.altervista.org/tools/maintenance-report-retention.php'
+          check() {
+            local expected="$1"; shift
+            local code
+            code="$(curl --silent --show-error --max-time 20 --proto '=https' --output /dev/null --write-out '%{http_code}' "$@" "$endpoint")"
+            if [[ "$code" != "$expected" ]]; then
+              echo "QA status mismatch: expected $expected, received $code"
+              exit 1
+            fi
+            echo "QA HTTP status $expected confirmed"
+          }
+          check 405 --request GET
+          check 403 --request POST
+          check 403 --request POST --header 'X-DF-Scheduler-Time: 1000000000' --header 'X-DF-Scheduler-Signature: invalid'
