@@ -1,6 +1,10 @@
 name: DealFinder retention gateway QA
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/retention-gateway-qa.yml'
 permissions: {}
 jobs:
   unauthenticated-contract:
