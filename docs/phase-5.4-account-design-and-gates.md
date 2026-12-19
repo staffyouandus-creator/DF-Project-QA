@@ -1,0 +1,5 @@
+# Phase 5.4 — personal accounts, favorites and PWA
+
+Baseline v3.7.45.3 report retirement reported installed by owner. Report feature removed from scope; retention retirement reported complete, no independent MySQL or Cloudflare evidence. Coupon integration deferred pending provider approval. Existing titles, frontend and PWA unchanged.
+
+Checkpoint 07 AccountStore and AccountPolicy match recovered baseline byte for byte. Local QA: 31 policy checks, 36 scripted PDO (NOT real SQL), 28 draft HTTP policy checks for request envelope, allowlist and CSRF. Local UI mockup: 8 Chromium desktop/mobile scenarios. No production endpoint, registration, schema migration or alert activation. MySQL concurrency, privacy/recovery, actual HTTP and schema remain gates. Amazon Italy program participation requirements (y) restrict tracking and price alerts absent Amazon agreement: https://programma-affiliazione.amazon.it/help/operating/policies. Historical alert code remains dormant. Proposed UX approval required before changing public UI. No source, secrets or commercial data published.
