@@ -1,4 +1,4 @@
-name: DealFinder R1 isolated MySQL HTTP regression
+name: DealFinder R1 v3.7.45.24 final MySQL HTTP regression
 on:
   push:
     branches: ['qa/r1-integrated-20261222']
@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      EXPECTED: bab04bcd57b88726d86eb5fd2bfb4bd93211ec114c0b00f4cfb0e23824f68797
-      EXPECTED_SIZE: '1928058'
+      EXPECTED: 5edcd03ccf4c491da7681ccc4dbab536bb81849768b9ac4a66232648623d5d82
+      EXPECTED_SIZE: '2043283'
     steps:
       - name: Set up PHP 8.0 before receiving any source
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
@@ -136,15 +136,15 @@ jobs:
           test -d "$D" || exit 0
           cat >"$D/reviewer-public.pem" <<'PEM'
           -----BEGIN PUBLIC KEY-----
-          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEArax8bXYz7ja13zSraOEi
-          RtQzdaknQjjxxvep7CZFORF76lI4q5VnoB9vn5YUgzp/zoSfyviU4QNYotH4hhro
-          nPfXd6QKUfMdKneVcLj1aJ4obIwnxCysOO1CXN7T1mgPY9yQ91KLwMvjBIv0xhcx
-          oyWq5caY8XpMuNpEjtYUr9GKIe8IfkA+Bk6npe5aebrpP8S0qConrcJ0jEez9RA8
-          lbPQuIm8nfmc5UDmRtMN9nN6u0jzodaU7EPuP8ODItmbVCkJsUCXelFtzD8SntT6
-          DYTqPc+Xb+skg9HdNJaVY88J5bnl+TuJ7Qn8iUGBUsh0yZ33KQmJqpuHtFHAr4XP
-          ya1DFbCX1Kz8c+j0oOEOizp8zTvd5bOaSFEAGkpJ66xe3mm84mNtqARsmL8fRX9g
-          eOutPQcpmybzjN2hKj4ek68GdqxCK1VBphhtb6DYqFAIk0U+fbGbOPeQYPtbB3Jh
-          hzxu/NRx+3eaw//sAVc8MgYyFj1AN9o6u0KCF3UjgQyvAgMBAAE=
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAmIi6Zo64QLEkZ2FcQnK4
+          vsQoCQceJKLZdcvK0QjKl5K0yDrtt+CUc/1MXg/BQx4J7FDdVLYUIKZbxsv+99Xg
+          X5oYJjW4Ll0acFP6eG1CLqshQPZ+dD0f1cD+FgzZJo6uwPXXaKbVgYdVoJaPsvBl
+          tW1S4N9sA0vf7ad5wGHBRg+wbWJrYPxJzwCG5VJaUWupDd6Qa2aqiHO6X6v4yAaa
+          jq9kNHmpNsHE7RH5MMSwTJ+gSsahXpF9OJNPbplLphApuDTTWTdIDmuzLt+K7qMu
+          lMwNnFb5roIiE4QotUj27UfV3inZoCV9PEC3tJBRnhkjBGdv1AjhkVWQxtmUXhEg
+          vbPiDI5LnLzclJh2/u7Yg8mkiIiinnlZiC0AxonvKTcS9dM//uAy2FQx08WUzpdm
+          KfL7LZ0R6G+lCc6QOb4kOyLKLXqD+tTGjjmBH9jMuqyAgXAYn39a8MheW1/3n7FW
+          KF5nrHyKSVa3Ugnegla+giJIJq6iUhlQCNRlIZbHi4TrAgMBAAE=
           -----END PUBLIC KEY-----
           PEM
           node <<'NODE' > /dev/null 2>&1 || { echo 'FAIL encrypting diagnostics'; exit 1; }
