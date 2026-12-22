@@ -1,0 +1,652 @@
+{
+  "version": "3.7.46",
+  "files": [
+    {
+      "path": "app/config/ui.php",
+      "sha256": "088cb4d7e0c1c18531d7840d1a781741cbd6fe7d3fa496fc71e0cfd879e86302",
+      "bytes": 2873
+    },
+    {
+      "path": "app/i18n/portal.php",
+      "sha256": "61f8888528e5de593953dbee5bccb4738c79da95bc78facec2805df25b68b481",
+      "bytes": 36763
+    },
+    {
+      "path": "app/modules/Account/Presentation/AccountCenterLabels.php",
+      "sha256": "0a893f3a8d3e61ef2ca1634d53974600c93eda34ec1b5b38932eef7bde783b3a",
+      "bytes": 11433
+    },
+    {
+      "path": "app/modules/Account/Presentation/AccountIcons.php",
+      "sha256": "e8ea8a4234e0de17f7560fcad076701d62d7a1fda2f6e5236cfeec8d73b3a6aa",
+      "bytes": 16969
+    },
+    {
+      "path": "app/modules/hub/content/webapp/de.php",
+      "sha256": "73d79f4c4efb637fe03a9707a6b3c9f4052edb5e7a4540f08df09357eaa75e0d",
+      "bytes": 6704
+    },
+    {
+      "path": "app/modules/hub/content/webapp/en.php",
+      "sha256": "1cd81b7a7e287dc96bc7c9b54b4c66dba1a0e89786f0646418c603ac6938e90d",
+      "bytes": 6735
+    },
+    {
+      "path": "app/modules/hub/content/webapp/es.php",
+      "sha256": "31b7b29897f3aa57414e2eeda79579b296b4a58dba640308d14872b10863ddbf",
+      "bytes": 6702
+    },
+    {
+      "path": "app/modules/hub/content/webapp/fr.php",
+      "sha256": "0814540283c45b6f9ee0f5438a1c5f9944805b95a8d81487eb565478c48e7506",
+      "bytes": 6847
+    },
+    {
+      "path": "app/modules/hub/content/webapp/it.php",
+      "sha256": "9d16d43528ca914021986f20ca599ad51011f4af6cf434f126f8e94f4cec5c4a",
+      "bytes": 6853
+    },
+    {
+      "path": "app/modules/hub/locales/de.php",
+      "sha256": "c9cd54ad62e35e9967ab5f055ee8ffbb0cb2e0b5950c570f567e74e6c9a9685e",
+      "bytes": 4206
+    },
+    {
+      "path": "app/modules/hub/locales/en.php",
+      "sha256": "57db3ec2aa8b848b4a95a61ee73165fac25bb6d13901b5bb8b3745eaee136cae",
+      "bytes": 4237
+    },
+    {
+      "path": "app/modules/hub/locales/es.php",
+      "sha256": "5e192cbe1b564e8322a3bc7ca6fd3e47de3779feaa79f7af7e0c1d5bd9d94756",
+      "bytes": 4378
+    },
+    {
+      "path": "app/modules/hub/locales/fr.php",
+      "sha256": "9276a96b3269f49d16fd6f264450f29706fec912dc83b960ebe1b303ebebf312",
+      "bytes": 4403
+    },
+    {
+      "path": "app/modules/hub/locales/it.php",
+      "sha256": "9e62df89960e8c25d1ba1e9c004a5f45aae4f72e60318f9a7c0a6520f7547c1d",
+      "bytes": 4560
+    },
+    {
+      "path": "app/modules/hub/locales/nl.php",
+      "sha256": "f5c322edd457c47efe6550a31b3e7747ebc28db94de0f3533f500efd0c44404c",
+      "bytes": 5151
+    },
+    {
+      "path": "app/modules/hub/locales/pl.php",
+      "sha256": "4384f5f02b884a05992d427d1b3e4bd584d49b0a3c85a5614447e84556d6c975",
+      "bytes": 4976
+    },
+    {
+      "path": "app/modules/search-engine/i18n/PortalSearchLabels.php",
+      "sha256": "fd06e80f708babc9da118f67f3f1eda33237b9dd2991c973aa6ba6f8578cdd99",
+      "bytes": 11342
+    },
+    {
+      "path": "app/templates/product-measurements.php",
+      "sha256": "cb9e0efdb8979363fe5bdd5ae6e93b4055e38473482143ea6b45361f4b7f3643",
+      "bytes": 4252
+    },
+    {
+      "path": "assets/css/df-home-suggestions-v3743.css",
+      "sha256": "f7ebf33d5dd0e3557c18bc29732916ce4c112b5b76900abda16dafe9b810fa2c",
+      "bytes": 1637
+    },
+    {
+      "path": "assets/css/portal-account-v1.css",
+      "sha256": "3e3480d5df07ca344eee600861bf1ba970d211f03dedb8da83a3b7fd1aa899df",
+      "bytes": 64268
+    },
+    {
+      "path": "assets/css/portal-chrome-parity-v1.css",
+      "sha256": "864f662231b0b4a6d3e3977de1f2e022e75679ec035ed80bfee3042801111c7c",
+      "bytes": 8045
+    },
+    {
+      "path": "assets/css/portal-commercial-v1.css",
+      "sha256": "21ea09ce001e9ff186124051da809903d3594835383e04dbdb042f22a6834dea",
+      "bytes": 14827
+    },
+    {
+      "path": "assets/css/portal-hero-compact.css",
+      "sha256": "458ee3a13f28fba4fd4066a62489c73e2ceaa17bcefa056c0eca13514fa1d59e",
+      "bytes": 10053
+    },
+    {
+      "path": "assets/css/portal-hero-v323.css",
+      "sha256": "e9f56aacfd61c0dcece6a4d42b66d81e60f691bb1776ce50eaeb161824f42344",
+      "bytes": 8107
+    },
+    {
+      "path": "assets/css/portal-home-v2.css",
+      "sha256": "286f2a30ab61b539f51513b4b8cebb885a4e38f99c8d4b0f4d2d2e229c68d642",
+      "bytes": 141212
+    },
+    {
+      "path": "assets/css/portal-mega-v1.css",
+      "sha256": "fd21223ce602593d9a158bcb68842b144712ce732008776deaa50372225861fa",
+      "bytes": 23847
+    },
+    {
+      "path": "assets/img/account/user.webp",
+      "sha256": "760fd6cee594629269dd729d9734d9a6639b5a5a4eeb37402783b88727684195",
+      "bytes": 12324
+    },
+    {
+      "path": "assets/img/brand/apple-touch-icon.png",
+      "sha256": "d2e5654939d606700e606551ecd78cd7873bc586976a97ef98ca21e88c952f77",
+      "bytes": 14402
+    },
+    {
+      "path": "assets/img/brand/favicon-16.png",
+      "sha256": "c4a275cfa4a14a7e305553b3d1da343e72507dcf0e8fb2c91cad2cb28300276b",
+      "bytes": 763
+    },
+    {
+      "path": "assets/img/brand/favicon-32.png",
+      "sha256": "a9da041a4bd00281344280dc0780ae7ec96a997d0845312a3ecc26252e1a1758",
+      "bytes": 1904
+    },
+    {
+      "path": "assets/img/brand/favicon.ico",
+      "sha256": "1b0b3b76ababddd59e2ea65af06b7fc35390cc6b8785761dbe5afcd2be95ada3",
+      "bytes": 45099
+    },
+    {
+      "path": "assets/img/brand/favicon.svg",
+      "sha256": "b040c7208e86dc15d132564bc70fd28f0f7796c2025b0b3cb4429c4599b833aa",
+      "bytes": 552
+    },
+    {
+      "path": "assets/img/brand/icon-192.png",
+      "sha256": "67c5ed55b175ce2d0be997fb4060b4f47aa325fa1fff4decca107bb03927e626",
+      "bytes": 15631
+    },
+    {
+      "path": "assets/img/brand/icon-512.png",
+      "sha256": "1fd0a96aadb230b5f41416a5002f214e29f23040d0f94e1ea70fb97d7df4e7fd",
+      "bytes": 53768
+    },
+    {
+      "path": "assets/img/brand/logo-mark.png",
+      "sha256": "1da12a507c61d66f759f04c1c0602e6af07867c81772d6edb55e0d0bd36294f9",
+      "bytes": 12563
+    },
+    {
+      "path": "assets/img/brand/logo-source.png",
+      "sha256": "5036579088e5e8a770b29f378dd82722296f373efc170337e039fc6ea0b49e16",
+      "bytes": 113634
+    },
+    {
+      "path": "assets/img/portal/og-dealfinder.png",
+      "sha256": "ee40d6b900bcbecae35b7f4ef5c45b1d6ecce57f96252d65f95fe61d9f3daa0c",
+      "bytes": 44644
+    },
+    {
+      "path": "assets/js/portal-mega-v1.js",
+      "sha256": "6e7466ab850a5da08c92622cc10c52b4ee03a65173f35953c3af17cef22ce6e6",
+      "bytes": 6396
+    },
+    {
+      "path": "assets/js/portal-quick-v1.js",
+      "sha256": "7fab2ce0be356c2fc0e9765741a8a781d75959ad29dd02949319dc2e13b4dbdb",
+      "bytes": 1837
+    },
+    {
+      "path": "blog/assets/css/blog-runtime-tail.css",
+      "sha256": "59bc0dab1e2dba182cdb40f6a0a97d856f5aaa9fcbf3ac0a3f15975f3fdb8b39",
+      "bytes": 657
+    },
+    {
+      "path": "blog/assets/css/blog-runtime.css",
+      "sha256": "9e3a15a0b2f1790438f849696576bbe04f395a2fbd1e6c086d1af1f68ae86219",
+      "bytes": 565
+    },
+    {
+      "path": "blog/assets/css/portal-blog-bridge-v1.css",
+      "sha256": "86ee4e3835dc744647495e6350132fdbea7340b87ed2c6a63909deae027e89b6",
+      "bytes": 9639
+    },
+    {
+      "path": "compare/assets/css/compare-runtime-local.css",
+      "sha256": "b9cb071c02259781976a355f1a49a25b3db033f0d1db53b102291bf60aa66e2f",
+      "bytes": 111956
+    },
+    {
+      "path": "compare/assets/css/compare-runtime.css",
+      "sha256": "0f86a300c67ef7586ce5b17ddf28a2aaccf4578e9ab7753a375c35d6d456ca68",
+      "bytes": 391
+    },
+    {
+      "path": "compare/assets/css/portal-compare-bridge-v1.css",
+      "sha256": "7f816e3290e6f0edf92bcdefc4d63c70d813c97ec1476c0d025814011f251878",
+      "bytes": 7881
+    },
+    {
+      "path": "favicon.ico",
+      "sha256": "8db84d5ebf322e520d29749f5fa3be21de41e7d13da383dd42c1dc93407ebf81",
+      "bytes": 21055
+    },
+    {
+      "path": "hub/assets/css/hub-ui-parity-v9.2.5.css",
+      "sha256": "07f725f418371f937450ac29b975d693a635e225c626bb85b60ab01e3e38aced",
+      "bytes": 10166
+    },
+    {
+      "path": "hub/assets/css/hub-v9.2.4.css",
+      "sha256": "1764b9059c3ccb6f3e950828eb023e7f7591baba1f89358a4d7f7e969c2fafaa",
+      "bytes": 116360
+    },
+    {
+      "path": "hub/assets/img/choose/compare.svg",
+      "sha256": "6407ed276dd0c3236caa59c7c2f683e244d290935f547b4faef73b2398b9db30",
+      "bytes": 614
+    },
+    {
+      "path": "hub/assets/img/choose/deals.svg",
+      "sha256": "c8a33adabd611cdc390985f3c7e9589eb6bd9eb6d49fa5ed5c09101a8beb6b10",
+      "bytes": 601
+    },
+    {
+      "path": "hub/assets/img/choose/tracking.svg",
+      "sha256": "26873842950143ece8296e1dce0e91a3cec255d35a4b2a90a84d5ccba03a579d",
+      "bytes": 732
+    },
+    {
+      "path": "hub/assets/img/choose/warehouse.svg",
+      "sha256": "71a6c0288225d347b3feecb60d863d71fdb960f5740efc876ace85291cbf4c7e",
+      "bytes": 658
+    },
+    {
+      "path": "hub/assets/img/guides/alert.svg",
+      "sha256": "1f41ee59992c7814dcbb8ae89b595ccdbbe969aa3676e55d364768087d4044b7",
+      "bytes": 748
+    },
+    {
+      "path": "hub/assets/img/guides/compare.svg",
+      "sha256": "1e117dd8c7dd44de80b3f2a0a894ee9101915c0c44a07e8ac165e7fc301a9d6f",
+      "bytes": 762
+    },
+    {
+      "path": "hub/assets/img/guides/deals.svg",
+      "sha256": "b8ce75fd1f77ed2e6b4773c0ef069481a8b23095ca8a9d0768f4cb7ddf9ee77f",
+      "bytes": 536
+    },
+    {
+      "path": "hub/assets/img/guides/travel.svg",
+      "sha256": "ab96cf8d39e8fd60ffa511d7360571f728b01f89060ca31d0e3493f5ff99aecf",
+      "bytes": 668
+    },
+    {
+      "path": "hub/assets/img/guides/warehouse.svg",
+      "sha256": "e60f039febe9d3e2a26694540b3bc7eabda3da94ad5e8eb6fe068d9c7dde5d45",
+      "bytes": 692
+    },
+    {
+      "path": "hub/assets/img/verticals/shopping.svg",
+      "sha256": "2a808f59fca5e3eedad565370d74db7f0ce4d9092b8d598fd9fb8a949ac2c73a",
+      "bytes": 1033
+    },
+    {
+      "path": "hub/assets/img/verticals/travel.svg",
+      "sha256": "93f09188061ac4ec4bb436b04156e46dfe1aa99465836a80c58ba083be361315",
+      "bytes": 906
+    },
+    {
+      "path": "hub/assets/js/hub-v9.3.0.js",
+      "sha256": "bd882303fe0c461e26980b01949fb617b9f9fad727d7f3312cf92fc85afc765a",
+      "bytes": 15287
+    },
+    {
+      "path": "hub/assets/js/i18n-v9.1.0.js",
+      "sha256": "6f10ebef62caabdc6b94bb9eca1b2f09b19790c2266e354f47d03fa1c3472829",
+      "bytes": 505
+    },
+    {
+      "path": "llms.txt",
+      "sha256": "ada61c60c4cc18d9b9e6f5fb1686e5d40416319b061c6689b33ea11ae456b400",
+      "bytes": 1054
+    },
+    {
+      "path": "robots.txt",
+      "sha256": "0b1acea64b6ddec3387c51fd3ee25c2a2323ea588b59d63cc70f219cd1458437",
+      "bytes": 348
+    },
+    {
+      "path": "search/assets/css/chrome.css",
+      "sha256": "ed427b42c12d9c5a3bc5adf5d90dce713de94520fc4f960ff3a75f0d7400a299",
+      "bytes": 30343
+    },
+    {
+      "path": "search/assets/css/compare-forward.css",
+      "sha256": "0daff8f587db7c501784ca2ba7e075b4e7bbbb00862ae4e00b74bf384c4ab7fd",
+      "bytes": 1409
+    },
+    {
+      "path": "search/assets/css/compare.css",
+      "sha256": "8794fcc71ea2da5e5f6fb83b8d9e0c38d852454132e1a9483fd6ad9d5488611b",
+      "bytes": 354
+    },
+    {
+      "path": "search/assets/css/contact-hub.css",
+      "sha256": "5d1c8a87d498c610523766f1abc92e93e3fe8617f2fa3f2aa213296e9ff7d650",
+      "bytes": 8740
+    },
+    {
+      "path": "search/assets/css/guides.css",
+      "sha256": "120cbd38b1262b62bd71c9c5df205cedf2d186e261adb1cf87b0396d221dbfcb",
+      "bytes": 68764
+    },
+    {
+      "path": "search/assets/css/portal-blog-bridge-v1.css",
+      "sha256": "e8524da4f9b21f254a9576134e52eb860e90f460ab3a1ee7532ca49acd896f2d",
+      "bytes": 6631
+    },
+    {
+      "path": "search/assets/css/portal-bridge-v1.css",
+      "sha256": "9de4fbb44071cb3ef731f8f2fae4dbf62014a3d68deac4532dbdb8539e7522e4",
+      "bytes": 73051
+    },
+    {
+      "path": "search/assets/css/portal-compare-bridge-v1.css",
+      "sha256": "dc32320bd7a7f3d495c5a1d374f7a70a1300b01c5a626d8eaab25eb45c8920da",
+      "bytes": 6828
+    },
+    {
+      "path": "search/assets/css/site.css",
+      "sha256": "eff03c19eadfacfb0965f7c027eff9118bb903c6b6ab62089a2ae633931cffd1",
+      "bytes": 202202
+    },
+    {
+      "path": "search/assets/img/brand/dealfinder-tool.png",
+      "sha256": "a54fa8041db3c024c3540ecc82ff5fb7e998e4968f83a038e8364b78da669bde",
+      "bytes": 8904
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/accessori-ricarica.svg",
+      "sha256": "7006b8528894f0fa3863c25cb9f8eba1462eb308dde8f782c5449789c4b1082f",
+      "bytes": 1279
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/accessori-scrivania.svg",
+      "sha256": "16f81725891d88dae5402883708f9f3876e35ba98bb67b6b46e56523db6058da",
+      "bytes": 1321
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/acquisti-extra-ue.svg",
+      "sha256": "e633c6a0b5dade285e615d57ff30e886275eb272db4f717bd187d7e74f25797d",
+      "bytes": 1276
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/amazon-imballaggi-europa.svg",
+      "sha256": "6a71a88b0ebe629340b8b360a563515f9a8ad5fe1995a5b492af684d2ce9e942",
+      "bytes": 1265
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/amazon-nl-consegna-in-giornata.svg",
+      "sha256": "bc5e84acf965b7abb359e3ccd8db819a3594058bea94f7320a74b3653fe2ebd4",
+      "bytes": 1235
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/amazon-resi-seconda-vita.svg",
+      "sha256": "75f532c6d7708012f4dfeacf3ef91de44a4bbd35422755eb4f6c577d034071d9",
+      "bytes": 1273
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/black-friday-offerte.svg",
+      "sha256": "d331decf402233970b2f745d3ca80abc34b9c01b3f2cc54ec4286736fe7bac3a",
+      "bytes": 1298
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/cambi-bce.svg",
+      "sha256": "930246b0290b74a609030bbc805ed23ef7fa376000e20fdde50fb78f4b002959",
+      "bytes": 1273
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/casa-autunno-essenziali.svg",
+      "sha256": "3ba86c9da620b1b02b7ee81feb964765221e2868c6e3efa37ab16c2e85340f3b",
+      "bytes": 1246
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/casa-calda-autunno.svg",
+      "sha256": "2524bd1f707b99f19fff5ed808585bd48bc732d44f7ddc59fefdce80c6f25dce",
+      "bytes": 1242
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/che-cosa-e-asin.svg",
+      "sha256": "9b95cc7f7cb12de73ad9e6f18d9c7a761b88651f9d6e83a647f0ed68b4c019c6",
+      "bytes": 1269
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/checklist-acquisto.svg",
+      "sha256": "f5db550f38d79452b477a50992b4aebe0f1f8a4195290cf22700241e681409e7",
+      "bytes": 1297
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/come-scegliere-ereader.svg",
+      "sha256": "c02793fc25b8b9b5fa92cdd086a4c2044e0407b67792c7c9114395095801d0aa",
+      "bytes": 1293
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/coupon-sconti.svg",
+      "sha256": "7e3967b77e50318dc3a85dbc366552cdd09e320302818d16746d10320e5fa131",
+      "bytes": 1274
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/cucina-elettrodomestici.svg",
+      "sha256": "a644bbb6446318d11c25515390471bf7ce095f44d9a8e7977649c884d1224454",
+      "bytes": 1301
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/cuffie-bluetooth-guida.svg",
+      "sha256": "4a2855e6ff871bc3699bb0bb73fab6e1c660482f23b6cfe26f8a9dbb1e509fc0",
+      "bytes": 1276
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/disponibilita-venditori.svg",
+      "sha256": "1b65b9179feaf7b29c9b65c4488cf800f281beea9c043ae906b3b054311f1303",
+      "bytes": 1325
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/friggitrice-aria-compatta-cosa-valutare.svg",
+      "sha256": "200ac12f17723a545e89da188bd7921e5e2b5b93551b59118b6279a63ad618c0",
+      "bytes": 1293
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/fx-calculator.svg",
+      "sha256": "6c31f685dc80eccf0dc53b99d13c61f7ad8b99cc7a8645527b392d9f5ad2402a",
+      "bytes": 913
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/imballaggi-responsabili.svg",
+      "sha256": "d72f3da28f93c48013af7986f7e209b615f7111d724badd7b8f0a456b38cc098",
+      "bytes": 1256
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/lettura-digitale.svg",
+      "sha256": "cb2569489b252d6ddd43c3d0c38c7f2ca1d5fed3b68d949e3e5aa360c95f0dc4",
+      "bytes": 1280
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/nuovi-arrivi-amazon-verifica-modello.svg",
+      "sha256": "c267f2b23a06068ff29de64b69fd20d4555973af3b3b8384be6836d8ba88f5ce",
+      "bytes": 1264
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/nuovo-usato-renewed.svg",
+      "sha256": "b10ac92c50b1a47776064a78505ccb3c02245e9751a77a13dc840b616873900a",
+      "bytes": 1288
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/organizzare-resi.svg",
+      "sha256": "9ff92eb93bb13f2eaa9537302b5e56be436dfcff31aaa04a62b23a478f21c46e",
+      "bytes": 1243
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/prezzo-spedizione-totale.svg",
+      "sha256": "52c349bb1081d0ff572ebc541ec0de8f213f54839ff1de6873940a20b6ad30b7",
+      "bytes": 1296
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/price-timeline.svg",
+      "sha256": "119e286d517d843a70b12a407ac186def477eeca3435d806cd88844e29c987c6",
+      "bytes": 884
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/prime-in-europa.svg",
+      "sha256": "69df2699e4d98f88ad13cbd34041b702ee6dbdad42d231eea6d167e964fa1526",
+      "bytes": 1243
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/prodotti-popolari-come-valutarli.svg",
+      "sha256": "5c2a71173bafb7b842a7d541c1795ad3aa79a88d3947aa10caa97a6d406975e5",
+      "bytes": 1243
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/recensione-fire-tv-stick-4k.svg",
+      "sha256": "733e5e4040dcfed39ccddb9db57de13be273ed0969f6249a859f7ac4822fa342",
+      "bytes": 1279
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/recensione-kindle-2024.svg",
+      "sha256": "ee4625ba3fffaf4e8f3a843e6273f5cb2fb03f8f7dceb03d4bd7973a13d273fc",
+      "bytes": 1287
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/recensioni-amazon.svg",
+      "sha256": "19864c4c7b7c2c803b07837847a061dcdddd962e4794c4655f953643a1e27aa1",
+      "bytes": 1279
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/resi-garanzia.svg",
+      "sha256": "0b58d91782c7be69725dfedf36c06661b42eb4cc952426ad972115dc04e1664e",
+      "bytes": 1244
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/security-browser.svg",
+      "sha256": "e7c3c97aabde584b7c72dfaebace68f109964edab11472139a218caa173c3325",
+      "bytes": 899
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/sicurezza-account-amazon.svg",
+      "sha256": "93a95d31c87da091689427a566064f79c7007518e9d97d6fa23f0021c36460ba",
+      "bytes": 1259
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/ssd-archiviazione.svg",
+      "sha256": "faa2e380daf0dc8f1addf86b2daddb821668180e0f9229e3c00e47a57265dec6",
+      "bytes": 1306
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/ssd-board.svg",
+      "sha256": "a978b51820b4cafa2dd2d83d0008f6af54e0075eecba480059e9f883e2fcf0cf",
+      "bytes": 922
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/storico-prezzi-offerte.svg",
+      "sha256": "3831ca91cf60f674d552abef4f7b60e82e5078bba457a3419aeb9c91c6836a45",
+      "bytes": 1233
+    },
+    {
+      "path": "search/assets/img/editorial/concepts/varianti-identiche.svg",
+      "sha256": "00c0b93a95b556a9ff00f37fdeddc3d1878ddbee42a560ec5a76e9ba639077b3",
+      "bytes": 1322
+    },
+    {
+      "path": "search/assets/img/guide/filter-compatibility.svg",
+      "sha256": "25e676ee0989dcd80e76551432841f4b6c151aee7d83f9152a5f337fde80771c",
+      "bytes": 1995
+    },
+    {
+      "path": "search/assets/img/guide/how-it-works.svg",
+      "sha256": "2444fbada7ed6b83efa3f1605d264b79928f88a095637d499d978edacf6f82a7",
+      "bytes": 2063
+    },
+    {
+      "path": "search/assets/img/guide/marketplaces.svg",
+      "sha256": "19003121f0f75a6f09b4b62df1feecea7a4d4d29a0545bc9e7e0112003714266",
+      "bytes": 1911
+    },
+    {
+      "path": "search/assets/img/guide/to-amazon.svg",
+      "sha256": "a58b2bb2b49039e294014e08a8aa84848764c9653190dde616dfb95ce0f6a0ff",
+      "bytes": 1746
+    },
+    {
+      "path": "search/assets/img/how/filter.svg",
+      "sha256": "c71cd0f0a5c5b49a4754db2647357bce11a3a04f0f594f5646dcb5e6a1c51dba",
+      "bytes": 1960
+    },
+    {
+      "path": "search/assets/img/how/open.svg",
+      "sha256": "4d2944c050fe2ddd21c5212f600927f177925dea02ea82b34e966a10b0dc01d3",
+      "bytes": 1736
+    },
+    {
+      "path": "search/assets/img/how/search.svg",
+      "sha256": "4fd7581b516bd0915fd58e9cc30b13a9b50566718cb35a30c004ea2e1e2f5fad",
+      "bytes": 1763
+    },
+    {
+      "path": "search/assets/js/blog-extras.js",
+      "sha256": "99200bea51011c57098f7430cefae8f3760977065f5b5fb506369df7dd00405a",
+      "bytes": 4449
+    },
+    {
+      "path": "search/assets/js/blog.js",
+      "sha256": "f2ee0148f9c936b0d85299410a8b4588db2f1b566908998d8c248f90d32163e3",
+      "bytes": 1148
+    },
+    {
+      "path": "search/assets/js/chrome.js",
+      "sha256": "a27c0118226cfbe2feeac88f9d4fdb375d532f5185901aed1feee929ece42f39",
+      "bytes": 2611
+    },
+    {
+      "path": "search/assets/js/contact-hub-exact.js",
+      "sha256": "33b458574d4cb58b77ee98775e513e1efb3f82c45cbdf5ee5bd7c1a0359debaa",
+      "bytes": 2939
+    },
+    {
+      "path": "search/assets/js/nav-scroll.js",
+      "sha256": "835cd3e847c7b6a2cb41038a3527ca2b12b3d6eda30cf7f7c1d3826908ad6265",
+      "bytes": 2072
+    },
+    {
+      "path": "search/assets/js/portal-search-locales-v1.js",
+      "sha256": "444d651ba2f6cda381554898d934036a483bad5a1c8804d2761e1bb5bfe6cd63",
+      "bytes": 809
+    },
+    {
+      "path": "search/assets/js/portal-search-ui-v1.js",
+      "sha256": "804d2b899de4f622ad89c8ebffac3d5d2ef12d5a5876348fd14b621b25447252",
+      "bytes": 841
+    },
+    {
+      "path": "search/assets/js/site-ui.js",
+      "sha256": "08cd9bcd8cd5b7aec443515c7a310206325f425618e4f28f76ba26484ebd7a50",
+      "bytes": 2918
+    },
+    {
+      "path": "search/manifest.webmanifest",
+      "sha256": "95fd9912cf39904651775ffad672b51865ea75701724ceda058807d1dea7edfd",
+      "bytes": 480
+    },
+    {
+      "path": "site.webmanifest",
+      "sha256": "192bd5a3a7853d0688ca6eeadae000396a942cf678640f4f6a44b0bb20540a2e",
+      "bytes": 596
+    }
+  ],
+  "required_license_notices": [
+    {
+      "path": "app/modules/Account/Presentation/AccountIcons-LICENSE.txt",
+      "bytes": 3208,
+      "sha256": "b495047bd93a9b06913511076f504daba17d5bbeb3e0650f3bb53a4220329c57"
+    }
+  ]
+}
