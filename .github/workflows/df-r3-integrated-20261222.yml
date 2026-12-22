@@ -60,8 +60,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      EXPECTED: ce5110bfdda21abb49e09d83819e75aa9968dbcd867d8fdeb4a21499eaeaf662
-      EXPECTED_SIZE: '3201135'
+      EXPECTED: 4d38476c90c9bf707e6adf37b1d5d75097fd4ce3b4310cdca891e863eb4192db
+      EXPECTED_SIZE: '3200959'
     steps:
       - name: Set up PHP 8.0 before receiving any source
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
