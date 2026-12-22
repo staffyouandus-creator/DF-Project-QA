@@ -1,0 +1,42 @@
+name: Synthetic adapted subset QA
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/adapted-subset-qa.yml'
+      - 'qa/adapted-subset-v3.7.46/**'
+permissions:
+  contents: read
+jobs:
+  synthetic-adaptations:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - name: Fetch immutable public trees
+        shell: bash
+        env:
+          QA_REPO: ${{ github.repository }}
+          QA_SHA: ${{ github.sha }}
+        run: |
+          set -euo pipefail
+          [[ "$QA_REPO" =~ ^[a-zA-Z0-9._-]+/[a-zA-Z0-9._-]+$ && "$QA_SHA" =~ ^[a-f0-9]{40}$ ]]
+          git init -q "$RUNNER_TEMP/qa-src"
+          git -C "$RUNNER_TEMP/qa-src" fetch -q --depth=1 "https://github.com/$QA_REPO.git" "$QA_SHA"
+          test "$(git -C "$RUNNER_TEMP/qa-src" rev-parse FETCH_HEAD)" = "$QA_SHA"
+          git -C "$RUNNER_TEMP/qa-src" checkout -q --detach FETCH_HEAD
+          HARNESS="$RUNNER_TEMP/qa-src/qa/adapted-subset-v3.7.46"
+          COMMIT=$(cat "$HARNESS/canonical-commit.txt")
+          [[ "$COMMIT" =~ ^[a-f0-9]{40}$ ]]
+          git init -q "$RUNNER_TEMP/canonical"
+          git -C "$RUNNER_TEMP/canonical" fetch -q --depth=1 "https://github.com/staffyouandus-creator/dealfinder-next.git" "$COMMIT"
+          test "$(git -C "$RUNNER_TEMP/canonical" rev-parse FETCH_HEAD)" = "$COMMIT"
+          git -C "$RUNNER_TEMP/canonical" checkout -q --detach FETCH_HEAD
+      - name: Verify synthetic adapted source without network
+        shell: bash
+        run: |
+          set -euo pipefail
+          command -v php node python3
+          sudo unshare --net --setuid "$(id -u)" --setgid "$(id -g)" -- \
+            bash "$RUNNER_TEMP/qa-src/qa/adapted-subset-v3.7.46/run.sh" \
+            "$RUNNER_TEMP/canonical/public-adapted/v3.7.46"
