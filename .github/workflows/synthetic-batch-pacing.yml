@@ -1,0 +1,101 @@
+name: Synthetic bounded two-batch pacing contract
+on:
+  push:
+    branches: [qa-synthetic-private-mode-20261222]
+    paths: ['.github/workflows/synthetic-batch-pacing.yml']
+permissions: {}
+jobs:
+  pacing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.4']
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Independent synthetic clock, quota and transport model (no application sources)
+        shell: bash
+        run: |
+          set -euo pipefail
+          php <<'PHP'
+          <?php
+          declare(strict_types=1);
+          function check(bool $ok,string $label):void {if(!$ok)throw new RuntimeException($label);echo 'PASS '.$label.PHP_EOL;}
+          // Independent synthetic model: fake clock, zero requests, generic IDs, no production implementation.
+          final class Model {
+              public int $millis=100000000, $mono=0, $attempts=0, $reserved=0, $wait=0; 
+              public array $transport=[], $fresh=[], $identity=[], $secondRemoved=[], $dueRemoved=[];
+              public bool $enabled=true, $lock=true, $partial=false, $thirdParty=false;
+              public string $mode='normal'; public int $expiry=0,$utcDay=0,$cap=3,$previous=1,$firstDone=0;
+              public ?int $bucket=null; public bool $pace=true;
+              function __construct(){ $this->expiry=$this->second()+120;$this->utcDay=intdiv($this->second(),86400); }
+              function second():int{return intdiv($this->millis,1000);}
+              function valid():bool{return $this->enabled&&$this->lock&&$this->second()<$this->expiry&&intdiv($this->second(),86400)===$this->utcDay;}
+              function tick():void { $this->mono+=50;
+                if($this->mode==='wall-stuck')return;
+                if($this->mode==='rollback'){$this->millis-=50;return;}
+                $this->millis+=50;
+                if($this->mode==='gate-loss')$this->enabled=false;
+                if($this->mode==='lock-loss')$this->lock=false;
+                if($this->mode==='owner-loss')$this->secondRemoved=[11,12];
+                if($this->mode==='passive-fresh')$this->dueRemoved=[11,12,13,14];
+                if($this->mode==='other-traffic' && $this->second()>$this->firstDone)$this->bucket=$this->second();
+              }
+              function waitNext(int $after):bool { $start=$this->mono;
+                while($this->second()<=$after){
+                  if(!$this->valid()||$this->second()<$after||$this->mono-$start>=3000)return false;
+                  $this->tick();$this->wait+=50;
+                }
+                return $this->valid()&&$this->mono-$start<=3000;
+              }
+              function mock(array $ids):array { ++$this->attempts; $second=$this->second();
+                if($this->bucket===$second)return ['status'=>'429-budget'];
+                $this->bucket=$second;$this->transport[]=['ids'=>$ids,'at'=>$second];
+                if($this->mode==='first-error'&&$this->attempts===1)return ['status'=>'429-remote'];
+                if($this->mode==='slow-first'&&$this->attempts===1)$this->millis+=1300;
+                if($this->mode==='duplicate'&&$this->attempts===1)return ['status'=>'ok','ids'=>[$ids[0],$ids[0]],'unpriced'=>[]];
+                if($this->mode==='foreign'&&$this->attempts===1)return ['status'=>'ok','ids'=>[999],'unpriced'=>[]];
+                if($this->mode==='publisher-error'&&$this->attempts===1)return ['status'=>'invalid'];
+                if($this->mode==='missing'&&$this->attempts===1)return ['status'=>'ok','ids'=>array_slice($ids,1),'unpriced'=>[]];
+                return ['status'=>'ok','ids'=>$ids,'unpriced'=>$this->mode==='unpriced'&&$this->attempts===1?[$ids[0]]:[]];
+              }
+              function run(array $ids):string {
+                $groups=array_chunk($ids,10);$max=min(2,max(0,$this->cap-$this->previous));
+                $groups=array_slice($groups,0,$max);$this->reserved=count($groups);
+                $last=null;
+                foreach($groups as $group){
+                  if(!$this->valid())break;
+                  if($last!==null&&$this->pace&&!$this->waitNext($last))break;
+                  if(!$this->valid())break;
+                  $batch=array_values(array_diff($group,$this->secondRemoved,$this->dueRemoved));
+                  if(!$batch)continue;
+                  $r=$this->mock($batch);$last=$this->second();if($this->attempts===1)$this->firstDone=$last;
+                  if($r['status']!=='ok')break;
+                  $returned=$r['ids'];if(count($returned)!==count(array_unique($returned))||array_diff($returned,$batch))break;
+                  foreach($returned as $id){$this->identity[]=$id;if(!in_array($id,$r['unpriced'],true))$this->fresh[]=$id;}
+                  if(count($returned)!==count($batch)||$r['unpriced'])$this->partial=true;
+                }
+                $stillDue=array_diff(array_slice($ids,0,$this->reserved*10),$this->fresh,$this->secondRemoved,$this->dueRemoved);
+                return ($this->partial||$stillDue)?($this->fresh||$this->identity?'partial':'unavailable'):'ready';
+              }
+          }
+          $ids=range(1,14);
+          $m=new Model();$m->pace=false;check($m->run($ids)==='partial'&&$m->attempts===2&&count($m->transport)===1&&count($m->fresh)===10,'unpaced control reproduces two reservations one transport');
+          $m=new Model();check($m->run($ids)==='ready'&&count($m->fresh)===14&&$m->attempts===2&&$m->reserved===2&&$m->transport[0]['ids']===range(1,10)&&$m->transport[1]['ids']===range(11,14)&&$m->transport[1]['at']>$m->transport[0]['at']&&$m->wait<=3000,'valid first untouched and second four in next TPS second');
+          $m=new Model();$m->mode='slow-first';check($m->run($ids)==='ready'&&$m->transport[1]['at']>$m->firstDone,'pace relative to completion not invocation');
+          foreach(['wall-stuck','rollback','gate-loss','lock-loss'] as $mode){$m=new Model();$m->mode=$mode;check($m->run($ids)==='partial'&&$m->attempts===1&&count($m->transport)===1&&$m->wait<=3000&&$m->reserved===2,$mode.' no second dispatch no refund');}
+          $m=new Model();$m->expiry=$m->second()+1;check($m->run($ids)==='partial'&&$m->attempts===1,'permit expiry during wait');
+          $m=new Model();$m->millis=86399900;$m->utcDay=0;$m->expiry=86410;check($m->run($ids)==='partial'&&$m->attempts===1,'UTC rollover denies second group');
+          $m=new Model();$m->mode='owner-loss';check($m->run($ids)==='ready'&&$m->transport[1]['ids']===[13,14]&&$m->reserved===2,'current owner subset rechecked');
+          $m=new Model();$m->mode='passive-fresh';check($m->run($ids)==='ready'&&$m->attempts===1&&$m->reserved===2,'already fresh second group no new dispatch');
+          $m=new Model();$m->mode='other-traffic';check($m->run($ids)==='partial'&&$m->attempts===2&&count($m->transport)===1&&$m->reserved===2,'external TPS competition no retries');
+          $m=new Model();$m->mode='first-error';check($m->run($ids)==='unavailable'&&$m->attempts===1,'429 remote stops subsequent work');
+          foreach(['missing','unpriced'] as $mode){$m=new Model();$m->mode=$mode;check($m->run($ids)==='partial'&&$m->attempts===2&&count($m->fresh)===13&&$m->transport[1]['ids']===range(11,14),$mode.' ordinary partial continues authorized remaining group');}
+          foreach(['duplicate','foreign','publisher-error'] as $mode){$m=new Model();$m->mode=$mode;check($m->run($ids)==='unavailable'&&$m->attempts===1&&$m->fresh===[],$mode.' integrity failure stops');}
+          $m=new Model();$m->previous=2;check($m->run($ids)==='ready'&&$m->reserved===1&&$m->attempts===1&&$m->previous+$m->reserved===3,'remaining one daily attempt clamps selected batch');
+          $m=new Model();check($m->run(range(1,27))==='ready'&&$m->reserved===2&&$m->attempts===2&&count($m->fresh)===20,'no third unapproved group');
+          PHP
