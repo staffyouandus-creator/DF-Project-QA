@@ -31,7 +31,7 @@ jobs:
               public array $transport=[], $fresh=[], $identity=[], $secondRemoved=[], $dueRemoved=[];
               public bool $enabled=true, $lock=true, $partial=false, $thirdParty=false;
               public string $mode='normal'; public int $expiry=0,$utcDay=0,$cap=3,$previous=1,$firstDone=0;
-              public ?int $bucket=null; public bool $pace=true;
+              public ?int $bucket=null; public bool $pace=true; public float $tps=1.0;
               function __construct(){ $this->expiry=$this->second()+120;$this->utcDay=intdiv($this->second(),86400); }
               function second():int{return intdiv($this->millis,1000);}
               function valid():bool{return $this->enabled&&$this->lock&&$this->second()<$this->expiry&&intdiv($this->second(),86400)===$this->utcDay;}
@@ -43,18 +43,18 @@ jobs:
                 if($this->mode==='lock-loss')$this->lock=false;
                 if($this->mode==='owner-loss')$this->secondRemoved=[11,12];
                 if($this->mode==='passive-fresh')$this->dueRemoved=[11,12,13,14];
-                if($this->mode==='other-traffic' && $this->second()>$this->firstDone)$this->bucket=$this->second();
+                if($this->mode==='other-traffic' && $this->millis-$this->firstDone>=1050)$this->bucket=$this->millis;
               }
-              function waitNext(int $after):bool { $start=$this->mono;
-                while($this->second()<=$after){
-                  if(!$this->valid()||$this->second()<$after||$this->mono-$start>=3000)return false;
+              function waitNext(int $after):bool { $start=$this->mono;$interval=(int)ceil(1000/$this->tps)+50;if($interval>3000)return false;
+                while($this->millis-$after<$interval){
+                  if(!$this->valid()||$this->millis<$after||$this->mono-$start>=3000)return false;
                   $this->tick();$this->wait+=50;
                 }
                 return $this->valid()&&$this->mono-$start<=3000;
               }
-              function mock(array $ids):array { ++$this->attempts; $second=$this->second();
-                if($this->bucket===$second)return ['status'=>'429-budget'];
-                $this->bucket=$second;$this->transport[]=['ids'=>$ids,'at'=>$second];
+              function mock(array $ids):array { ++$this->attempts; $instant=$this->millis;
+                if($this->bucket!==null&&$instant-$this->bucket<1000/$this->tps)return ['status'=>'429-budget'];
+                $this->bucket=$instant;$this->transport[]=['ids'=>$ids,'at'=>$instant];
                 if($this->mode==='first-error'&&$this->attempts===1)return ['status'=>'429-remote'];
                 if($this->mode==='slow-first'&&$this->attempts===1)$this->millis+=1300;
                 if($this->mode==='duplicate'&&$this->attempts===1)return ['status'=>'ok','ids'=>[$ids[0],$ids[0]],'unpriced'=>[]];
@@ -73,7 +73,7 @@ jobs:
                   if(!$this->valid())break;
                   $batch=array_values(array_diff($group,$this->secondRemoved,$this->dueRemoved));
                   if(!$batch)continue;
-                  $r=$this->mock($batch);$last=$this->second();if($this->attempts===1)$this->firstDone=$last;
+                  $r=$this->mock($batch);$last=$this->millis;if($this->attempts===1)$this->firstDone=$last;
                   if($r['status']!=='ok')break;
                   $returned=$r['ids'];if(count($returned)!==count(array_unique($returned))||array_diff($returned,$batch))break;
                   foreach($returned as $id){$this->identity[]=$id;if(!in_array($id,$r['unpriced'],true))$this->fresh[]=$id;}
@@ -85,8 +85,10 @@ jobs:
           }
           $ids=range(1,14);
           $m=new Model();$m->pace=false;check($m->run($ids)==='partial'&&$m->attempts===2&&count($m->transport)===1&&count($m->fresh)===10,'unpaced control reproduces two reservations one transport');
-          $m=new Model();check($m->run($ids)==='ready'&&count($m->fresh)===14&&$m->attempts===2&&$m->reserved===2&&$m->transport[0]['ids']===range(1,10)&&$m->transport[1]['ids']===range(11,14)&&$m->transport[1]['at']>$m->transport[0]['at']&&$m->wait<=3000,'valid first untouched and second four in next TPS second');
-          $m=new Model();$m->mode='slow-first';check($m->run($ids)==='ready'&&$m->transport[1]['at']>$m->firstDone,'pace relative to completion not invocation');
+          $m=new Model();check($m->run($ids)==='ready'&&count($m->fresh)===14&&$m->attempts===2&&$m->reserved===2&&$m->transport[0]['ids']===range(1,10)&&$m->transport[1]['ids']===range(11,14)&&$m->transport[1]['at']-$m->firstDone>=1050&&$m->wait===1050,'valid first untouched and second four after full sliding interval');
+          $m=new Model();$m->mode='slow-first';check($m->run($ids)==='ready'&&$m->transport[1]['at']-$m->firstDone>=1050,'pace relative to completion not invocation');
+          $m=new Model();$m->millis+=900;check($m->run($ids)==='ready'&&$m->wait===1050&&$m->transport[1]['at']-$m->transport[0]['at']>=1050,'calendar boundary does not bypass sliding budget');
+          $m=new Model();$m->tps=0.2;check($m->run($ids)==='partial'&&$m->attempts===1&&$m->wait<=3000,'interval exceeding wait bound stops conservatively');
           foreach(['wall-stuck','rollback','gate-loss','lock-loss'] as $mode){$m=new Model();$m->mode=$mode;check($m->run($ids)==='partial'&&$m->attempts===1&&count($m->transport)===1&&$m->wait<=3000&&$m->reserved===2,$mode.' no second dispatch no refund');}
           $m=new Model();$m->expiry=$m->second()+1;check($m->run($ids)==='partial'&&$m->attempts===1,'permit expiry during wait');
           $m=new Model();$m->millis=86399900;$m->utcDay=0;$m->expiry=86410;check($m->run($ids)==='partial'&&$m->attempts===1,'UTC rollover denies second group');
