@@ -10,8 +10,8 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 35
     env:
-      EXPECTED: 1db640e95b6fdbab21f440117b319bfa791807be61f19aac98e2d57f4a4d963e
-      EXPECTED_SIZE: '3183475'
+      EXPECTED: 46b6e95b8558268422853532b881979bfe8924bba8e790e2c6451144c23f9c3d
+      EXPECTED_SIZE: '3185598'
     steps:
       - name: Set up PHP 8.0 before receiving any source
         uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
@@ -99,7 +99,7 @@ jobs:
           d=pathlib.Path(os.environ['D']); dest=d/'private-lab';dest.mkdir(mode=0o700)
           with zipfile.ZipFile(d/'payload.zip') as z:
               members=z.infolist()
-              assert len(members)==13 and len({m.filename for m in members})==13 and sum(m.file_size for m in members)<10_000_000
+              assert len(members)==14 and len({m.filename for m in members})==14 and sum(m.file_size for m in members)<10_000_000
               for m in members:
                   name=m.filename; p=pathlib.PurePosixPath(name)
                   assert not p.is_absolute() and '..' not in p.parts and '\\' not in name
