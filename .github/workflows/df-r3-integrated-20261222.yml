@@ -1,0 +1,221 @@
+name: DealFinder R3 v3.7.45.26 atomic SQL migration and HTTP regression
+on:
+  push:
+    branches: ['qa/r3-integrated-20261222']
+    paths: ['.github/workflows/df-r3-integrated-20261222.yml']
+permissions: {}
+jobs:
+  maintenance-gate:
+    if: github.repository == 'staffyouandus-creator/dealfinder-qa' && github.ref == 'refs/heads/qa/r3-integrated-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 8
+    steps:
+      - name: Synthetic maintenance gate and nested rewrite verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker pull httpd:2.4
+          APACHE_DIGEST=$(docker image inspect --format '{{index .RepoDigests 0}}' httpd:2.4)
+          test -n "$APACHE_DIGEST"
+          docker run --rm --network none -i "$APACHE_DIGEST" bash -se <<'BASH'
+          set -euo pipefail
+          cd /usr/local/apache2
+          sed -i -e 's/^#LoadModule rewrite_module/LoadModule rewrite_module/' -e 's/AllowOverride None/AllowOverride All/' conf/httpd.conf
+          mkdir -p htdocs/{admin,account,api/v1/interop,search/api,compare,blog,hub/api,tools,app/modules/search-engine}
+          for p in index.php account/index.php admin/index.php api/v1/account.php api/v1/interop/mcp.php search/api/search.php compare/index.php blog/index.php hub/api/store-media-sync.php tools/maintenance-account-push.php tools/maintenance-account-retention.php app/index.php app/modules/search-engine/index.php; do printf 'EXECUTION_MARKER\n' > "htdocs/$p"; done
+          printf 'RewriteEngine On\nRewriteRule ^nested$ index.php [L]\n' > htdocs/blog/.htaccess
+          printf 'RewriteEngine On\nRewriteRule ^search$ search.php [L]\n' > htdocs/search/api/.htaccess
+          printf 'Require all denied\n' > htdocs/app/.htaccess
+          htpasswd -bc /tmp/df_gate_users gateuser gatepass >/dev/null
+          printf 'AuthType Basic\nAuthName "GateFixture"\nAuthUserFile /tmp/df_gate_users\nRequire valid-user\nRewriteEngine On\nRewriteRule ^dashboard$ index.php [L]\n' > htdocs/admin/.htaccess
+          printf 'RewriteEngine On\nRewriteRule ^home$ index.php [L]\n' > /tmp/df_original
+          cp /tmp/df_original htdocs/.htaccess
+          httpd -t; httpd -k start; sleep 1
+          function req(){ local expected=$1 verb=$2 path=$3 auth=${4:-}; local line; exec 9<>/dev/tcp/127.0.0.1/80; printf '%s %s HTTP/1.1\r\nHost: localhost\r\nConnection: close\r\n' "$verb" "$path" >&9; if [[ -n "$auth" ]]; then printf 'Authorization: Basic %s\r\n' "$auth" >&9; fi; printf 'Content-Length: 0\r\n\r\n' >&9; IFS= read -r line <&9; exec 9>&-; exec 9<&-; [[ "$line" =~ ^HTTP/1\.[01]\ ($expected)\  ]] || { printf 'FAIL %s %s expected %s got %s\n' "$verb" "$path" "$expected" "$line" >&2; exit 1; }; printf 'PASS %s %s %s\n' "$verb" "$path" "$expected"; }
+          AUTH=$(printf 'gateuser:gatepass' | base64 -w0)
+          paths=(/index.php /home /account/index.php /api/v1/account.php /api/v1/interop/mcp.php /search/api/search.php /search/api/search /compare/index.php /blog/index.php /blog/nested /hub/api/store-media-sync.php /tools/maintenance-account-push.php /tools/maintenance-account-retention.php)
+          for p in "${paths[@]}"; do req 200 GET "$p"; done
+          req 200 GET /admin/dashboard "$AUTH"; req 401 GET /admin/dashboard; req 403 GET /app/index.php
+          cat >/tmp/preamble <<'HT'
+          # BEGIN DF R3 TEMPORARY MAINTENANCE - DO NOT LEAVE ACTIVE
+          ErrorDocument 503 "DealFinder temporaneamente in manutenzione. Riprova tra poco."
+          <IfModule mod_rewrite.c>
+           RewriteEngine On
+           RewriteOptions InheritDownBefore
+           RewriteRule ^ - [R=503,L]
+          </IfModule>
+          # END DF R3 TEMPORARY MAINTENANCE
+          
+          HT
+          cat /tmp/preamble /tmp/df_original > htdocs/.htaccess
+          for p in "${paths[@]}"; do req 503 GET "$p"; req 503 POST "$p"; done
+          req 503 GET /admin/dashboard "$AUTH"; req 503 POST /admin/dashboard "$AUTH"; req '401|503' GET /admin/dashboard; req '403|503' GET /app/index.php
+          cp /tmp/df_original htdocs/.htaccess; cmp /tmp/df_original htdocs/.htaccess
+          for p in "${paths[@]}"; do req 200 GET "$p"; done
+          req 200 GET /admin/dashboard "$AUTH"; req 403 GET /app/index.php
+          httpd -k stop; echo 'PASS maintenance gate synthetic and rollback'
+          BASH
+  integration:
+    if: github.repository == 'staffyouandus-creator/dealfinder-qa' && github.ref == 'refs/heads/qa/r3-integrated-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      EXPECTED: ce5110bfdda21abb49e09d83819e75aa9968dbcd867d8fdeb4a21499eaeaf662
+      EXPECTED_SIZE: '3201135'
+    steps:
+      - name: Set up PHP 8.0 before receiving any source
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, curl, dom, openssl
+          coverage: none
+      - name: Set up PHP 8.4 before receiving any source
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, curl, dom, openssl
+          coverage: none
+      - name: Verify native toolchain and pre-pull isolated MySQL
+        run: |
+          set -euo pipefail
+          for v in 8.0 8.4; do
+            "php$v" -r 'if(!extension_loaded("pdo_mysql")||!extension_loaded("mbstring")||!extension_loaded("curl")||!extension_loaded("dom")||!extension_loaded("openssl")) exit(1); echo PHP_VERSION,"\n";'
+          done
+          sudo unshare --net bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1'
+          docker pull mysql:8.0
+      - name: Generate transient receiving key
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/df-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$d"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$d/private.pem" >/dev/null 2>&1
+          openssl pkey -in "$d/private.pem" -pubout -out "$d/public.pem"
+      - name: Publish only ephemeral public key
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-r3-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/df-r3-${{ github.run_id }}-${{ github.run_attempt }}/public.pem
+          retention-days: 1
+          if-no-files-found: error
+      - name: Receive ciphertext, verify and unpack private lab
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export D="$RUNNER_TEMP/df-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export BASE="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/qa/r3-integrated-20261222/incoming/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in $(seq 1 140); do
+            if curl --silent --fail --proto '=https' --max-filesize 4096 --max-time 10 -o "$D/manifest.part" "$BASE/manifest.json?poll=$GITHUB_RUN_ID-$i"; then
+              mv "$D/manifest.part" "$D/manifest.json"; break
+            fi
+            sleep 5
+          done
+          test -s "$D/manifest.json"
+          python3 <<'PY' >"$D/transport.log" 2>&1 || { echo 'FAIL ciphertext download'; exit 1; }
+          import os,json,base64,hashlib,urllib.request,pathlib
+          d=pathlib.Path(os.environ['D']);m=json.loads((d/'manifest.json').read_text())
+          assert set(m)=={'n','size','sha256'}
+          assert type(m['n']) is int and 1<=m['n']<=12
+          assert m['size']==int(os.environ['EXPECTED_SIZE'])+418
+          result=bytearray()
+          for i in range(m['n']):
+              u=os.environ['BASE']+f'/part-{i:02d}.b64'
+              with urllib.request.urlopen(u,timeout=25) as f: b=f.read(600001)
+              assert 0<len(b)<=600000
+              part=base64.b64decode(b.strip(),validate=True)
+              assert 0<len(part)<=393216
+              result.extend(part)
+              assert len(result)<=m['size']
+          assert len(result)==m['size'] and hashlib.sha256(result).hexdigest()==m['sha256']
+          (d/'envelope.bin').write_bytes(result)
+          PY
+          node <<'NODE' >"$D/decrypt.log" 2>&1 || { echo 'FAIL authenticated payload'; exit 1; }
+          const c=require('node:crypto'),fs=require('node:fs'),e=process.env;
+          const d=e.D,b=fs.readFileSync(d+'/envelope.bin'),expected=e.EXPECTED;
+          if(b.length!==Number(e.EXPECTED_SIZE)+418||!b.subarray(0,6).equals(Buffer.from('DFQA1\n')))throw Error('format');
+          const key=c.privateDecrypt({key:fs.readFileSync(d+'/private.pem'),padding:c.constants.RSA_PKCS1_OAEP_PADDING,oaepHash:'sha256'},b.subarray(6,390));
+          if(key.length!==32)throw Error('key');
+          const dec=c.createDecipheriv('aes-256-gcm',key,b.subarray(390,402));
+          dec.setAAD(Buffer.from(['dfqa-r3',e.GITHUB_REPOSITORY,e.GITHUB_RUN_ID,e.GITHUB_RUN_ATTEMPT,e.GITHUB_SHA,expected].join('|')));
+          dec.setAuthTag(b.subarray(-16));
+          const p=Buffer.concat([dec.update(b.subarray(402,-16)),dec.final()]);
+          if(p.length!==Number(e.EXPECTED_SIZE)||c.createHash('sha256').update(p).digest('hex')!==expected)throw Error('digest');
+          fs.writeFileSync(d+'/payload.zip',p,{mode:0o600});
+          NODE
+          rm -f -- "$D/private.pem"
+          python3 <<'PY' >"$D/extraction.log" 2>&1 || { echo 'FAIL private archive validation'; exit 1; }
+          import os,pathlib,zipfile,stat
+          d=pathlib.Path(os.environ['D']); dest=d/'private-lab';dest.mkdir(mode=0o700)
+          with zipfile.ZipFile(d/'payload.zip') as z:
+              members=z.infolist()
+              assert len(members)==28 and len({m.filename for m in members})==28 and sum(m.file_size for m in members)<10_000_000
+              for m in members:
+                  name=m.filename; p=pathlib.PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in name
+                  assert not m.is_dir() and stat.S_IFMT(m.external_attr>>16) in (0,stat.S_IFREG)
+                  target=dest.joinpath(*p.parts);target.parent.mkdir(parents=True,exist_ok=True)
+                  with target.open('xb') as f:f.write(z.read(m))
+              assert (dest/'lab/run.sh').is_file()
+          PY
+          echo 'PASS encrypted lab integrity'
+      - name: Run real PHP MySQL HTTP suite with network isolated
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/df-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          overall=0
+          for v in 8.0 8.4; do
+            bin="$(command -v php$v)"
+            if sudo unshare --net bash -c 'set -e; ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env -i HOME="$2" PATH="$3" RUNNER_TEMP="$4" PHP_BIN="$5" bash "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP" "$bin" "$d/private-lab/lab/run.sh" >"$d/test-$v.log" 2>&1; then
+              echo "PASS PHP $v integrated regression"
+            else
+              echo "FAIL PHP $v integrated regression; private diagnostic encrypted"
+              overall=1
+            fi
+          done
+          exit "$overall"
+      - name: Encrypt diagnostics for the private reviewer
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export D="$RUNNER_TEMP/df-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test -d "$D" || exit 0
+          cat >"$D/reviewer-public.pem" <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAtyuKhWd6dBVW/VNKOPFL
+          nTrsKGcO7jYS0Gg4z6qUaLbO8JQ0dfjwpma/kWbVXYgFYzOJHredA2Fdu7qjN9F7
+          N6hy3IaHZd3q8DNM5Lq1vhCVTBWRj2qnVuYvPeTzb8GR67Ux4GhjZLs5ql8UZXjd
+          JW7AfeHyolUYBHWXuzqyjOxNzjaWk8NkSYbDbhRJIgi6QZ5TQJa+Chlumvh7vhVd
+          qqxReXoqAskwtFAYR4y1PXg4BEweUoM3FYQyNlQBZS+eyICJPYyd4NjmA732rSzQ
+          zzOSbWpEovZb4mC0YRAdF2YY9i/YfMLBWHosBIiBdlziIE2sok2mnOzI3QcWLeWU
+          VeuuGVMf3adKlABvmBUshfvOqz4z425xWir3UK25J80ShEk0Udi9XLO2baFpgp1+
+          7T+HUausiMO9MtOv5HxeMMGEECzDjRcPrVOYtnjv/Pk9JQMQfd/kE36xrEBxKC2p
+          g3fyqDEDgIClQpoWQxpWXT2adBQLQNww50sY3APcym63AgMBAAE=
+          -----END PUBLIC KEY-----
+          PEM
+          node <<'NODE' > /dev/null 2>&1 || { echo 'FAIL encrypting diagnostics'; exit 1; }
+          const c=require('node:crypto'),fs=require('node:fs'),e=process.env,d=e.D;
+          const logs={};for(const n of ['transport.log','decrypt.log','extraction.log','test-8.0.log','test-8.4.log'])if(fs.existsSync(d+'/'+n))logs[n]=fs.readFileSync(d+'/'+n).subarray(0,262144).toString('utf8');
+          const p=Buffer.from(JSON.stringify(logs));const key=c.randomBytes(32),nonce=c.randomBytes(12);
+          const wrapped=c.publicEncrypt({key:fs.readFileSync(d+'/reviewer-public.pem'),padding:c.constants.RSA_PKCS1_OAEP_PADDING,oaepHash:'sha256'},key);
+          const enc=c.createCipheriv('aes-256-gcm',key,nonce);
+          enc.setAAD(Buffer.from(['dfqa-r3-diagnostic',e.GITHUB_REPOSITORY,e.GITHUB_RUN_ID,e.GITHUB_RUN_ATTEMPT,e.GITHUB_SHA].join('|')));
+          const ciphertext=Buffer.concat([enc.update(p),enc.final()]);
+          fs.writeFileSync(d+'/diagnostics.bin',Buffer.concat([Buffer.from('DFQA1\n'),wrapped,nonce,ciphertext,enc.getAuthTag()]),{mode:0o600});
+          NODE
+      - name: Publish encrypted diagnostic only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-r3-private-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/df-r3-${{ github.run_id }}-${{ github.run_attempt }}/diagnostics.bin
+          if-no-files-found: ignore
+          retention-days: 1
+      - name: Remove all private files
+        if: always()
+        shell: bash
+        run: rm -rf -- "$RUNNER_TEMP/df-r3-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
