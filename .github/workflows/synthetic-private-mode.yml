@@ -1,0 +1,80 @@
+name: Synthetic private-file mode contract
+on:
+  push:
+    branches: [qa-synthetic-private-mode-20261222]
+    paths: ['.github/workflows/synthetic-private-mode.yml']
+permissions: {}
+jobs:
+  contract:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        php: ['8.0', '8.4']
+    steps:
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php }}
+          coverage: none
+      - name: Synthetic filesystem isolation only (no application, secrets or site requests)
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          base=$(mktemp -d)
+          trap 'rm -rf -- "$base"' EXIT
+          root="$base/site"
+          mkdir -p "$root/config" "$base/sibling"
+          cat > "$root/contract.php" <<'PHP'
+          <?php
+          declare(strict_types=1);
+          // Independent synthetic model of a narrow group-readable exception.
+          $root=realpath($argv[1]); $case=$argv[2];
+          if(!$root || PHP_SAPI!=='cli') throw new RuntimeException('fixture');
+          function check(bool $ok,string $label):void { if(!$ok) throw new RuntimeException($label); echo 'PASS '.$label.PHP_EOL; }
+          function narrowBoundary(string $root):bool {
+              $entries=array_filter(explode(PATH_SEPARATOR,(string)ini_get('open_basedir')));
+              $roots=[];
+              foreach($entries as $entry) { $resolved=@realpath($entry); if(is_string($resolved)) $roots[]=$resolved; }
+              if(!in_array($root,$roots,true)) return false;
+              foreach($roots as $path) if($path!==$root && str_starts_with($root,rtrim($path,'/').'/')) return false;
+              return true;
+          }
+          $canonical=$root.'/config/sample.json';
+          $cases=[
+            'owner-only'=>[0600,false,true,true],
+            'disabled-group'=>[0640,false,true,false],
+            'unconfined-group'=>[0640,true,true,false],
+            'confined-group'=>[0640,true,true,true],
+            'broad-parent-group'=>[0640,true,true,false],
+            'root-sibling-group'=>[0640,true,true,true],
+            'world-readable'=>[0644,true,true,false],
+            'group-writable'=>[0660,true,true,false],
+            'world-group-writable'=>[0664,true,true,false],
+            'noncanonical-group'=>[0640,true,false,false],
+          ];
+          [$mode,$consent,$canonicalPath,$expected]=$cases[$case];
+          $payload="{\"fixture\":true}\n";
+          check(file_put_contents($canonical,$payload)===strlen($payload),'synthetic bytes');
+          check(chmod($canonical,$mode),'chmod'); clearstatcache(true,$canonical);
+          $h=fopen($canonical,'rb');$st=fstat($h);$read=stream_get_contents($h);fclose($h);
+          check(($st['mode']&07777)===$mode && ($st['mode']&0170000)===0100000 && $st['nlink']===1 && $read===$payload,'exact generic Unix stat and read');
+          $requested=$canonicalPath?$canonical:$root.'/config/../config/sample.json';
+          $group=($st['mode']&07777)===0640;
+          $ownerOnly=($st['mode']&077)===0;
+          $accepted=realpath($requested)===$requested && ($ownerOnly || ($consent && $group && $requested===$canonical && narrowBoundary($root)));
+          check($accepted===$expected,$case); unlink($canonical);
+          PHP
+          run(){ php -d "open_basedir=$1" "$root/contract.php" "$root" "$2"; }
+          run '' owner-only
+          run '' unconfined-group
+          run "$root" disabled-group
+          run "$root" confined-group
+          run "$root:$base" broad-parent-group
+          run "$root:$base/sibling" root-sibling-group
+          run "$root" world-readable
+          run "$root" group-writable
+          run "$root" world-group-writable
+          run "$root" noncanonical-group
+          php -v | head -1
