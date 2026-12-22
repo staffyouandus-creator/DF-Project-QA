@@ -1,0 +1,183 @@
+name: DealFinder R4 v3.7.45.27 modular HTTP routing regression
+on:
+  push:
+    branches: ['qa/r4-integrated-20261222']
+    paths: ['.github/workflows/df-r4-integrated-20261222.yml']
+permissions: {}
+jobs:
+  integration:
+    if: github.repository == 'staffyouandus-creator/dealfinder-qa' && github.ref == 'refs/heads/qa/r4-integrated-20261222'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 35
+    env:
+      EXPECTED: d6408acabf99558d1cad36ded1034517c33465a4c959d86036bd628530421cd9
+      EXPECTED_SIZE: '3895055'
+    steps:
+      - name: Set up PHP 8.0 before receiving any source
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.0'
+          extensions: pdo_mysql, mbstring, curl, dom, openssl
+          coverage: none
+      - name: Set up PHP 8.4 before receiving any source
+        uses: shivammathur/setup-php@c91f2a269170e088f7ac26baf75b2ed61772ce8a
+        with:
+          php-version: '8.4'
+          extensions: pdo_mysql, mbstring, curl, dom, openssl
+          coverage: none
+      - name: Verify native toolchain and pre-pull isolated MySQL
+        run: |
+          set -euo pipefail
+          for v in 8.0 8.4; do
+            "php$v" -r 'if(!extension_loaded("pdo_mysql")||!extension_loaded("mbstring")||!extension_loaded("curl")||!extension_loaded("dom")||!extension_loaded("openssl")) exit(1); echo PHP_VERSION,"\n";'
+          done
+          sudo unshare --net bash -c 'ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1'
+          docker pull mysql:8.0
+          docker pull php:8.4-apache
+      - name: Generate transient receiving key
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/df-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          mkdir -p "$d"
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:3072 -out "$d/private.pem" >/dev/null 2>&1
+          openssl pkey -in "$d/private.pem" -pubout -out "$d/public.pem"
+      - name: Publish only ephemeral public key
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-r4-public-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/df-r4-${{ github.run_id }}-${{ github.run_attempt }}/public.pem
+          retention-days: 1
+          if-no-files-found: error
+      - name: Receive ciphertext, verify and unpack private lab
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export D="$RUNNER_TEMP/df-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          export BASE="https://raw.githubusercontent.com/$GITHUB_REPOSITORY/refs/heads/qa/r4-integrated-20261222/incoming/$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          for i in $(seq 1 140); do
+            if curl --silent --fail --proto '=https' --max-filesize 4096 --max-time 10 -o "$D/manifest.part" "$BASE/manifest.json?poll=$GITHUB_RUN_ID-$i"; then
+              mv "$D/manifest.part" "$D/manifest.json"; break
+            fi
+            sleep 5
+          done
+          test -s "$D/manifest.json"
+          python3 <<'PY' >"$D/transport.log" 2>&1 || { echo 'FAIL ciphertext download'; exit 1; }
+          import os,json,base64,hashlib,urllib.request,pathlib
+          d=pathlib.Path(os.environ['D']);m=json.loads((d/'manifest.json').read_text())
+          assert set(m)=={'n','size','sha256'}
+          assert type(m['n']) is int and 1<=m['n']<=12
+          assert m['size']==int(os.environ['EXPECTED_SIZE'])+418
+          result=bytearray()
+          for i in range(m['n']):
+              u=os.environ['BASE']+f'/part-{i:02d}.b64'
+              with urllib.request.urlopen(u,timeout=25) as f: b=f.read(600001)
+              assert 0<len(b)<=600000
+              part=base64.b64decode(b.strip(),validate=True)
+              assert 0<len(part)<=393216
+              result.extend(part)
+              assert len(result)<=m['size']
+          assert len(result)==m['size'] and hashlib.sha256(result).hexdigest()==m['sha256']
+          (d/'envelope.bin').write_bytes(result)
+          PY
+          node <<'NODE' >"$D/decrypt.log" 2>&1 || { echo 'FAIL authenticated payload'; exit 1; }
+          const c=require('node:crypto'),fs=require('node:fs'),e=process.env;
+          const d=e.D,b=fs.readFileSync(d+'/envelope.bin'),expected=e.EXPECTED;
+          if(b.length!==Number(e.EXPECTED_SIZE)+418||!b.subarray(0,6).equals(Buffer.from('DFQA1\n')))throw Error('format');
+          const key=c.privateDecrypt({key:fs.readFileSync(d+'/private.pem'),padding:c.constants.RSA_PKCS1_OAEP_PADDING,oaepHash:'sha256'},b.subarray(6,390));
+          if(key.length!==32)throw Error('key');
+          const dec=c.createDecipheriv('aes-256-gcm',key,b.subarray(390,402));
+          dec.setAAD(Buffer.from(['dfqa-r4',e.GITHUB_REPOSITORY,e.GITHUB_RUN_ID,e.GITHUB_RUN_ATTEMPT,e.GITHUB_SHA,expected].join('|')));
+          dec.setAuthTag(b.subarray(-16));
+          const p=Buffer.concat([dec.update(b.subarray(402,-16)),dec.final()]);
+          if(p.length!==Number(e.EXPECTED_SIZE)||c.createHash('sha256').update(p).digest('hex')!==expected)throw Error('digest');
+          fs.writeFileSync(d+'/payload.zip',p,{mode:0o600});
+          NODE
+          rm -f -- "$D/private.pem"
+          python3 <<'PY' >"$D/extraction.log" 2>&1 || { echo 'FAIL private archive validation'; exit 1; }
+          import os,pathlib,zipfile,stat
+          d=pathlib.Path(os.environ['D']); dest=d/'private-lab';dest.mkdir(mode=0o700)
+          with zipfile.ZipFile(d/'payload.zip') as z:
+              members=z.infolist()
+              assert len(members)==29 and len({m.filename for m in members})==29 and sum(m.file_size for m in members)<10_000_000
+              for m in members:
+                  name=m.filename; p=pathlib.PurePosixPath(name)
+                  assert not p.is_absolute() and '..' not in p.parts and '\\' not in name
+                  assert not m.is_dir() and stat.S_IFMT(m.external_attr>>16) in (0,stat.S_IFREG)
+                  target=dest.joinpath(*p.parts);target.parent.mkdir(parents=True,exist_ok=True)
+                  with target.open('xb') as f:f.write(z.read(m))
+              assert (dest/'lab/run.sh').is_file()
+          PY
+          echo 'PASS encrypted lab integrity'
+      - name: Run real PHP MySQL HTTP suite with network isolated
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          d="$RUNNER_TEMP/df-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          overall=0
+          if {
+            mkdir -p "$d/apache-roots"
+            python3 "$d/private-lab/lab/assemble-r4.py" "$d/private-lab" "$d/apache-roots"
+            IMAGE="$(docker image inspect --format '{{index .RepoDigests 0}}' php:8.4-apache)"
+            python3 "$d/private-lab/apache-lab/qa-apache-r4.py" "$d/apache-roots/baseline" "$d/apache-roots/candidate" "$IMAGE"
+          } >"$d/test-apache.log" 2>&1; then
+            echo "PASS Apache route and protections parity"
+          else
+            echo "FAIL Apache route parity; private diagnostic encrypted"
+            overall=1
+          fi
+          for v in 8.0 8.4; do
+            bin="$(command -v php$v)"
+            if sudo unshare --net bash -c 'set -e; ip link set lo up; test "$(ip -o link show | wc -l)" -eq 1; exec runuser -u "$1" -- env -i HOME="$2" PATH="$3" RUNNER_TEMP="$4" PHP_BIN="$5" bash "$6"' _ "$USER" "$HOME" "$PATH" "$RUNNER_TEMP" "$bin" "$d/private-lab/lab/run.sh" >"$d/test-$v.log" 2>&1; then
+              echo "PASS PHP $v integrated regression"
+            else
+              echo "FAIL PHP $v integrated regression; private diagnostic encrypted"
+              overall=1
+            fi
+          done
+          exit "$overall"
+      - name: Encrypt diagnostics for the private reviewer
+        if: always()
+        shell: bash
+        run: |
+          set -euo pipefail
+          umask 077
+          export D="$RUNNER_TEMP/df-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
+          test -d "$D" || exit 0
+          cat >"$D/reviewer-public.pem" <<'PEM'
+          -----BEGIN PUBLIC KEY-----
+          MIIBojANBgkqhkiG9w0BAQEFAAOCAY8AMIIBigKCAYEAumGIn2QVwbx7xZ2X/SP1
+          +Y6N8Slydp5FsPdNYnub+9XSTb+WNemhhGzd8wTgmggP8eZBvp2To8U9VLdAYUyv
+          woYiLtM+qJT3HIdCVbqlJa4NXMedDZwOAdymZZa8G435MgOlI36moLX3oP1hZ68n
+          UvKqxuhwbsnlm+p7K0f9yiZjap9P42aSZyd/nx74FLADRZuDsHo7GC69qgohbdvh
+          BP/6HhIug6WQAAy0ag0y4qLvhAczCK6Ve9TtVp674dLiHpoN4ow7hiqhxp7SFFg2
+          cTBpsPxgkggzUjTKQ6rXzuPmYb1rqHOh6D5FRnRRvPKOdT/M8RNBLcVup+8e/fex
+          +wui+xLKMbGCraFdrzBeH6SNUnmz5RZa4aBCYQTDGW9cpw4oCROMkd6oeLokVO5g
+          7cMpZ9pxiCd0mB1ZmV+yIq4YzFDQkPMuIqZRVV7CgR9UtF4CRB7t4e2ONKNMdCI6
+          RLooM/a+DLT+bcD8IZq23xQukQ13hrWcaB4H8PWoE8f/AgMBAAE=
+          -----END PUBLIC KEY-----
+          PEM
+          node <<'NODE' > /dev/null 2>&1 || { echo 'FAIL encrypting diagnostics'; exit 1; }
+          const c=require('node:crypto'),fs=require('node:fs'),e=process.env,d=e.D;
+          const logs={};for(const n of ['transport.log','decrypt.log','extraction.log','test-8.0.log','test-8.4.log','test-apache.log'])if(fs.existsSync(d+'/'+n))logs[n]=fs.readFileSync(d+'/'+n).subarray(0,262144).toString('utf8');
+          const p=Buffer.from(JSON.stringify(logs));const key=c.randomBytes(32),nonce=c.randomBytes(12);
+          const wrapped=c.publicEncrypt({key:fs.readFileSync(d+'/reviewer-public.pem'),padding:c.constants.RSA_PKCS1_OAEP_PADDING,oaepHash:'sha256'},key);
+          const enc=c.createCipheriv('aes-256-gcm',key,nonce);
+          enc.setAAD(Buffer.from(['dfqa-r4-diagnostic',e.GITHUB_REPOSITORY,e.GITHUB_RUN_ID,e.GITHUB_RUN_ATTEMPT,e.GITHUB_SHA].join('|')));
+          const ciphertext=Buffer.concat([enc.update(p),enc.final()]);
+          fs.writeFileSync(d+'/diagnostics.bin',Buffer.concat([Buffer.from('DFQA1\n'),wrapped,nonce,ciphertext,enc.getAuthTag()]),{mode:0o600});
+          NODE
+      - name: Publish encrypted diagnostic only
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: df-r4-private-diagnostic-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/df-r4-${{ github.run_id }}-${{ github.run_attempt }}/diagnostics.bin
+          if-no-files-found: ignore
+          retention-days: 1
+      - name: Remove all private files
+        if: always()
+        shell: bash
+        run: rm -rf -- "$RUNNER_TEMP/df-r4-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT"
