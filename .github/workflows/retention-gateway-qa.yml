@@ -1,13 +1,17 @@
-name: DealFinder retention gateway QA
+name: DealFinder retention gateway — verifica live manuale autorizzata
+# Not part of synthetic QA. Only an explicitly authorized manual check of the live endpoint.
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
-    paths:
-      - '.github/workflows/retention-gateway-qa.yml'
+    inputs:
+      confirm_live_probe:
+        description: 'Autorizzo esplicitamente le richieste di verifica sul portale reale'
+        type: boolean
+        required: true
+        default: false
 permissions: {}
 jobs:
   unauthenticated-contract:
+    if: ${{ inputs.confirm_live_probe == true }}
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
