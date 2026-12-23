@@ -1,7 +1,7 @@
 {
   "version": "3.7.46",
   "scope": "independent synthetic adaptations; not installable",
-  "readme_sha256": "3032a80c4aa89c7399d5ba914ba0ed06420d5f046334e4a89bc1ef76bd90a0a2",
+  "readme_sha256": "70a8a6f129581298e1ffeed25e11909e66cde88e5b4c131703fe722a82eb2643",
   "files": [
     {
       "path": "infrastructure/README.md",

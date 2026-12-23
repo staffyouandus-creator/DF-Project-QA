@@ -28,7 +28,7 @@ jobs:
       - name: Checkout previously published synthetic fixtures at pinned commit
         uses: actions/checkout@v4
         with:
-          repository: staffyouandus-creator/dealfinder-next
+          repository: staffyouandus-creator/DF-Project-Root
           ref: 504e7e5c37abc69671a39e9827ee513d176f9e2a
           persist-credentials: false
           path: published-fixtures

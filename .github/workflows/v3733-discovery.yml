@@ -13,7 +13,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          repository: staffyouandus-creator/dealfinder-next
+          repository: staffyouandus-creator/DF-Project-Root
           ref: c71cb213ecd45d72bb086479456c911407263516
           path: development
           persist-credentials: false
