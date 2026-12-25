@@ -28,3 +28,8 @@ Il replatform è stato successivamente consolidato. Per lo stato corrente e i pr
 - 5.5: 21%, non conclusa. Riepilogo redatto nel [registro canonico](https://github.com/staffyouandus-creator/DF-Project-Root/blob/main/docs/project/ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
 
 Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nuove esecuzioni GitHub Actions. Nessun dato live o sorgente operativo aggiunto al repository pubblico.
+
+## Rifiniture API e cache — accettazione 25 dicembre 2026 ore 22:04 CET
+
+- Prima revisione: fixture renderer PHP con 17 tabelle, 6 form, 4 layout, stati senza dati/sola lettura e stampa. Ultima rifinitura: test sintassi JavaScript e 8 casi delle guardie di aggiornamento automatico, controlli statici. Collaudo visivo finale confermato dall’owner; non riprodotto localmente nell’ultima iterazione.
+- Dati, campi, conferme e quote inalterati. Nessun test con chiamate Amazon o operazioni distruttive. 5.4 100%, 5.5 21%, attese calendario italiano e rinnovo LKI prima della generalizzazione.
