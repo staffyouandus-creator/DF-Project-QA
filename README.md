@@ -1,6 +1,6 @@
 # DF-Project-QA — DealFinder Automated Testing & Quality Assurance
 
-Baseline operativa accettata: **v3.7.46**, 22 dicembre 2026. I checkpoint e le suite v3.7.31–.33 qui sotto sono evidenze storiche. Nessun deploy automatico. I collaudi usano dati sintetici e repository isolati; il laboratorio HTML esteso è cifrato, i log riservati sono conservati solo cifrati. Non pubblicare credenziali, chiavi o backup live.
+Baseline operativa accettata: **v3.7.46**, 25 dicembre 2026, 21:27 CET (1.608 file sorgente nella repository privata). I checkpoint e le suite v3.7.31–.33 qui sotto sono evidenze storiche. Nessun deploy automatico. I collaudi usano dati sintetici e repository isolati; il laboratorio HTML esteso è cifrato, i log riservati sono conservati solo cifrati. Non pubblicare credenziali, chiavi o backup live.
 
 ## Collaudi verificati
 
@@ -19,3 +19,12 @@ Il replatform è stato successivamente consolidato. Per lo stato corrente e i pr
 ## Riferimento corrente
 
 [DF-Project-Root](https://github.com/staffyouandus-creator/DF-Project-Root) è la repository canonica. [Protocollo permanente](https://github.com/staffyouandus-creator/DF-Project-Root/blob/main/docs/project/PROTOCOLLO-AGGIORNAMENTI.md) e [registro aggiornamenti](https://github.com/staffyouandus-creator/DF-Project-Root/blob/main/CHANGELOG.md) si applicano anche ai collaudi. QA pubblica, fixture sintetiche, nessun deploy.
+
+## Verifiche estensioni Account/Admin — 25 dicembre 2026
+
+- 5.4: 19/19 gate accettati nel perimetro documentato; consegna push reale, destinazione e sincronizzazione riferite dall’owner.
+- Email: ricezione e click verificati in modalità test. Sei prezzi storici ancora visibili dopo scadenza; rinnovo automatico effettivo dopo 6h e transizione calendario interno ancora da verificare.
+- Configurazioni e stampa: fixture PHP 8.0.30/8.4.28; quattro layout Chromium, tre combinazioni stampa, 64 controlli preservati, zero errori JS. PDF di sezione e singola schermata, nessun valore riservato. L’owner conferma funzionamento. Nessuna chiamata provider per questi test.
+- 5.5: 21%, non conclusa. Riepilogo redatto nel [registro canonico](https://github.com/staffyouandus-creator/DF-Project-Root/blob/main/docs/project/ESTENSIONI-ACCOUNT-ADMIN-2026-12-25.md).
+
+Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nuove esecuzioni GitHub Actions. Nessun dato live o sorgente operativo aggiunto al repository pubblico.
