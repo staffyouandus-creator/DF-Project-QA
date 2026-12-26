@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "baseline": "v3.7.46",
+  "images": {
+    "owner_accepted": "13:26 CET",
+    "live_checks": 80,
+    "derivatives": 43,
+    "originals_unchanged": 22
+  },
+  "frontend_audit": {
+    "scope": "read-only, isolated offline proof; no production implementation",
+    "css_files": 37,
+    "vendor_css": 4,
+    "project_css": 33,
+    "css_custom_properties": 227,
+    "public_surfaces": 16,
+    "computed_cases": 50,
+    "locales": 7,
+    "overflow_detected": 0,
+    "keyboard_checks": 44,
+    "axe_violations_in_language_fixture": 0,
+    "geometry_delta_max_px": 0.25,
+    "standalone_gzip_bytes": {
+      "react": 60237,
+      "radix_dropdown": 97041,
+      "radix_dialog": 80607,
+      "radix_popover": 91876
+    },
+    "recommendation": "preserve existing controls, selectively adopt unstyled primitives when benefit established; design-system consolidation with exact visual parity"
+  },
+  "obsolete_candidate": {
+    "files_before": 1657,
+    "files_after": 1653,
+    "retired": 4,
+    "bytes_removed": 436591,
+    "replaced": 1,
+    "apache_fixture_checks": 34,
+    "browser_fixture_checks": 48,
+    "private_candidate_commit": "188e1fafcae846f7bfe9d8eb9052bd1dbcbcf2df",
+    "status": "pending upload, live redirect checks and manual deletion",
+    "rollback_package": "not requested"
+  }
+}
