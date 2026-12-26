@@ -1,0 +1,720 @@
+[
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/hero-gifts-portrait-480.webp",
+    "status": "200",
+    "bytes": 33486,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/hero-gifts-portrait-720.webp",
+    "status": "200",
+    "bytes": 60450,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/hero-tech-portrait-480.webp",
+    "status": "200",
+    "bytes": 26278,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/hero-tech-portrait-720.webp",
+    "status": "200",
+    "bytes": 46640,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-cura-persona-240.webp",
+    "status": "200",
+    "bytes": 15752,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-cura-persona-320.webp",
+    "status": "200",
+    "bytes": 23530,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-gaming-240.webp",
+    "status": "200",
+    "bytes": 21358,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-gaming-320.webp",
+    "status": "200",
+    "bytes": 33568,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-giocattoli-240.webp",
+    "status": "200",
+    "bytes": 24330,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-giocattoli-320.webp",
+    "status": "200",
+    "bytes": 34418,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-handmade-240.webp",
+    "status": "200",
+    "bytes": 28482,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-handmade-320.webp",
+    "status": "200",
+    "bytes": 38148,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-industria-240.webp",
+    "status": "200",
+    "bytes": 17428,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-industria-320.webp",
+    "status": "200",
+    "bytes": 26602,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-musica-240.webp",
+    "status": "200",
+    "bytes": 14060,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-musica-320.webp",
+    "status": "200",
+    "bytes": 22162,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-orologi-240.webp",
+    "status": "200",
+    "bytes": 21358,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-orologi-320.webp",
+    "status": "200",
+    "bytes": 33500,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-scarpe-borse-240.webp",
+    "status": "200",
+    "bytes": 15114,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-scarpe-borse-320.webp",
+    "status": "200",
+    "bytes": 24114,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-software-240.webp",
+    "status": "200",
+    "bytes": 11574,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/category-software-320.webp",
+    "status": "200",
+    "bytes": 17152,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/collection-coupon-240.webp",
+    "status": "200",
+    "bytes": 28768,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/collection-coupon-320.webp",
+    "status": "200",
+    "bytes": 38118,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/collection-top-videogiochi-320.webp",
+    "status": "200",
+    "bytes": 35144,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-de-240.webp",
+    "status": "200",
+    "bytes": 24910,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-de-320.webp",
+    "status": "200",
+    "bytes": 35214,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-es-240.webp",
+    "status": "200",
+    "bytes": 34702,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-es-320.webp",
+    "status": "200",
+    "bytes": 42640,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-fr-240.webp",
+    "status": "200",
+    "bytes": 20098,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-fr-320.webp",
+    "status": "200",
+    "bytes": 31630,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-nl-240.webp",
+    "status": "200",
+    "bytes": 26600,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-nl-320.webp",
+    "status": "200",
+    "bytes": 39736,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-pl-240.webp",
+    "status": "200",
+    "bytes": 23830,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-pl-320.webp",
+    "status": "200",
+    "bytes": 29978,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-uk-240.webp",
+    "status": "200",
+    "bytes": 25268,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/offers-offers-uk-320.webp",
+    "status": "200",
+    "bytes": 33438,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/tool-compare-240.webp",
+    "status": "200",
+    "bytes": 25854,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/tool-compare-320.webp",
+    "status": "200",
+    "bytes": 40226,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/tool-search-240.webp",
+    "status": "200",
+    "bytes": 22304,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/tool-search-320.webp",
+    "status": "200",
+    "bytes": 36472,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/main-red-480.webp",
+    "status": "200",
+    "bytes": 16676,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "variant",
+    "path": "/assets/img/portal/hero-responsive/main-red-720.webp",
+    "status": "200",
+    "bytes": 27318,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "status": "200",
+    "bytes": 106636,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/creative-v321/hero-tech-portrait.webp",
+    "status": "200",
+    "bytes": 83478,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-cura-persona.webp",
+    "status": "200",
+    "bytes": 45492,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-gaming.webp",
+    "status": "200",
+    "bytes": 53132,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-giocattoli.webp",
+    "status": "200",
+    "bytes": 60356,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-handmade.webp",
+    "status": "200",
+    "bytes": 81870,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-industria.webp",
+    "status": "200",
+    "bytes": 57900,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-musica.webp",
+    "status": "200",
+    "bytes": 47852,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-orologi.webp",
+    "status": "200",
+    "bytes": 58370,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-scarpe-borse.webp",
+    "status": "200",
+    "bytes": 54700,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/category-software.webp",
+    "status": "200",
+    "bytes": 39708,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/collection-coupon.webp",
+    "status": "200",
+    "bytes": 62876,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/collection-top-videogiochi.webp",
+    "status": "200",
+    "bytes": 71606,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-de.webp",
+    "status": "200",
+    "bytes": 89086,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-es.webp",
+    "status": "200",
+    "bytes": 95490,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-fr.webp",
+    "status": "200",
+    "bytes": 71894,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-nl.webp",
+    "status": "200",
+    "bytes": 95774,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-pl.webp",
+    "status": "200",
+    "bytes": 75578,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/offers-offers-uk.webp",
+    "status": "200",
+    "bytes": 79608,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/tool-compare.webp",
+    "status": "200",
+    "bytes": 58690,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/hero-art/tool-search.webp",
+    "status": "200",
+    "bytes": 57962,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "original",
+    "path": "/assets/img/portal/mockup/it/hero-clean/main-red.webp",
+    "status": "200",
+    "bytes": 32762,
+    "sha_match": true,
+    "no_commercial_request": true,
+    "pass": true
+  },
+  {
+    "kind": "page",
+    "name": "home",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "main_slides": {
+      "/assets/img/portal/mockup/it/hero-clean/main-orange.webp": {
+        "valid": true,
+        "active": true,
+        "preload_match": true
+      },
+      "/assets/img/portal/creative-v321/hero-gifts-portrait.webp": {
+        "valid": true,
+        "active": false
+      },
+      "/assets/img/portal/creative-v321/hero-tech-portrait.webp": {
+        "valid": true,
+        "active": false
+      }
+    }
+  },
+  {
+    "kind": "page",
+    "name": "category-handmade",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "category-gaming",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "collection-coupon",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "collection-top-videogiochi",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "offers-de",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "offers-pl",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": true
+  },
+  {
+    "kind": "page",
+    "name": "search",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": false
+  },
+  {
+    "kind": "page",
+    "name": "compare",
+    "status": "200",
+    "h1": 1,
+    "pass": true,
+    "srcset_match": true,
+    "next_style_markup": false
+  },
+  {
+    "kind": "page",
+    "name": "blog",
+    "status": "200",
+    "h1": 1,
+    "pass": true
+  },
+  {
+    "kind": "page",
+    "name": "account",
+    "status": "200",
+    "h1": 1,
+    "pass": true
+  },
+  {
+    "kind": "page",
+    "name": "favorites",
+    "status": "200",
+    "h1": 1,
+    "pass": true
+  },
+  {
+    "kind": "boundary",
+    "name": "admin",
+    "status": "401",
+    "pass": true
+  },
+  {
+    "kind": "boundary",
+    "name": "internal",
+    "status": "403",
+    "pass": true
+  },
+  {
+    "kind": "boundary",
+    "name": "alias",
+    "status": "301",
+    "pass": true
+  }
+]
