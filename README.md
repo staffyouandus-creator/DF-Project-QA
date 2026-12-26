@@ -51,3 +51,8 @@ Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nu
 ## 26 dicembre 2026 — SEO accettata e candidata monitoraggio errori
 
 SEO strutturata chiusa nel perimetro documentato dall’owner (4/4 gate), non certificazione totale di tutti gli URL live. Candidata monitoraggio errori v3.7.46, 5 file; 47/47 controlli PHP 8.0.30 WebAssembly (redazione, conteggi, validazione, retention, permessi, autorizzazioni e rendering) e 30/30 prove Chromium (21 Account in sette lingue, 9 Search in tre marketplace, errori HTTP, JSON, rete e recupero). Rete esterna bloccata; nessuna interrogazione provider, DB live, modifica autorità o nuova raccolta JS. Hardlink e concorrenza reale non collaudati; Compare e altri componenti censiti da sorgente, non parte della suite Chromium. Candidata non ancora installata; pin accettato invariato. Evidenze locali sintetiche, non una nuova suite CI applicativa.
+
+
+### Installazione e collaudo accesso, 26 dicembre 2026
+
+Owner conferma installazione. 11/11 controlli HTTP live senza autenticazione: due accessi admin 401, otto percorsi interni 403, Blog 200. Non sono stati letti log, forzati errori, eseguite chiamate provider o modificata la produzione. Verifiche PHP/Chromium restano fixture; lettura autenticata del riepilogo e accettazione globale attendono conferma owner. Monitoraggio 3/4 gate, 75%.
