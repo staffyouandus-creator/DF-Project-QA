@@ -1,0 +1,99 @@
+{
+  "timestamp": "2026-12-26T15:58:19.032537+00:00",
+  "version": "3.7.47.1",
+  "checks_passed": 18,
+  "checks_total": 18,
+  "rows": [
+    {
+      "path": "/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=en",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=de",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=fr",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=es",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=nl",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/?ui_lang=pl",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/search/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/compare/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/blog/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/account/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/categorie/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/collezioni/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "/offerte/?ui_lang=it",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "assets/css/df-smart-search-v1.css",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "assets/js/df-smart-search-v1.js",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "assets/js/df-home-suggestions-v3743.js",
+      "status": 200,
+      "pass": true
+    },
+    {
+      "path": "assets/js/portal-mega-v1.js",
+      "status": 200,
+      "pass": true
+    }
+  ],
+  "owner_evidence": "Screenshot con footer della versione e pannello aperto; segnalazioni di rifinitura da trattare separatamente."
+}
