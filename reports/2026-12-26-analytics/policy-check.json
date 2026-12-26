@@ -1,0 +1,34 @@
+[
+  {
+    "path": "/legal",
+    "http": "200",
+    "length": 27205,
+    "flags": {
+      "name": true,
+      "measurement": true,
+      "retention": true,
+      "no_ID": true,
+      "revocation": true,
+      "no_third_party": true
+    },
+    "updated": [
+      "Ultima modifica: 26 dicembre 2026"
+    ]
+  },
+  {
+    "path": "/cookie-policy",
+    "http": "200",
+    "length": 18499,
+    "flags": {
+      "name": true,
+      "measurement": true,
+      "retention": true,
+      "no_ID": true,
+      "revocation": true,
+      "no_third_party": true
+    },
+    "updated": [
+      "Ultima modifica: 26 dicembre 2026"
+    ]
+  }
+]
