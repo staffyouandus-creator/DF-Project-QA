@@ -46,3 +46,8 @@ Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nu
 - 201 verifiche Blog prima/dopo in fixture PHP 8.0.30; 167 edizioni editoriali, 483 percorsi/lingue portale e 208 + 43 simulazioni di redirect in due interventi. Corrette incoerenze editoriali e linguistiche; nessun markup commerciale inventato.
 - Dopo installazione, 13/13 controlli Blog live e 15/15 redirect live positivi. Il secondo collaudo ha confermato Location HTTPS e parametri preservati; non seguito verso destinazioni commerciali. Nessun dato personale o commerciale pubblicato, nessuna nuova interrogazione provider eseguita dal collaudo.
 - Evidenze campionarie live e regressioni in fixture, non certificazione totale sitemap o indicizzazione. Nessuna nuova esecuzione Actions applicativa dichiarata. Accettazione globale del perimetro SEO ancora da acquisire.
+
+
+## 26 dicembre 2026 — SEO accettata e candidata monitoraggio errori
+
+SEO strutturata chiusa nel perimetro documentato dall’owner (4/4 gate), non certificazione totale di tutti gli URL live. Candidata monitoraggio errori v3.7.46, 5 file; 47/47 controlli PHP 8.0.30 WebAssembly (redazione, conteggi, validazione, retention, permessi, autorizzazioni e rendering) e 30/30 prove Chromium (21 Account in sette lingue, 9 Search in tre marketplace, errori HTTP, JSON, rete e recupero). Rete esterna bloccata; nessuna interrogazione provider, DB live, modifica autorità o nuova raccolta JS. Hardlink e concorrenza reale non collaudati; Compare e altri componenti censiti da sorgente, non parte della suite Chromium. Candidata non ancora installata; pin accettato invariato. Evidenze locali sintetiche, non una nuova suite CI applicativa.
