@@ -1,0 +1,530 @@
+[
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 1,
+    "throttle": true,
+    "fileBytes": 106636,
+    "path": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "revision": "",
+    "loaded": true,
+    "naturalWidth": 960,
+    "naturalHeight": 1280,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 106636,
+    "resourceEnd": 1701.1999999999534,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1960
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1960
+      }
+    ],
+    "lcp": {
+      "time": 1960,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 1,
+    "throttle": true,
+    "fileBytes": 60450,
+    "path": "/assets/img/portal/hero-responsive/hero-gifts-portrait-720.webp",
+    "revision": "?v=c3ffee84a970",
+    "loaded": true,
+    "naturalWidth": 331,
+    "naturalHeight": 441,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 60450,
+    "resourceEnd": 1246.5999999998603,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1660
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1660
+      }
+    ],
+    "lcp": {
+      "time": 1660,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 2,
+    "throttle": true,
+    "fileBytes": 60450,
+    "path": "/assets/img/portal/hero-responsive/hero-gifts-portrait-720.webp",
+    "revision": "?v=c3ffee84a970",
+    "loaded": true,
+    "naturalWidth": 331,
+    "naturalHeight": 441,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 60450,
+    "resourceEnd": 1213.3000000000466,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1624
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1624
+      }
+    ],
+    "lcp": {
+      "time": 1624,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 2,
+    "throttle": true,
+    "fileBytes": 106636,
+    "path": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "revision": "",
+    "loaded": true,
+    "naturalWidth": 960,
+    "naturalHeight": 1280,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 106636,
+    "resourceEnd": 1691.3999999999069,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1872
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1872
+      }
+    ],
+    "lcp": {
+      "time": 1872,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 3,
+    "throttle": true,
+    "fileBytes": 106636,
+    "path": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "revision": "",
+    "loaded": true,
+    "naturalWidth": 960,
+    "naturalHeight": 1280,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 106636,
+    "resourceEnd": 1690.3999999999069,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1872
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1872
+      }
+    ],
+    "lcp": {
+      "time": 1872,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 0,
+    "asset": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 3,
+    "throttle": true,
+    "fileBytes": 60450,
+    "path": "/assets/img/portal/hero-responsive/hero-gifts-portrait-720.webp",
+    "revision": "?v=c3ffee84a970",
+    "loaded": true,
+    "naturalWidth": 331,
+    "naturalHeight": 441,
+    "box": [
+      16,
+      14,
+      315.03,
+      358.8
+    ],
+    "objectFit": "cover",
+    "objectPosition": "50% 56%",
+    "renderedRatio": 0.8780211644819927,
+    "bytes": 60450,
+    "resourceEnd": 1217.4000000001397,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1632
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1632
+      }
+    ],
+    "lcp": {
+      "time": 1632,
+      "tag": "IMG",
+      "cls": "df-main-slide-image",
+      "size": 113021
+    },
+    "h1": 0,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 1,
+    "throttle": true,
+    "fileBytes": 81870,
+    "path": "/assets/img/portal/hero-art/category-handmade.webp",
+    "revision": "?v=cb4c9934330a",
+    "loaded": true,
+    "naturalWidth": 477,
+    "naturalHeight": 348,
+    "box": [
+      266.61,
+      53.83,
+      107.39,
+      78.34
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3707618667730355,
+    "bytes": 81870,
+    "resourceEnd": 1437,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1860
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1860
+      }
+    ],
+    "lcp": {
+      "time": 1860,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 1,
+    "throttle": true,
+    "fileBytes": 28482,
+    "path": "/assets/img/portal/hero-responsive/category-handmade-240.webp",
+    "revision": "?v=0e2152d1111f",
+    "loaded": true,
+    "naturalWidth": 116,
+    "naturalHeight": 85,
+    "box": [
+      266.61,
+      53.84,
+      107.39,
+      78.3
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3715825184593893,
+    "bytes": 28482,
+    "resourceEnd": 909.6000000000931,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1496
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1496
+      }
+    ],
+    "lcp": {
+      "time": 1496,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 2,
+    "throttle": true,
+    "fileBytes": 28482,
+    "path": "/assets/img/portal/hero-responsive/category-handmade-240.webp",
+    "revision": "?v=0e2152d1111f",
+    "loaded": true,
+    "naturalWidth": 116,
+    "naturalHeight": 85,
+    "box": [
+      266.61,
+      53.84,
+      107.39,
+      78.3
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3715825184593893,
+    "bytes": 28482,
+    "resourceEnd": 955.8999999999069,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1532
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1532
+      }
+    ],
+    "lcp": {
+      "time": 1532,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 2,
+    "throttle": true,
+    "fileBytes": 81870,
+    "path": "/assets/img/portal/hero-art/category-handmade.webp",
+    "revision": "?v=cb4c9934330a",
+    "loaded": true,
+    "naturalWidth": 477,
+    "naturalHeight": 348,
+    "box": [
+      266.61,
+      53.83,
+      107.39,
+      78.34
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3707618667730355,
+    "bytes": 81870,
+    "resourceEnd": 1428.8000000000466,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1748
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1748
+      }
+    ],
+    "lcp": {
+      "time": 1748,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "before",
+    "rep": 3,
+    "throttle": true,
+    "fileBytes": 81870,
+    "path": "/assets/img/portal/hero-art/category-handmade.webp",
+    "revision": "?v=cb4c9934330a",
+    "loaded": true,
+    "naturalWidth": 477,
+    "naturalHeight": 348,
+    "box": [
+      266.61,
+      53.83,
+      107.39,
+      78.34
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3707618667730355,
+    "bytes": 81870,
+    "resourceEnd": 1433.5,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1764
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1764
+      }
+    ],
+    "lcp": {
+      "time": 1764,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  },
+  {
+    "kind": "asset",
+    "index": 5,
+    "asset": "/assets/img/portal/hero-art/category-handmade.webp",
+    "profile": "mobile",
+    "mode": "after",
+    "rep": 3,
+    "throttle": true,
+    "fileBytes": 28482,
+    "path": "/assets/img/portal/hero-responsive/category-handmade-240.webp",
+    "revision": "?v=0e2152d1111f",
+    "loaded": true,
+    "naturalWidth": 116,
+    "naturalHeight": 85,
+    "box": [
+      266.61,
+      53.84,
+      107.39,
+      78.3
+    ],
+    "objectFit": "contain",
+    "objectPosition": "100% 50%",
+    "renderedRatio": 1.3715825184593893,
+    "bytes": 28482,
+    "resourceEnd": 945.1000000000931,
+    "paint": [
+      {
+        "name": "first-paint",
+        "time": 1536
+      },
+      {
+        "name": "first-contentful-paint",
+        "time": 1536
+      }
+    ],
+    "lcp": {
+      "time": 1536,
+      "tag": "IMG",
+      "cls": "",
+      "size": 8346
+    },
+    "h1": 1,
+    "overflow": false
+  }
+]

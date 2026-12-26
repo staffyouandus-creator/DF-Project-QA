@@ -1,0 +1,26 @@
+[
+  {
+    "source": "/assets/img/portal/mockup/it/hero-clean/main-orange.webp",
+    "matching": true,
+    "width": "1097",
+    "height": "1434"
+  },
+  {
+    "source": "/assets/img/portal/mockup/it/hero-clean/main-red.webp",
+    "matching": true,
+    "width": "750",
+    "height": "980"
+  },
+  {
+    "source": "/assets/img/portal/creative-v321/hero-tech-portrait.webp",
+    "matching": true,
+    "width": "960",
+    "height": "1280"
+  },
+  {
+    "source": "/assets/img/portal/creative-v321/hero-gifts-portrait.webp",
+    "matching": true,
+    "width": "960",
+    "height": "1280"
+  }
+]
