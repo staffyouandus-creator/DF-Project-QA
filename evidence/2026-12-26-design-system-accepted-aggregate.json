@@ -1,0 +1,14 @@
+{
+  "status": "accepted",
+  "version": "v3.7.46",
+  "owner_confirmation": "2026-12-26 14:47 CET",
+  "private_pin": "113819c524993a155c430fa1a3e8c87dcf9576b7",
+  "source_tree": "f0640493390c9d52b63366fefa301c02f27109d4",
+  "checks": {
+    "css_assets_byte_identical": 14,
+    "public_pages_with_new_revisions_and_locale": 14,
+    "home_locales": 7
+  },
+  "scope": "passive HTTP, owner functional and visual confirmation; no additional provider calls or writes",
+  "next": "paused at owner request; preliminary chart eligibility audit only, no implementation"
+}
