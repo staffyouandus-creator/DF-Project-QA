@@ -1,0 +1,231 @@
+{
+  "release": "3.7.47.6",
+  "owner_confirmation": "2026-12-26 19:29 CET",
+  "checked": "2026-12-26 19:31 CET",
+  "passive": true,
+  "pages": [
+    {
+      "market": "IT",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "UK",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "DE",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "FR",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "ES",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "NL",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "PL",
+      "path": "/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/search/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/compare/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/blog/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/account/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": false
+    },
+    {
+      "market": "IT",
+      "path": "/categorie/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/collezioni/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/offerte/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/brand/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    },
+    {
+      "market": "IT",
+      "path": "/natale/",
+      "status": "200",
+      "source": [
+        "editorial"
+      ],
+      "smart_js": true,
+      "smart_css": true,
+      "version": true,
+      "contact_css": true
+    }
+  ],
+  "assets": [
+    {
+      "path": "/assets/css/df-smart-search-v1.css",
+      "status": "200",
+      "byte_identical": true
+    },
+    {
+      "path": "/assets/js/df-smart-search-v1.js",
+      "status": "200",
+      "byte_identical": true
+    },
+    {
+      "path": "/assets/css/portal-chrome-parity-v1.css",
+      "status": "200",
+      "byte_identical": true
+    },
+    {
+      "path": "/search/assets/css/contact-hub.css",
+      "status": "200",
+      "byte_identical": true
+    },
+    {
+      "path": "/assets/css/portal-home-v2.css",
+      "status": "200",
+      "byte_identical": true
+    }
+  ],
+  "home_market_sources": "7/7 editorial fallback; dynamic snapshots not yet verified",
+  "scope": "live read-only, no provider or maintenance calls; account intentionally no contact CSS",
+  "private_source_tree": "adaf2317754cded68382d2978e0a7754f74adad9",
+  "development_phase": "accepted baseline; phase 7 full acceptance remains pending"
+}
