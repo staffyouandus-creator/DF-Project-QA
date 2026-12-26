@@ -33,3 +33,10 @@ Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nu
 
 - Prima revisione: fixture renderer PHP con 17 tabelle, 6 form, 4 layout, stati senza dati/sola lettura e stampa. Ultima rifinitura: test sintassi JavaScript e 8 casi delle guardie di aggiornamento automatico, controlli statici. Collaudo visivo finale confermato dall’owner; non riprodotto localmente nell’ultima iterazione.
 - Dati, campi, conferme e quote inalterati. Nessun test con chiamate Amazon o operazioni distruttive. 5.4 100%, 5.5 21%, attese calendario italiano e rinnovo LKI prima della generalizzazione.
+
+## Rifiniture Account Center e Configurazioni — 26 dicembre 2026
+
+- v3.7.46: uniformità delle unità di misura e visibilità della funzione Price Alert secondo la configurazione; nessun cambiamento ai valori, alla persistenza o ai servizi.
+- QA locale in fixture: 43/43 casi PHP 8.0.30; 28/28 casi Chromium Account Center e Preferiti in sette lingue; 24/24 verifiche delle otto schede Configurazioni su tre larghezze e temi. Form e controlli nativi invariati. Collaudo produzione confermato dall’owner.
+- Finestra interna Europe/Rome verificata rispetto a UTC. Nuovo rilevamento LKI osservato in modalità test e stato scheduler verificato; nessuna attivazione generale implicita.
+- Nessuna nuova esecuzione Actions dichiarata. 5.5 resta al 21% e SEO al 50% fino a nuove evidenze. Nessun dato live riservato o sorgente operativo pubblicato.
