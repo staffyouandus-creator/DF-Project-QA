@@ -1,0 +1,21 @@
+{
+  "status": "mockup_only",
+  "version": "v3.7.46",
+  "source_pin": "113819c524993a155c430fa1a3e8c87dcf9576b7",
+  "description": "Offline illustrative desktop and mobile mockup using existing Compare card and synthetic rows; proposed optional SVG bar disclosure below existing table before price range",
+  "checks": {
+    "desktop": 1100,
+    "mobile": 390,
+    "priced_markets": 5,
+    "unavailable_markets": 2,
+    "verified_basis": "item price, EUR; shipping and coupon excluded",
+    "graph_rows_correct": true,
+    "table_and_existing_gauge_preserved": true,
+    "keyboard_toggle": true,
+    "no_page_overflow": true,
+    "external_requests": 0,
+    "errors": 0
+  },
+  "decision_pending": true,
+  "source_changed": false
+}
