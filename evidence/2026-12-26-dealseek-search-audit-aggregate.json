@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-26",
+  "scope": "read-only public UX and technology observation; not DealFinder implementation",
+  "reference": "https://it.dealseek.com/",
+  "homepage_http": 200,
+  "html_decoded_bytes": 1022057,
+  "distinct_script_urls": 63,
+  "stylesheet_links": 7,
+  "rsc_flight_blocks": 9,
+  "browser_observations": {
+    "guest": true,
+    "optional_cookies_rejected": true,
+    "rotating_prompt_observed": true,
+    "empty_focus_trending_tags": 8,
+    "empty_focus_category_collection_links": 11,
+    "typed_prefix_autocomplete_count": 10,
+    "escape_closed": true,
+    "suggestion_selection_internal_search": true,
+    "semantic_search_url_parameter_observed": true,
+    "recent_search_after_return_home": true
+  },
+  "public_client_fingerprints": {
+    "next": "16.4.6",
+    "app_router": true,
+    "react": "19.3.0-canary",
+    "turbopack": true,
+    "vercel_response_cache": "HIT",
+    "rotation_ms": 3000,
+    "autocomplete_default_min_chars": 3,
+    "autocomplete_default_debounce_ms": 150,
+    "autocomplete_request_timeout_ms": 3000,
+    "recent_local_per_market_max": 3,
+    "separate_trending_and_suggestion_services": true
+  },
+  "limitations": [
+    "No load or comprehensive accessibility audit",
+    "Actual backend database, model, ranking and Amazon trend data provenance unverified",
+    "No direct calls to competitor API endpoints",
+    "No DealFinder deploy, source edits, DB mutations or provider requests"
+  ],
+  "baseline": "v3.7.46",
+  "roadmap_changed": false
+}
