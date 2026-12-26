@@ -56,3 +56,8 @@ SEO strutturata chiusa nel perimetro documentato dall’owner (4/4 gate), non ce
 ### Installazione e collaudo accesso, 26 dicembre 2026
 
 Owner conferma installazione. 11/11 controlli HTTP live senza autenticazione: due accessi admin 401, otto percorsi interni 403, Blog 200. Non sono stati letti log, forzati errori, eseguite chiamate provider o modificata la produzione. Verifiche PHP/Chromium restano fixture; lettura autenticata del riepilogo e accettazione globale attendono conferma owner. Monitoraggio 3/4 gate, 75%.
+
+
+### Accettazione del perimetro monitoraggio errori
+
+26/12/2026, 10:39 CET: owner conferma corretta visualizzazione dei contatori catalogo/OAuth nel pannello Admin autenticato. Requisito 5.5.3 chiuso nel perimetro documentato (4/4 gate), senza attestazione di monitoraggio globale automatico, telemetria JS pubblica, MySQL/contesa/hardlink live o retention dei registri nativi hosting. Nessun nuovo intervento sul sorgente, pin installato invariato.
