@@ -61,3 +61,8 @@ Owner conferma installazione. 11/11 controlli HTTP live senza autenticazione: du
 ### Accettazione del perimetro monitoraggio errori
 
 26/12/2026, 10:39 CET: owner conferma corretta visualizzazione dei contatori catalogo/OAuth nel pannello Admin autenticato. Requisito 5.5.3 chiuso nel perimetro documentato (4/4 gate), senza attestazione di monitoraggio globale automatico, telemetria JS pubblica, MySQL/contesa/hardlink live o retention dei registri nativi hosting. Nessun nuovo intervento sul sorgente, pin installato invariato.
+
+
+## 26 dicembre 2026 — candidata Core Web Vitals
+
+21 sonde HTTP (sette superfici, tre campioni): percorsi commerciali in osservazione, Search/Compare senza query. Replay Chromium con asset locali/richieste esterne bloccate: 14 baseline su due profili; tre coppie homepage mobile LCP mediana 2.900 → 1.652 ms (−43%, non dati CrUX); profilo DPR2 immagine 100.856 → 57.984 byte, layout e crop invariati, originale desktop/DPR elevato mantenuto. 12 scenari responsive/carousel, una richiesta LCP per scenario, quattro navigazioni cache (due direzioni, trasferimenti CSS da due a uno), 12 asserzioni PHP 8.0.30 più sette lingue Search. Tre blocchi cache Apache allineati staticamente a 27 hash esatti; verifica Apache/CDN live residua. Candidata nove sostituzioni e due derivati WebP, non ancora installata; nessun sorgente operativo o payload pubblicato. Dato campo non disponibile nel laboratorio e non confuso con misure controllate; nessuna raccolta utenti aggiuntiva. Nessun provider interrogato nel collaudo.
