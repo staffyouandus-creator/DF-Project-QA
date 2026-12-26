@@ -1,0 +1,44 @@
+{
+  "version": "v3.7.46",
+  "approval": "2026-12-26 14:34 CET; preserve identical frontend",
+  "patch": {
+    "file": "DealFinder-v3.7.46-PATCH-Design-System.zip",
+    "bytes": 296084,
+    "sha256": "90b1a9b143d0f12ef663cbbaa13ef8781cbae190f56f28f14f6fe3d7a23c004e",
+    "files": 24,
+    "new_files": 0
+  },
+  "source_tree": "f0640493390c9d52b63366fefa301c02f27109d4",
+  "source_count": 1665,
+  "static_equivalence": {
+    "existing_tokens": 19,
+    "declarations": 520,
+    "css_files": 11,
+    "roundtrip_exact": 11,
+    "preserved_state_theme_rules": true,
+    "compatibility_imports_updated": 3,
+    "vendor_admin_hub_unchanged": true
+  },
+  "php": {
+    "version": "8.0.30",
+    "revision_checks": 63,
+    "next_routes_active_unchanged_html_and_keys": 462,
+    "php_changed_files_syntax": 4
+  },
+  "browser": {
+    "independent_replays": 52,
+    "surfaces": 16,
+    "locales": 7,
+    "node_state_comparisons": 114286,
+    "exact_computed_and_rect_cases": 48,
+    "auto_margin_cssom_only_cases": 4,
+    "typed_om_same_dom_rechecks": 8,
+    "typed_om_pass": 8,
+    "same_dom_baseline_controls": 8,
+    "geometry_differences": 0,
+    "raw_pixel_identical": 38,
+    "raster_variance": "14 independent screenshot pairs differ at raster level. Baseline-only stylesheet swaps reproduce raster variance; repeated typed CSSOM resolves auto-margin reporting; geometry and sampled visual properties unchanged. Do not claim pixel identity for all cases. Scripts and network writes blocked; public HTML replay, external assets blocked; no cross-browser live test."
+  },
+  "deployment": "owner manual; await installation and acceptance; no DB/provider/js or htaccess modified",
+  "private_candidate_commit": "4a835fa6a56428cd536057519baa8bb0ae7a195c"
+}
