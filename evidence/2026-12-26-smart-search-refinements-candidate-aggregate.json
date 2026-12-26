@@ -1,0 +1,55 @@
+{
+  "version": "3.7.47.2",
+  "baseline": "3.7.47.1",
+  "status": "candidate",
+  "live_baseline": {
+    "checks": 18,
+    "passed": 18
+  },
+  "php": {
+    "cases": 140,
+    "checks": 3388,
+    "passed": 3388
+  },
+  "browser": {
+    "cases": 65,
+    "checks": 1642,
+    "passed": 1642
+  },
+  "rotation_browser": {
+    "cases": 8,
+    "checks": 166,
+    "passed": 166
+  },
+  "envelope_browser": {
+    "cases": 21,
+    "checks": 207,
+    "passed": 207
+  },
+  "focus_ring_browser": {
+    "cases": 5,
+    "checks": 30,
+    "passed": 30
+  },
+  "next": {
+    "routes": 462,
+    "active": 462,
+    "unchanged": 462
+  },
+  "geometry": {
+    "cases": 53,
+    "unchanged": 53
+  },
+  "package": {
+    "filename": "DealFinder-v3.7.47.2-PATCH-DA-v3.7.47.1.zip",
+    "bytes": 135164,
+    "sha256": "366427811dc3bea74ab19189e8c782939294ef8207f4c38305f214bcbd0c0be1",
+    "files": 13,
+    "directories": 10,
+    "crc": "pass",
+    "dos_windows": "pass",
+    "release_manifest_last": true,
+    "files_deleted": 0
+  },
+  "scope": "Isolated browser fixtures and PHP 8.0.30; no provider calls, writes, deploy or DB changes; live installation pending. Focus external ring preserved; internal ring removed; forced colors preserved. Existing envelope keyframes preserved, trigger on actual button visibility/click; 8 keywords, 3 collections and 8 categories per opening with no movement during open state. No external provider dependency."
+}
