@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-26",
+  "owner_confirmation": "14:28 CET, installata patch e autorizzata prosecuzione",
+  "checks": {
+    "assets": 4,
+    "byte_identical": 4,
+    "pages": 10,
+    "correct_locale_labels": 10,
+    "header_css": 10,
+    "viewport_guard": 10,
+    "radix_home_only": true,
+    "home_locales": 7
+  },
+  "scope": "passive HTTP, no write, no new provider calls, fixture 642 browser assertions and 49 PHP renders remain separate",
+  "cleanup": "4 legacy HEAD paths 404, alias unconfirmed; physical deletion not inferred",
+  "source_pin": "5e0d2c6019aa5e340d80c7bb47649ff25294d745"
+}
