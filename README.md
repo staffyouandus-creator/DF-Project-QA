@@ -40,3 +40,9 @@ Questi risultati sono registrazioni di collaudi locali e riscontri owner, non nu
 - QA locale in fixture: 43/43 casi PHP 8.0.30; 28/28 casi Chromium Account Center e Preferiti in sette lingue; 24/24 verifiche delle otto schede Configurazioni su tre larghezze e temi. Form e controlli nativi invariati. Collaudo produzione confermato dall’owner.
 - Finestra interna Europe/Rome verificata rispetto a UTC. Nuovo rilevamento LKI osservato in modalità test e stato scheduler verificato; nessuna attivazione generale implicita.
 - Nessuna nuova esecuzione Actions dichiarata. 5.5 resta al 21% e SEO al 50% fino a nuove evidenze. Nessun dato live riservato o sorgente operativo pubblicato.
+
+## SEO strutturata e redirect HTTPS — 26 dicembre 2026
+
+- 201 verifiche Blog prima/dopo in fixture PHP 8.0.30; 167 edizioni editoriali, 483 percorsi/lingue portale e 208 + 43 simulazioni di redirect in due interventi. Corrette incoerenze editoriali e linguistiche; nessun markup commerciale inventato.
+- Dopo installazione, 13/13 controlli Blog live e 15/15 redirect live positivi. Il secondo collaudo ha confermato Location HTTPS e parametri preservati; non seguito verso destinazioni commerciali. Nessun dato personale o commerciale pubblicato, nessuna nuova interrogazione provider eseguita dal collaudo.
+- Evidenze campionarie live e regressioni in fixture, non certificazione totale sitemap o indicizzazione. Nessuna nuova esecuzione Actions applicativa dichiarata. Accettazione globale del perimetro SEO ancora da acquisire.
