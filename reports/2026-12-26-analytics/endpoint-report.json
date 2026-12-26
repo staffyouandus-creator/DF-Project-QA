@@ -1,0 +1,130 @@
+[
+  {
+    "name": "disabled",
+    "expected": 404,
+    "actual": 404,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "disabled-get",
+    "expected": 404,
+    "actual": 404,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "active-valid-schema-missing",
+    "expected": 503,
+    "actual": 503,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "GET-rejected",
+    "expected": 405,
+    "actual": 405,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "OPTIONS-rejected",
+    "expected": 405,
+    "actual": 405,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "foreign-origin",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "null-origin",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "cross-site",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "missing-marker",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "cookie-rejected",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "authorization-rejected",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "query-rejected",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "oversize",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "malformed",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "extra-key",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  },
+  {
+    "name": "private-surface",
+    "expected": 400,
+    "actual": 400,
+    "bodyEmpty": true,
+    "noStore": true,
+    "pass": true
+  }
+]

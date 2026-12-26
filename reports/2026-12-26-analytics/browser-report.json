@@ -1,0 +1,556 @@
+[
+  {
+    "name": "not-ready",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "denied",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "not-expressed-even-if-purpose-true",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "undefined-preference",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "string-not-boolean",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "CMP-error",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "consent-prior",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "accept-after-load",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "accept-revoke-reaccept",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "revoked-before-visible",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "hidden",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "hidden-visible",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "prerender",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "prerender-activate",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "GPC",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "DNT",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "unknown-section",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "unknown-lang",
+    "pass": true,
+    "expected": 0,
+    "count": 0,
+    "network": [],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "duplicate-script",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "pageshow-no-duplicate",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-home",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-offers",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "offers",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-categories",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "categories",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-collections",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "collections",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-seasonal",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "seasonal",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-brands",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "brands",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-search",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "search",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-compare",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "compare",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "scope-blog",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "blog",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-it",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "it"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-en",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "en"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-de",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "de"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-es",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "es"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-fr",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "fr"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-nl",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "nl"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  },
+  {
+    "name": "lang-pl",
+    "pass": true,
+    "expected": 1,
+    "count": 1,
+    "network": [
+      {
+        "origin": "https://dealfinder.altervista.org",
+        "noCookie": true,
+        "noReferrer": true,
+        "body": {
+          "section": "home",
+          "lang": "pl"
+        }
+      }
+    ],
+    "unexpected": [],
+    "errors": []
+  }
+]
