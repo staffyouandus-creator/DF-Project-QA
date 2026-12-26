@@ -1,0 +1,40 @@
+{
+  "date": "2026-12-26",
+  "owner_pilot_chevron_accepted": "14:00 CET",
+  "live_checks": 5,
+  "live_asset_byte_matches": 3,
+  "home_loader_revision_verified": true,
+  "search_native_verified": true,
+  "accepted_private_commit": "1f8bc8e9760ace3c403a430a8f2e2dfbfd3b01f7",
+  "accepted_source_files": 1662,
+  "viewport_candidate": {
+    "private_commit": "5ce8a4ad7e1ab5ba48728ba0dc15725468ef9225",
+    "source_files": 1663,
+    "patch_files": 3,
+    "new_files": 1,
+    "guard_gzip_bytes": 966,
+    "php_tag_checks": 13,
+    "chromium_cases": 69,
+    "checks": 823,
+    "passed": 823,
+    "home_cases": 56,
+    "home_locales": 7,
+    "home_viewports": [
+      320,
+      390,
+      768,
+      1440
+    ],
+    "native_other_surfaces": [
+      "Search",
+      "Compare"
+    ],
+    "fit_cases": 62,
+    "clipped_cases_corrected": 32,
+    "valid_positions_preserved": 30,
+    "strict_csp_fixture": true,
+    "bundle_unchanged": true,
+    "zip_sha256": "b57d7c1be703a3223cd64aba377b083fb22ad34e4b3039fe8805f9fb0b7bdc78",
+    "status": "candidate pending installation and acceptance"
+  }
+}
