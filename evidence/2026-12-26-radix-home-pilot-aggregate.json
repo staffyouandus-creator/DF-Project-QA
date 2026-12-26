@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-26",
+  "baseline": "v3.7.46",
+  "owner_pilot_approved": "13:45 CET",
+  "scope": "homepage locale selector, native retained on other routes and as fallback",
+  "candidate_private_commit": "97c74c44d5268176cdb3fa6d4c6a928cc7c7e7fe",
+  "source_files_expected": 1662,
+  "patch_files": 7,
+  "added": 5,
+  "replaced": 2,
+  "php": "8.0.30",
+  "tag_probes": 13,
+  "browser_cases": 59,
+  "checks": 970,
+  "passed": 970,
+  "paired_viewport_locale_cases": 28,
+  "locales": 7,
+  "widths": [
+    320,
+    390,
+    768,
+    1440
+  ],
+  "open_menu_geometry_delta_px": 0,
+  "relative_trigger_menu_delta_px": 0,
+  "closed_absolute_y_delta_px": 2,
+  "screenshot_pixel_identical": {
+    "mobile_it": true,
+    "desktop_it": true
+  },
+  "scoped_axe_violations": 0,
+  "preexisting_horizontal_clipping_pairs": 15,
+  "preexisting_clipping_unchanged": true,
+  "failed_network_fallback_scenarios": 2,
+  "mid_open_enhancement_deferred_scenarios": 1,
+  "bundle_bytes": 302058,
+  "gzip_bytes": 97850,
+  "loader_gzip_bytes": 723,
+  "stylesheet_gzip_bytes": 290,
+  "zip_sha256": "9eacb8a9eee78da69221ff64b53ed4d4a8a1ad64211f62ab4da699da95f14855",
+  "status": "candidate pending owner installation and live verification"
+}
