@@ -1,0 +1,138 @@
+[
+  {
+    "name": "home",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "search",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "compare",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "blog",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "category",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "collection",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "brand",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "account",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "favorites",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "no_first_party_script": true,
+    "h1": 1,
+    "css_revision": true,
+    "pass": true
+  },
+  {
+    "name": "script",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "sha_ok": true,
+    "pass": true
+  },
+  {
+    "name": "endpoint",
+    "status": "404",
+    "expected": "404",
+    "status_ok": true,
+    "no_store": true,
+    "empty_body": true,
+    "pass": true
+  },
+  {
+    "name": "internal-service",
+    "status": "403",
+    "expected": "403",
+    "status_ok": true,
+    "pass": true
+  },
+  {
+    "name": "internal-example",
+    "status": "403",
+    "expected": "403",
+    "status_ok": true,
+    "pass": true
+  },
+  {
+    "name": "admin",
+    "status": "401",
+    "expected": "401",
+    "status_ok": true,
+    "pass": true
+  },
+  {
+    "name": "alias",
+    "status": "301",
+    "expected": "301",
+    "status_ok": true,
+    "https_redirect": true,
+    "pass": true
+  }
+]

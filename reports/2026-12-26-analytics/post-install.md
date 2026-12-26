@@ -1,0 +1,2 @@
+# Analytics first-party — installata disattivata
+15/15 controlli live, owner installazione 12:09 CET. Nove superfici HTTP 200, nessuno script first-party, CSS precedente invariato. Script identico, endpoint 404 no-store senza body, due percorsi interni 403, Admin 401, alias HTTPS 301. Nessuna POST, dati commerciali, credenziali, DDL o acquisizione dati. Pannello Admin autenticato non osservato direttamente. 5.5.5 mantiene 2/4 gate fino a revisione informativa/CMP, import esplicito, autorizzazione attivazione e collaudo.
