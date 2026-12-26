@@ -1,0 +1,52 @@
+{
+  "release": "v3.7.47",
+  "status": "owner-accepted",
+  "initial_observation": "baseline still served; new JS/CSS 404; old JS matched previous baseline. Owner later confirmed patch had not yet been installed. No application defect established.",
+  "recheck": [
+    {
+      "kind": "page",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "page",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "page",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "page",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "asset",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "asset",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "asset",
+      "status": "200",
+      "matched": true
+    },
+    {
+      "kind": "asset",
+      "status": "200",
+      "matched": true
+    }
+  ],
+  "owner_acceptance": "2026-12-26 16:42:29 CET",
+  "live_passive_checks": 8,
+  "actual_provider_requests": 0,
+  "source_tree": "333132140ac8e48331cba4b2c1439871e51c0521",
+  "limits": "Owner confirmed functionality; 8 passive HTTP checks, not independent exhaustive interactive live QA."
+}

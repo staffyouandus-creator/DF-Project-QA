@@ -1,0 +1,61 @@
+{
+  "release": "v3.7.47.1",
+  "baseline": "v3.7.47 accepted by owner; cumulative package also applicable to v3.7.46",
+  "status": "candidate-not-installed",
+  "scope": "Smart Search unchanged, only approved typography 14px desktop, 16px mobile and release manifest/fingerprints; cumulative repack",
+  "tree": {
+    "base": "f0640493390c9d52b63366fefa301c02f27109d4",
+    "tree": "25599e1e38e87c9cb6541b1fc9960171f2be9051",
+    "files": 1668,
+    "changes": 16,
+    "adds": 3,
+    "deletes": 0,
+    "unchanged": 1652
+  },
+  "package": {
+    "filename": "DealFinder-v3.7.47.1-PATCH-DA-v3.7.46.zip",
+    "bytes": 141533,
+    "sha256": "5b46fff728431dc30de90cb9a8a180b1e5a9a00dd9794983b299647e0ad1f557",
+    "files": 16,
+    "directories": 7,
+    "crc": "pass",
+    "dos_windows": "pass",
+    "release_manifest_last": true
+  },
+  "php": {
+    "version": "8.0.30",
+    "cases": 140,
+    "checks": 2968,
+    "failures": 0,
+    "surfaces": 10,
+    "locales": 7
+  },
+  "next": {
+    "route_count": 462,
+    "active": 462,
+    "unchanged_html_and_keys": 462
+  },
+  "browser": {
+    "engine": "Chromium",
+    "cases": 65,
+    "closed_header_geometry_cases": 53,
+    "approved_font_only_cases": 53,
+    "checks": 1536,
+    "failures": 0,
+    "special_cases": 12,
+    "axe_targeted_scans": 4,
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "real_provider_requests": 0
+  },
+  "limits": [
+    "No live deployment of .47.1; owner install and passive verification pending",
+    "No formal WCAG conformance or screen-reader/Firefox/WebKit claims",
+    "No external trend feed or new provider dependency"
+  ]
+}
