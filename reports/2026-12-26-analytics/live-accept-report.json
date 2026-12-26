@@ -1,0 +1,61 @@
+{
+  "transport": "curl relay of actual browser requests",
+  "results": [
+    {
+      "name": "initial-no-consent",
+      "pass": true,
+      "ready": true,
+      "expressed": false,
+      "measurement": false,
+      "hasPurposes": false,
+      "canRejectAll": true,
+      "tracker": true
+    },
+    {
+      "name": "accept-one-real-post",
+      "pass": false,
+      "ready": true,
+      "expressed": true,
+      "measurement": false,
+      "hasPurposes": false,
+      "canRejectAll": true,
+      "tracker": true,
+      "response": null,
+      "attempts": 0
+    },
+    {
+      "name": "revoke-no-extra-post",
+      "pass": false,
+      "ready": true,
+      "expressed": true,
+      "measurement": false,
+      "hasPurposes": false,
+      "canRejectAll": true,
+      "tracker": true
+    },
+    {
+      "name": "revoked-reload-no-post",
+      "pass": false,
+      "ready": true,
+      "expressed": false,
+      "measurement": false,
+      "hasPurposes": false,
+      "canRejectAll": true,
+      "tracker": true
+    }
+  ],
+  "calls": [],
+  "livePost": 0,
+  "firstResponse": null,
+  "blockedHosts": [
+    "dealfinder.altervista.org",
+    "fonts.googleapis.com"
+  ],
+  "allowedCmpHosts": [
+    "cdn.iubenda.com",
+    "cs.iubenda.com",
+    "idb.iubenda.com",
+    "cpl.iubenda.com"
+  ],
+  "errors": 0
+}

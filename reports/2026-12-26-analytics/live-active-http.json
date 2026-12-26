@@ -1,0 +1,139 @@
+[
+  {
+    "name": "home",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "home",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "search",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "search",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "compare",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "compare",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "blog",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "blog",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "category",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "categories",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "collection",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "collections",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "brand",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [
+      {
+        "section": "brands",
+        "lang": "it"
+      }
+    ],
+    "pass": true
+  },
+  {
+    "name": "account",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [],
+    "pass": true
+  },
+  {
+    "name": "favorites",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "tags": [],
+    "pass": true
+  },
+  {
+    "name": "script",
+    "status": "200",
+    "expected": "200",
+    "status_ok": true,
+    "sha_ok": true,
+    "pass": true
+  },
+  {
+    "name": "endpoint",
+    "status": "405",
+    "expected": "405",
+    "status_ok": true,
+    "no_store": true,
+    "pass": true
+  },
+  {
+    "name": "local-config",
+    "status": "403",
+    "expected": "403",
+    "status_ok": true,
+    "pass": true
+  },
+  {
+    "name": "admin",
+    "status": "401",
+    "expected": "401",
+    "status_ok": true,
+    "pass": true
+  }
+]
