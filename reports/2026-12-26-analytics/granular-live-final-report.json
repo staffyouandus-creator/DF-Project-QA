@@ -1,0 +1,73 @@
+{
+  "transport": "live unmodified HTML, real CMP and endpoint via restricted browser curl relay",
+  "results": [
+    {
+      "name": "initial-no-consent",
+      "pass": true,
+      "ready": false,
+      "expressed": false,
+      "measurement": false,
+      "tracker": true
+    },
+    {
+      "name": "accept-one-real-post",
+      "pass": true,
+      "ready": true,
+      "expressed": true,
+      "measurement": true,
+      "hasPurposes": true,
+      "canRejectAll": true,
+      "tracker": true,
+      "response": 204,
+      "attempts": 1
+    },
+    {
+      "name": "revoke-no-extra-post",
+      "pass": true,
+      "ready": true,
+      "expressed": true,
+      "measurement": false,
+      "hasPurposes": true,
+      "canRejectAll": true,
+      "tracker": true
+    },
+    {
+      "name": "revoked-reload-no-post",
+      "pass": true,
+      "ready": false,
+      "expressed": false,
+      "measurement": false,
+      "tracker": true
+    }
+  ],
+  "calls": [
+    {
+      "phase": "accept",
+      "valid": true,
+      "method": "POST",
+      "originCorrect": true,
+      "credentialsOmitted": true,
+      "referrerOmitted": true,
+      "payloadKeys": [
+        "section",
+        "lang"
+      ],
+      "section": "home",
+      "lang": "it"
+    }
+  ],
+  "livePost": 1,
+  "confirmedWrites": 1,
+  "firstResponse": 204,
+  "blockedHosts": [
+    "dealfinder.altervista.org",
+    "fonts.googleapis.com"
+  ],
+  "allowedCmpHosts": [
+    "cdn.iubenda.com",
+    "cs.iubenda.com",
+    "idb.iubenda.com",
+    "cpl.iubenda.com"
+  ],
+  "errors": 1
+}
