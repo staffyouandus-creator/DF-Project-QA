@@ -1,0 +1,77 @@
+{
+  "version": "3.7.47.3",
+  "baseline": "3.7.47.2",
+  "status": "candidate",
+  "live_baseline": {
+    "checks": 19,
+    "passed": 19
+  },
+  "php": {
+    "cases": 210,
+    "checks": 5922,
+    "passed": 5922
+  },
+  "browser": {
+    "cases": 72,
+    "checks": 1889,
+    "passed": 1889
+  },
+  "width_browser": {
+    "cases": 33,
+    "checks": 521,
+    "passed": 521
+  },
+  "color_browser": {
+    "cases": 26,
+    "checks": 234,
+    "passed": 234
+  },
+  "placeholder_browser": {
+    "cases": 5,
+    "checks": 38,
+    "passed": 38
+  },
+  "scheduler_fixture": {
+    "checks": 72,
+    "passed": 72,
+    "mock_calls": 65,
+    "real_calls": 0
+  },
+  "worker_fixture": {
+    "checks": 8,
+    "passed": 8,
+    "real_calls": 0
+  },
+  "http_ingress_fixture": {
+    "checks": 4,
+    "passed": 4
+  },
+  "next": {
+    "routes": 462,
+    "active": 462,
+    "unchanged": 462
+  },
+  "geometry": {
+    "cases": 53,
+    "unchanged": 53
+  },
+  "package": {
+    "filename": "DealFinder-v3.7.47.3-PATCH-DA-v3.7.47.2.zip",
+    "bytes": 177845,
+    "sha256": "dee078d38749f93967c40e02683126afb3e0dd46c40b1a5b69ab18573c8fea59",
+    "files": 21,
+    "directories": 20,
+    "crc": "pass",
+    "dos_windows": "pass",
+    "release_manifest_last": true,
+    "files_deleted": 0
+  },
+  "provider_probe": {
+    "attempts": 1,
+    "result": "timeout",
+    "retry": false,
+    "from": "isolated cloud",
+    "production_provider_status": "not verified"
+  },
+  "scope": "Isolated browser fixtures and PHP 8.0.30; signed scheduler and worker simulated, no real production activation. No DB migration, no new mandatory dependency, no deployment. Conditional title and fallback, desktop cap, accessible color refinements, idle placeholder fade with reduced-motion protection."
+}
