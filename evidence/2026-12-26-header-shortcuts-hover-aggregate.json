@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-26",
+  "viewport_candidate_installed_live": {
+    "checks": 3,
+    "guard_hash_match": true,
+    "home_and_search_scope_verified": true,
+    "owner_report": "pointer hover outline in homepage language menu"
+  },
+  "mockup": {
+    "approved_all_locales": "14:08 CET",
+    "border_requested": "14:10 CET",
+    "viewport_locale_combinations": 42,
+    "overlap_or_horizontal_overflow": 0,
+    "italian_form_desktop_before_px": 564,
+    "italian_form_desktop_after_px": 491.375,
+    "italian_form_mobile_px": 358
+  },
+  "candidate": {
+    "private_commit": "b58b007b017eb64069c199b9ca1ca04e3c7be4e0",
+    "source_files": 1665,
+    "patch_files": 7,
+    "added": 2,
+    "replaced": 5,
+    "php_header_cases": 49,
+    "php_exact_other_than_two_labels": 49,
+    "chromium_cases": 54,
+    "chromium_checks": 642,
+    "passed": 642,
+    "hover_cases": 14,
+    "keyboard_focus_preserved": true,
+    "forced_colors_rule_preserved": true,
+    "root_home_locales": 7,
+    "home_viewports": [
+      320,
+      390,
+      768,
+      1001,
+      1280,
+      1440
+    ],
+    "native_other_surfaces": [
+      "Search",
+      "Compare",
+      "Blog",
+      "Account"
+    ],
+    "next_fingerprint_inputs_unchanged": true,
+    "zip_sha256": "370d4567a4213b20f9e53520ec1297d97f2c79615e8343f4e217bf0933119219",
+    "status": "candidate pending installation and acceptance"
+  }
+}
