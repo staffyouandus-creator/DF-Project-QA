@@ -31,3 +31,8 @@ v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categori
 ## v3.7.47.19 installazione osservata
 
 **Aggiornamento 27/12/2026, circa 15:27 CET:** installazione .19 osservata su cinque pagine (homepage, Categorie, Collezioni, Trends, Search). CSS revisione 66d102b36f8d verificata, otto miniature con revisione già prevista; link Tendenze e stato attivo, nove quick-card e CTA, contenuti editoriali, noindex pilot verificati. Solo GET pubblico con Purpose: prefetch; nessuna acquisizione commerciale, scrittura o deploy. Accettazione esplicita owner pendente.
+
+
+## v3.7.47.20 candidata — approvata indicizzabilità Trends
+
+**Aggiornamento 27/12/2026 ore 15:59 CET:** .20 candidata, Trends approvata per indicizzabilità. 11 file sostituiti, 9 PHP lint 8.0.30; 1.135 route e 126 Chromium integrati, 1.569 route/render Trends +504 browser, 175 verifiche larghezza e 19 heading, 319 card/label finali e 26 equivalenze Toys. Nessuna modifica WebP; sette miniature più chiare, Giochi e giocattoli identica, titoli originali senza badge. Sitemap esattamente +7 URL canonici, 56 alternates incl. x-default, 763→770; Admin SEO +7 righe pending audit, 28 controlli. Noindex rimosso solo Trends, canonical/hreflang e no-store/observation-only preservati. Nessun deploy automatico o acquisizione commerciale, ZIP Windows/DOS e hash verificati. Installazione pendente.
