@@ -21,3 +21,8 @@ v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categori
 ## v3.7.47.16 accettata, .17 installazione osservata, .18 candidata
 
 **Aggiornamento 27/12/2026, 15:09 CET:** .16 accettata 14:57, .17 installazione pubblica osservata 15:07 (8 immagini e CSS corrispondenti; accettazione pendente), .18 candidata consegnata. .17: 32 static/fallback, 659 full-route, 875+72 Chromium, 14 sostituzioni. .18: 140 testi (20 × 7), PHP 8.0.30 lint 10 PHP, 2 JSON validi; 631 route portale, 224 CMS, 197 Search SSR/locale/audit, 120 integrazione; 546+785 Chromium, 84+35 viewport e sei cambi lingua AJAX. 12 sostituzioni, nessuna aggiunta/rimozione. ZIP Windows/DOS, CRC/estrazione/hash verificati. Metadata, link, CMS, fallback e fingerprint preservati; nessuna acquisizione commerciale, scrittura o deploy automatico.
+
+
+## v3.7.47.19 candidata cumulativa
+
+**Aggiornamento 27/12/2026, 15:16 CET:** .19 candidata cumulativa dalla .17 (include l'intera .18); 1.030 route (12 superfici × 7 lingue, prima/dopo), 350 Chromium (35 viewport) e 56 mega-menu, 225 integrazione (35 route), 24 card più luminose (3 coppie viewport). Incrementale 4 sostituzioni, cumulativa 15; nessuna aggiunta/rimozione. Immagini byte-identiche, CSS revisione, link Tendenze con locale/market e active state; 9 quick-card Amazon e noindex invariati. ZIP Windows/DOS e hash verificati. Non installata/accettata; nessun deploy automatico o acquisizione commerciale.
