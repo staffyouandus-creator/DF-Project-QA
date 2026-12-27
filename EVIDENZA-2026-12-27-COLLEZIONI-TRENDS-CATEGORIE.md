@@ -26,3 +26,8 @@ v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categori
 ## v3.7.47.19 candidata cumulativa
 
 **Aggiornamento 27/12/2026, 15:16 CET:** .19 candidata cumulativa dalla .17 (include l'intera .18); 1.030 route (12 superfici × 7 lingue, prima/dopo), 350 Chromium (35 viewport) e 56 mega-menu, 225 integrazione (35 route), 24 card più luminose (3 coppie viewport). Incrementale 4 sostituzioni, cumulativa 15; nessuna aggiunta/rimozione. Immagini byte-identiche, CSS revisione, link Tendenze con locale/market e active state; 9 quick-card Amazon e noindex invariati. ZIP Windows/DOS e hash verificati. Non installata/accettata; nessun deploy automatico o acquisizione commerciale.
+
+
+## v3.7.47.19 installazione osservata
+
+**Aggiornamento 27/12/2026, circa 15:27 CET:** installazione .19 osservata su cinque pagine (homepage, Categorie, Collezioni, Trends, Search). CSS revisione 66d102b36f8d verificata, otto miniature con revisione già prevista; link Tendenze e stato attivo, nove quick-card e CTA, contenuti editoriali, noindex pilot verificati. Solo GET pubblico con Purpose: prefetch; nessuna acquisizione commerciale, scrittura o deploy. Accettazione esplicita owner pendente.
