@@ -1,0 +1,50 @@
+{
+  "release": "3.7.47.6",
+  "date": "2026-12-27",
+  "scope": "passive public assets only",
+  "owner_confirmed": true,
+  "previous_collection_results": {
+    "total": 28,
+    "http_200": 23,
+    "http_404": 5
+  },
+  "restored_images": [
+    {
+      "path": "/assets/img/portal/collection-editorial/top-bellezza.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "sha256_matches_expected": true
+    },
+    {
+      "path": "/assets/img/portal/collection-editorial/top-minimo-365.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "sha256_matches_expected": true
+    },
+    {
+      "path": "/assets/img/portal/collection-editorial/top-sport.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "sha256_matches_expected": true
+    },
+    {
+      "path": "/assets/img/portal/collection-editorial/top-tecnologia.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "sha256_matches_expected": true
+    },
+    {
+      "path": "/assets/img/portal/collection-editorial/top-videogiochi.webp",
+      "status": 200,
+      "content_type": "image/webp",
+      "sha256_matches_expected": true
+    }
+  ],
+  "source_delta": {
+    "added": 5,
+    "modified": 0,
+    "removed": 0
+  },
+  "version_changed": false,
+  "phase7_complete": false
+}
