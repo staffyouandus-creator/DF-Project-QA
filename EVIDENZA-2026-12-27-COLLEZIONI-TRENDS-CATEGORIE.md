@@ -41,3 +41,8 @@ v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categori
 ## v3.7.47.20 osservata e v3.7.47.21 candidata
 
 **Aggiornamento 27/12/2026 ore 16:12 CET:** .20 installata osservata 16:01, Trends index,follow,max-image-preview:large, HTTP 200 e sitemap 7 URL/56 alternates, CSS SHA-256 corrispondente; effettiva indicizzazione Google non attestata. .21 candidata: 4 artwork originali high-key WebP 880×700, originali canonici sostituiti, altre 4 invariate; 19 file (12 PHP lint 8.0.30, 1 CSS, 2 JSON validi, 4 WebP); 975 route integrate, 462 Chromium 21 viewport; 1.731 copy route/SSR/API/render +504 Chromium 42 viewport, 7 lingue. Fonte live, fallback senza subtitle, CTA e copy concordati, legal e link preservati. Sitemap byte-identica e auth fragment IT integro, fallback precedenti invariati. ZIP Windows/DOS e hash verificati; nessun deploy o acquisizione commerciale.
+
+
+## v3.7.47.21 osservata e v3.7.47.22 candidata
+
+**Aggiornamento 27/12/2026 ore 16:28 CET:** .21 osservata installata 16:14, 4 asset/CSS byte-identici, copy e indexability corretti nelle 5 route. .22 candidata: tre nuove composizioni 880×700 WebP con luce bilanciata, altre cinque byte-identiche; 7 sostituzioni, 3 PHP lint 8.0.30, 800 route prima/dopo (84 coppie route-locale), 330 Chromium (15 viewport in 7 lingue). IT static fragment autentico, fallback precedenti invariati, sitemap byte-identica; ZIP Windows/DOS e hash verificati. Nessun deploy/DB/cache/worker/provider. Kit continuità richiesto, source tree privato verificato 1755/1755.
