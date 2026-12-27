@@ -1,5 +1,7 @@
 # DF-Project-QA — DealFinder Automated Testing & Quality Assurance
 
+**Aggiornamento 27/12/2026:** v3.7.47.15 candidata consegnata 14:28 CET, non ancora accettata/installata. PHP 8.0.30 lint 10 PHP; 1.028 fixture proiezione sette mercati, 3.225 asserzioni effettivo entrypoint prima/dopo (49 + 49 route), 18 CMS default/allowlist e 2 override, 3.920 Chromium 77 viewport. 13 sostituzioni (10 PHP, 3 CSS), nessuna aggiunta o rimozione; ZIP Windows/DOS e rollback verificati. Solo dati sintetici e fonti già osservate; nessuna chiamata Amazon live.
+
 **Aggiornamento 27/12/2026:** [evidenza sintetica Collezioni, Trends, Categorie](EVIDENZA-2026-12-27-COLLEZIONI-TRENDS-CATEGORIE.md) distingue accettazione, installazione, candidatura e prove residue. Solo fixture e osservazioni aggregate; nessun nuovo run CI dichiarato.
 Baseline accettata: **v3.7.47.11** (27/12/2026, 11:52 CET); **v3.7.47.13** installata come pilot (13:29 CET), **v3.7.47.14** installata alle 14:05 CET, collaudo aperto. Il pin privato corrente è documentato nella repository canonica. Il precedente riferimento v3.7.46 resta storico. I checkpoint e le suite v3.7.31–.33 qui sotto sono evidenze storiche. Nessun deploy automatico. I collaudi usano dati sintetici e repository isolati; il laboratorio HTML esteso è cifrato, i log riservati sono conservati solo cifrati. Non pubblicare credenziali, chiavi o backup live.
 
