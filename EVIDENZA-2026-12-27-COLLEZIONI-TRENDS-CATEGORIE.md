@@ -36,3 +36,8 @@ v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categori
 ## v3.7.47.20 candidata — approvata indicizzabilità Trends
 
 **Aggiornamento 27/12/2026 ore 15:59 CET:** .20 candidata, Trends approvata per indicizzabilità. 11 file sostituiti, 9 PHP lint 8.0.30; 1.135 route e 126 Chromium integrati, 1.569 route/render Trends +504 browser, 175 verifiche larghezza e 19 heading, 319 card/label finali e 26 equivalenze Toys. Nessuna modifica WebP; sette miniature più chiare, Giochi e giocattoli identica, titoli originali senza badge. Sitemap esattamente +7 URL canonici, 56 alternates incl. x-default, 763→770; Admin SEO +7 righe pending audit, 28 controlli. Noindex rimosso solo Trends, canonical/hreflang e no-store/observation-only preservati. Nessun deploy automatico o acquisizione commerciale, ZIP Windows/DOS e hash verificati. Installazione pendente.
+
+
+## v3.7.47.20 osservata e v3.7.47.21 candidata
+
+**Aggiornamento 27/12/2026 ore 16:12 CET:** .20 installata osservata 16:01, Trends index,follow,max-image-preview:large, HTTP 200 e sitemap 7 URL/56 alternates, CSS SHA-256 corrispondente; effettiva indicizzazione Google non attestata. .21 candidata: 4 artwork originali high-key WebP 880×700, originali canonici sostituiti, altre 4 invariate; 19 file (12 PHP lint 8.0.30, 1 CSS, 2 JSON validi, 4 WebP); 975 route integrate, 462 Chromium 21 viewport; 1.731 copy route/SSR/API/render +504 Chromium 42 viewport, 7 lingue. Fonte live, fallback senza subtitle, CTA e copy concordati, legal e link preservati. Sitemap byte-identica e auth fragment IT integro, fallback precedenti invariati. ZIP Windows/DOS e hash verificati; nessun deploy o acquisizione commerciale.
