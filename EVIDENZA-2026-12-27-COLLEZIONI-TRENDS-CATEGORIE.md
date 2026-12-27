@@ -16,3 +16,8 @@ Offerte prioritarie e soli prodotti verificati della categoria esatta quando man
 ## Accettazione .15 e QA .16 candidata
 
 v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categorie con prodotti, CTA e mega-menu corretti; pilot Trends resta aperto. v3.7.47.16 candidata: lint PHP 8.0.30, 884 assert stagionalità (65 calendar, 483 DOM, 336 keyboard), 645 entrypoint (49 pre + 49 post), 4039 Chromium su 77 viewport. 3 PHP, 3 CSS sostituiti; ZIP DOS e hash verificati; installazione e accettazione pendenti. Nessuna chiamata commerciale live.
+
+
+## v3.7.47.16 accettata, .17 installazione osservata, .18 candidata
+
+**Aggiornamento 27/12/2026, 15:09 CET:** .16 accettata 14:57, .17 installazione pubblica osservata 15:07 (8 immagini e CSS corrispondenti; accettazione pendente), .18 candidata consegnata. .17: 32 static/fallback, 659 full-route, 875+72 Chromium, 14 sostituzioni. .18: 140 testi (20 × 7), PHP 8.0.30 lint 10 PHP, 2 JSON validi; 631 route portale, 224 CMS, 197 Search SSR/locale/audit, 120 integrazione; 546+785 Chromium, 84+35 viewport e sei cambi lingua AJAX. 12 sostituzioni, nessuna aggiunta/rimozione. ZIP Windows/DOS, CRC/estrazione/hash verificati. Metadata, link, CMS, fallback e fingerprint preservati; nessuna acquisizione commerciale, scrittura o deploy automatico.
