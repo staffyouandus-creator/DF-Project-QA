@@ -1,6 +1,7 @@
 # DF-Project-QA — DealFinder Automated Testing & Quality Assurance
 
-Baseline operativa accettata: **v3.7.46**, 25 dicembre 2026, 21:27 CET (1.608 file sorgente nella repository privata). I checkpoint e le suite v3.7.31–.33 qui sotto sono evidenze storiche. Nessun deploy automatico. I collaudi usano dati sintetici e repository isolati; il laboratorio HTML esteso è cifrato, i log riservati sono conservati solo cifrati. Non pubblicare credenziali, chiavi o backup live.
+**Aggiornamento 27/12/2026:** [evidenza sintetica Collezioni, Trends, Categorie](EVIDENZA-2026-12-27-COLLEZIONI-TRENDS-CATEGORIE.md) distingue accettazione, installazione, candidatura e prove residue. Solo fixture e osservazioni aggregate; nessun nuovo run CI dichiarato.
+Baseline accettata: **v3.7.47.11** (27/12/2026, 11:52 CET); **v3.7.47.13** installata come pilot (13:29 CET), **v3.7.47.14** candidata, non installata né accettata. Il pin privato corrente è documentato nella repository canonica. Il precedente riferimento v3.7.46 resta storico. I checkpoint e le suite v3.7.31–.33 qui sotto sono evidenze storiche. Nessun deploy automatico. I collaudi usano dati sintetici e repository isolati; il laboratorio HTML esteso è cifrato, i log riservati sono conservati solo cifrati. Non pubblicare credenziali, chiavi o backup live.
 
 ## Collaudi verificati
 
