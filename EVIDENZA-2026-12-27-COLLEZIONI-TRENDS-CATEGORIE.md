@@ -12,3 +12,7 @@ Evidenze locali e riscontri owner, non nuove esecuzioni GitHub Actions. Nessuna 
 v3.7.47.15 candidata consegnata 14:28 CET, non ancora accettata/installata. PHP 8.0.30 lint 10 PHP; 1.028 fixture proiezione sette mercati, 3.225 asserzioni effettivo entrypoint prima/dopo (49 + 49 route), 18 CMS default/allowlist e 2 override, 3.920 Chromium 77 viewport. 13 sostituzioni (10 PHP, 3 CSS), nessuna aggiunta o rimozione; ZIP Windows/DOS e rollback verificati. Solo dati sintetici e fonti già osservate; nessuna chiamata Amazon live.
 
 Offerte prioritarie e soli prodotti verificati della categoria esatta quando mancano ribassi; nessun badge sconto fittizio. Homepage CTA verso Trends, link 9 quick-card invariati, mega-menu singolo CTA. Collaudo owner ancora aperto.
+
+## Accettazione .15 e QA .16 candidata
+
+v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categorie con prodotti, CTA e mega-menu corretti; pilot Trends resta aperto. v3.7.47.16 candidata: lint PHP 8.0.30, 884 assert stagionalità (65 calendar, 483 DOM, 336 keyboard), 645 entrypoint (49 pre + 49 post), 4039 Chromium su 77 viewport. 3 PHP, 3 CSS sostituiti; ZIP DOS e hash verificati; installazione e accettazione pendenti. Nessuna chiamata commerciale live.

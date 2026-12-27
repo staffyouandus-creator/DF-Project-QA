@@ -1,5 +1,7 @@
 # DF-Project-QA — DealFinder Automated Testing & Quality Assurance
 
+**Aggiornamento 27/12/2026:** v3.7.47.15 accettata 27/12/2026 alle 14:39 CET, verifica pubblica 34/36 categorie con prodotti, CTA e mega-menu corretti; pilot Trends resta aperto. v3.7.47.16 candidata: lint PHP 8.0.30, 884 assert stagionalità (65 calendar, 483 DOM, 336 keyboard), 645 entrypoint (49 pre + 49 post), 4039 Chromium su 77 viewport. 3 PHP, 3 CSS sostituiti; ZIP DOS e hash verificati; installazione e accettazione pendenti. Nessuna chiamata commerciale live.
+
 **Aggiornamento 27/12/2026:** v3.7.47.15 candidata consegnata 14:28 CET, non ancora accettata/installata. PHP 8.0.30 lint 10 PHP; 1.028 fixture proiezione sette mercati, 3.225 asserzioni effettivo entrypoint prima/dopo (49 + 49 route), 18 CMS default/allowlist e 2 override, 3.920 Chromium 77 viewport. 13 sostituzioni (10 PHP, 3 CSS), nessuna aggiunta o rimozione; ZIP Windows/DOS e rollback verificati. Solo dati sintetici e fonti già osservate; nessuna chiamata Amazon live.
 
 **Aggiornamento 27/12/2026:** [evidenza sintetica Collezioni, Trends, Categorie](EVIDENZA-2026-12-27-COLLEZIONI-TRENDS-CATEGORIE.md) distingue accettazione, installazione, candidatura e prove residue. Solo fixture e osservazioni aggregate; nessun nuovo run CI dichiarato.
