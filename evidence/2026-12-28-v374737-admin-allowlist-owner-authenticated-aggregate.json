@@ -1,0 +1,23 @@
+{
+  "release": "3.7.47.37",
+  "owner_fix_installation_confirmed_cet": "2026-12-28T19:09:11+01:00",
+  "owner_authenticated_screenshots": {
+    "css_cet": "2026-12-28T19:10:56+01:00",
+    "custom_new_css_status_200": 5,
+    "tabler_200": 1,
+    "js_cet": "2026-12-28T19:20:16+01:00",
+    "custom_new_js_status_200": 3,
+    "layout_normal": true,
+    "unclassified_console_indicator": 1
+  },
+  "public_passive_check": {
+    "portal_37": 16,
+    "hub_9_4_0": 2,
+    "expected_404": 2,
+    "http_500": 0
+  },
+  "all_17_assets_and_legacy_aliases_verified_local_with_owner_rules": true,
+  "owner_authorized_remove_legacy_duplicates": "2026-12-28T19:20:32+01:00",
+  "physical_removal_and_post_cleanup_owner_confirmation_pending": true,
+  "provider_acquisition": false
+}
