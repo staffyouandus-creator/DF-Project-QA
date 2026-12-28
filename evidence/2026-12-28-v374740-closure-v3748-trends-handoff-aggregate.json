@@ -1,0 +1,481 @@
+{
+  "at": "2026-12-28T19:30:16Z",
+  "release": "3.7.47.40",
+  "user_closed_subrelease_cycle": true,
+  "source_tree_verified": "351d27596aa5aab96c2a53eddc5612365900629e",
+  "live": {
+    "portal_40": 12,
+    "portal_39": 4,
+    "http_500": 0,
+    "bottom_blocks": 1,
+    "guide_intro_links": 3,
+    "guide_amazon": 0,
+    "uniform_rollout": false
+  },
+  "trends": {
+    "at": "2026-12-28T19:31:03Z",
+    "markets": 7,
+    "http_200": 7,
+    "total_cards": 63,
+    "populated_cards": 18,
+    "editorial_cards": 45,
+    "by_scope": {
+      "deals": 6,
+      "coupons": 0,
+      "renewed": 0,
+      "resale": 0,
+      "best": 7,
+      "new": 5,
+      "movers": 0,
+      "wished": 0,
+      "gifted": 0
+    },
+    "market_counts": [
+      {
+        "market": "IT",
+        "version": [
+          "v3.7.47.39"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "UK",
+        "version": [
+          "v3.7.47.40"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "DE",
+        "version": [
+          "v3.7.47.40"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 2,
+            "source": "snapshot",
+            "proof_tiles": 2
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "FR",
+        "version": [
+          "v3.7.47.40"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 1,
+            "source": "snapshot",
+            "proof_tiles": 1
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "ES",
+        "version": [
+          "v3.7.47.40"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "NL",
+        "version": [
+          "v3.7.47.39"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 1,
+            "source": "snapshot",
+            "proof_tiles": 1
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      },
+      {
+        "market": "PL",
+        "version": [
+          "v3.7.47.40"
+        ],
+        "cards": [
+          {
+            "scope": "trend-deals",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-coupons",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-renewed",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-resale",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-best",
+            "count": 4,
+            "source": "snapshot",
+            "proof_tiles": 4
+          },
+          {
+            "scope": "trend-new",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-movers",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-wished",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          },
+          {
+            "scope": "trend-gifted",
+            "count": 0,
+            "source": "editorial",
+            "proof_tiles": 0
+          }
+        ]
+      }
+    ]
+  },
+  "smart_search_worker_owner_screenshot": {
+    "local_date": "2026-12-28",
+    "window": "last 12h",
+    "success_events": 11,
+    "error_events": 2,
+    "last_visible_log": "20:00:37.348 CET",
+    "cron": "0 * * * *",
+    "actual_snapshot_publication_not_proven": true
+  },
+  "no_provider_calls": true,
+  "no_admin_anonymous_probes": true
+}
