@@ -1,0 +1,19 @@
+{
+  "release": "3.7.47.34",
+  "owner_installation_confirmed": true,
+  "owner_reported_16_files_removed": true,
+  "first_passive_requests": 105,
+  "first_http_200": 98,
+  "first_http_404": 7,
+  "first_http_500": 0,
+  "second_passive_requests": 105,
+  "second_http_200": 98,
+  "second_http_404": 7,
+  "second_http_500": 0,
+  "second_matching_release_and_structure": 53,
+  "second_older_version_count": 52,
+  "additional_passive_checks_mixed": true,
+  "all_status_expected": true,
+  "live_alignment_not_confirmed": true,
+  "cause_unverified": true
+}
