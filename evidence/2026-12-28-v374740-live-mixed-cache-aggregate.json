@@ -1,0 +1,174 @@
+{
+  "release": "3.7.47.40",
+  "check": "2026-12-28T19:26:29Z",
+  "passive_prefetch": true,
+  "portal_current_200": 8,
+  "portal_previous_200": 8,
+  "hub_200": 1,
+  "intentional_404": 1,
+  "http_500": 0,
+  "current_version_inline_links": 0,
+  "previous_version_inline_links": 6,
+  "current_version_bottom_blocks": 0,
+  "previous_version_bottom_blocks": 2,
+  "current_and_previous_guide_amazon": 0,
+  "uniform_rollout": false,
+  "observations": [
+    {
+      "path": "/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guide_intro_links": 3
+    },
+    {
+      "path": "/?market=IT",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guide_intro_links": 0
+    },
+    {
+      "path": "/?ui_lang=it&market=IT",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guide_intro_links": 0
+    },
+    {
+      "path": "/?ui_lang=en&market=UK",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guide_intro_links": 3
+    },
+    {
+      "path": "/offerte/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/trends/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/categorie/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/categorie/informatica/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/collezioni/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 1,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/collezioni/coupon/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/natale/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 1,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/search/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/compare/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/blog/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/account/",
+      "status": 200,
+      "version": [
+        "v3.7.47.39"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/favorites/",
+      "status": 200,
+      "version": [
+        "v3.7.47.40"
+      ],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/hub/",
+      "status": 200,
+      "version": [],
+      "bottom_blocks": 0,
+      "guides_with_amazon": 0
+    },
+    {
+      "path": "/offerte/cat/",
+      "status": 404
+    }
+  ],
+  "protected_admin_probes": 0
+}
