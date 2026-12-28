@@ -1,0 +1,44 @@
+{
+  "release": "3.7.47.29",
+  "status": "candidate_not_installed",
+  "cause": "literal backslash-n immediately preceding CSS comment invalidates section containment selector, leaving absolute decorative pseudo-element outside the section",
+  "patch": {
+    "existing_files_replaced": 9,
+    "new_files": 0,
+    "deletions": 0,
+    "hub_css_one_textual_repair": true,
+    "renderer_one_cache_bust": true,
+    "release_manifest": true,
+    "real_next_route_exports": 462,
+    "next_preexisting_verified": 191,
+    "next_entries_total": 653,
+    "source_files": 1752,
+    "source_bytes": 71585527,
+    "php8_0_30_lint": 645,
+    "source_overlay_and_rollback_exact": true
+  },
+  "tests": {
+    "axe_scenarios": 56,
+    "axe_detected_violations": 0,
+    "axe_manual_review_nodes": 6260,
+    "axe_passes": 1522,
+    "mobile_all_routes": 105,
+    "mobile_all_width_ok": 105,
+    "mobile_menu_pass": 105,
+    "mobile_section_containment": 98,
+    "live_replay_pairs": 20,
+    "live_replay_geometry_equal": 20,
+    "live_replay_before_overflow": 16,
+    "live_replay_after_no_overflow": 20,
+    "live_replay_keyboard_pass": 40,
+    "hub_main_seo_parity": 105,
+    "portal_route_main_seo_parity": 462,
+    "sample_page_locale_main_seo_asset_parity": 105,
+    "sri_verified": 700
+  },
+  "limits": [
+    "Offline browser testing against reconstructed source and two samples of live HTML obtained by passive prefetch. External third-party requests blocked; no commercial data collected.",
+    "Automated axe results do not establish WCAG conformance; incomplete/manual-review nodes remain.",
+    "No DB, cache, provider, worker, account settings, quotas changes or live deploy. Actual installation and natural Smart Search evidence pending."
+  ]
+}
