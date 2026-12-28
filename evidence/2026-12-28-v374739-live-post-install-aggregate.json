@@ -1,0 +1,11 @@
+{
+  "release": "3.7.47.39",
+  "check": "2026-12-28 20:05 CET",
+  "passive_prefetch": true,
+  "portal_200_correct_version": 12,
+  "hub_200": 1,
+  "intentional_404": 1,
+  "http_500": 0,
+  "owner_requested_editorial_simplification": true,
+  "protected_admin_anonymous_probes": 0
+}
