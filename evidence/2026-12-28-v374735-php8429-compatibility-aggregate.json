@@ -1,0 +1,19 @@
+{
+  "release": "3.7.47.35",
+  "stage": "supplemental exact PHP 8.4.29 fixture",
+  "status": "candidate_held_pending_baseline_alignment",
+  "php": "8.4.29",
+  "php_tar_sha256": "f9b561a9990affaf48d0bec376a6b8c15c3324db0eac178b2a90a31bd285db47",
+  "php_lint_pass": 638,
+  "existing_vendor_deprecation_messages_baseline": 26,
+  "existing_vendor_deprecation_messages_candidate": 26,
+  "new_deprecations": 0,
+  "route_gates_pass": 462,
+  "component_gates_pass": 65,
+  "main_seo_asset_regression_pass": 567,
+  "blog_route_locale_parity": 581,
+  "sri_verified": 3934,
+  "media_aliases_verified": 70,
+  "search_runtime_gate": true,
+  "production_deployment_verified": false
+}
