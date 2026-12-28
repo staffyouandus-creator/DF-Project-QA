@@ -1,0 +1,19 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.22",
+  "scope": "read-only correlation of private scheduler observation and receipt",
+  "evidence": {
+    "reported_http_503_matches_receipt_attempt": true,
+    "receipt_state": "failed",
+    "daily_attempt_counter": 4
+  },
+  "findings": [
+    "Latest observed failure occurs after signed-request reservation was persisted.",
+    "Failure branch encompasses acquisition, validation, lease and snapshot publication; exact failing substage is not established."
+  ],
+  "limits": [
+    "Raw operational report and receipt remain private.",
+    "No additional request, snapshot refresh, reset, deployment or diagnostic instrumentation."
+  ],
+  "status": "awaiting sanitized snapshot inventory"
+}
