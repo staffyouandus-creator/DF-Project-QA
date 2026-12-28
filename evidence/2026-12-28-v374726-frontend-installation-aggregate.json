@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-28",
+  "version": "3.7.47.26",
+  "owner_installation_confirmed": true,
+  "http_200": 15,
+  "portal_version_match": 14,
+  "hub_independent": 1,
+  "product_bundle_pages": 4,
+  "sri_pass": 4,
+  "decoded_bytes": 220532,
+  "encoded_gzip_bytes_observed": 70156,
+  "previous_encoded_gzip_bytes_observed": 108489,
+  "decoded_match_candidate": true,
+  "quick_dom_home_only": true,
+  "previous_unnecessary_inclusions_absent": 8,
+  "production_changes_by_assistant": 0,
+  "provider_refresh_triggered": false,
+  "full_ftp_inventory_verified": false,
+  "phase7_started": false
+}
