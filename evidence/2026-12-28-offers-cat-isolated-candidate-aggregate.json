@@ -1,0 +1,51 @@
+{
+  "date": "2026-12-28",
+  "scope": "isolated pre-release Offers by category pilot; not installed",
+  "production_baseline": "3.7.47.29",
+  "approved_route": "/offerte/cat/",
+  "release_assigned": false,
+  "source_only": {
+    "files": 1756,
+    "bytes": 71607585,
+    "replacements": 18,
+    "additions": 4,
+    "deletions": 0
+  },
+  "php": "8.0.30",
+  "qa": {
+    "php_lint": 648,
+    "actual_php_route_cases": 294,
+    "category_filters": 252,
+    "markets": 7,
+    "page_limit": 48,
+    "group_limit": 4,
+    "commercial_projection_fixture_markets": 7,
+    "verified_card_fixture_count_per_market": 48,
+    "actual_next_route_exports": 462,
+    "recompiled_static_components": 66,
+    "new_mode_components": 2,
+    "next_route_gates_pass": 462,
+    "main_seo_parity_route_cases": 462,
+    "main_seo_asset_pair_checks": 105,
+    "sri_verified": 700,
+    "responsive_replays": 56,
+    "responsive_overflow": 0,
+    "js_page_errors": 0,
+    "keyboard_locale_transitions": 14,
+    "reciprocal_mode_tests": 2,
+    "axe_main_cases": 28,
+    "axe_detected_violations": 0,
+    "axe_incomplete_nodes": 3108,
+    "axe_limitation": "Manual theme DOM attribute and synthetic product fixtures; automated checks are not WCAG certification."
+  },
+  "pilot": {
+    "robots": "noindex,follow",
+    "sitemap_unchanged": true,
+    "canonical_hreflang_locales": 7,
+    "actual_provider_requests": 0,
+    "commercial_data_in_public_evidence": false,
+    "no_new_refresh_or_db_write": true,
+    "no_runtime_changes_to_production": true
+  },
+  "pending": "Natural Smart Search collaudo, explicit phase 7 acceptance, versioned release build and installation approval."
+}
