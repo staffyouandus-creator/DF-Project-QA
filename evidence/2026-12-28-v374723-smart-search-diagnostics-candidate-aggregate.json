@@ -1,0 +1,38 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.22",
+  "candidate": "3.7.47.23",
+  "state": "locally validated candidate, not installed or accepted",
+  "observations": {
+    "snapshot_files_visible_in_ordered_inventory": 0,
+    "expected_market_count": 7,
+    "latest_failed_attempt_correlated": true
+  },
+  "scope": "bounded private last-failure diagnostic after natural scheduler reservation; existing receipt schema unchanged",
+  "qa": {
+    "php_cli": "8.0.30",
+    "official_source_sha256_verified": true,
+    "lint": 2,
+    "service_cases": 11,
+    "entrypoint_cases": 4,
+    "assertions": 59,
+    "baseline_parity": true,
+    "transport": "simulated",
+    "provider_calls": 0,
+    "production_requests": 0,
+    "package_crc_and_sha256": "pass",
+    "windows_zip": "pass"
+  },
+  "package": {
+    "files_replaced": 2,
+    "files_added": 0,
+    "files_removed": 0,
+    "patch_sha256": "777131fdc0ce150df609f5407f04abff643798a988004ce17c67238736bf5dec",
+    "rollback_sha256": "6c4c23a895620c69f296561ec71a7a522215b7431200e8c7865a80a18f11a29a"
+  },
+  "limits": [
+    "No verification of real cURL transport or origin execution.",
+    "Diagnostic written best-effort on natural failing attempts only.",
+    "No root cause claimed before observation. No deployment, no budget, no changes to worker, DB, cache or source fingerprint."
+  ]
+}
