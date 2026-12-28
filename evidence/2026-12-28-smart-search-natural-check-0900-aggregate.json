@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.25",
+  "natural_check": "09:00 CET",
+  "worker_outcomes_since_previous_failure": {
+    "normal_events": 2,
+    "error_events": 0
+  },
+  "receipt_changed": false,
+  "reservations_today": 4,
+  "last_state": "failed",
+  "diagnostic_visible": false,
+  "interval_seconds": 7200,
+  "possible_cadence_rejection": true,
+  "http_status_confirmed": false,
+  "new_provider_batch_verified": false,
+  "physical_file_listing_owner_observed": true,
+  "production_changes": 0,
+  "next_natural_check": "10:00 CET",
+  "conclusion": "Worker considers cadence 429 normal; unchanged receipt and observed near-boundary run suggest no new reservation. Exact HTTP outcome not independently established."
+}
