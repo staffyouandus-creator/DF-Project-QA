@@ -1,0 +1,79 @@
+{
+  "release": "3.7.47.37",
+  "base": "3.7.47.36",
+  "admin_assets": {
+    "renamed": 17,
+    "css": 8,
+    "js": 9,
+    "sha256_unchanged": 17,
+    "exact_internal_aliases": 17,
+    "owner_private_htaccess_excluded": true,
+    "unchanged_admin_security_controller_php": 156
+  },
+  "source_only": {
+    "baseline_files": 1741,
+    "candidate_files": 1741,
+    "baseline_bytes": 71623184,
+    "candidate_bytes": 71626041,
+    "replace": 9,
+    "added": 17,
+    "retired": 17
+  },
+  "php": {
+    "8.0.30": {
+      "syntax": 638,
+      "new_deprecations": 0,
+      "actual_route_gates": 462,
+      "actual_components": 65,
+      "main_seo_asset_regression": 567,
+      "blog_cases": 581,
+      "sri": 3934,
+      "admin_view_cases": 54,
+      "admin_asset_declarations": 465,
+      "synthetic_security_gates": 19
+    },
+    "8.4.29": {
+      "syntax": 638,
+      "existing_deprecations": 26,
+      "new_deprecations": 0,
+      "actual_route_gates": 462,
+      "actual_components": 65,
+      "main_seo_asset_regression": 567,
+      "blog_cases": 581,
+      "sri": 3934,
+      "admin_view_cases": 54,
+      "admin_asset_declarations": 465,
+      "synthetic_security_gates": 19
+    }
+  },
+  "next_export": 527,
+  "js_syntax": 9,
+  "apache": {
+    "version": "2.4.71",
+    "authenticated_exact_get_head": 68,
+    "unauth_or_wrong_pass_denials": 68,
+    "authenticated_revision_sha": 34,
+    "private_denials": 3,
+    "prior_public_aliases": 2,
+    "total": 175,
+    "private_no_store": true,
+    "simulated_private_basic_auth": true
+  },
+  "browser": {
+    "version": "151.0.7922.34",
+    "theme_toggle": true,
+    "mobile_navigation": true,
+    "mfa_countdown_disables_fixture_submit": true,
+    "login_and_two_mfa_forms": true,
+    "external_network_blocked": true,
+    "live_admin_authentication_not_attempted": true
+  },
+  "zip": {
+    "patch_bytes": 352735,
+    "rollback_bytes": 352540,
+    "crc": true,
+    "replay_exact": true,
+    "rollback_replay_exact": true
+  },
+  "production_deploy": false
+}
