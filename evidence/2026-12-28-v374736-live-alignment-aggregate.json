@@ -1,0 +1,32 @@
+{
+  "release": "3.7.47.36",
+  "owner_alignment_confirmed_cet": "2026-12-28T18:14:13+01:00",
+  "second_check": {
+    "started_utc": "2026-12-28T17:12:42.729430+00:00",
+    "ended_utc": "2026-12-28T17:14:27.232559+00:00",
+    "asset_checks": {
+      "old_new": 90,
+      "revision_queries": 82,
+      "http_200_sha256_exact_no_redirect": 172,
+      "bytes": 7874094,
+      "errors": 0
+    },
+    "pages": {
+      "http_200": 18,
+      "version_36": 16,
+      "version_35": 0,
+      "hub_9_4_0": 2,
+      "expected_404": 2,
+      "http_500": 0
+    },
+    "cache_observed": {
+      "max-age=86400": 68,
+      "max-age=604800": 14
+    },
+    "bridge_redirects_expected": 2,
+    "admin_anonymous_status": 401
+  },
+  "root_cause": "not established; version aligned",
+  "provider_acquisition": false,
+  "next": "One additional spaced aligned check; no deletion authorization yet"
+}
