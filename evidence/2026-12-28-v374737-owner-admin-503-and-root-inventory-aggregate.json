@@ -1,0 +1,36 @@
+{
+  "release": "3.7.47.37",
+  "root_inventory": {
+    "generated_utc": "2026-12-28T17:43:44+00:00",
+    "scan_complete": true,
+    "entries": 4201,
+    "regular_files": 3995,
+    "directories": 206,
+    "expected_files": 1741,
+    "expected_seen": 1741,
+    "known_retired_present": 0,
+    "unknown_suffix_candidates": 13,
+    "active_runtime_config_candidates": 8,
+    "old_directory_candidate_entries": 5,
+    "missing_non_sensitive": 0,
+    "size_mismatches_non_sensitive": 0,
+    "unreadable_directories": 0,
+    "symlinks_skipped": 0,
+    "metadata_only": true
+  },
+  "incident": {
+    "owner_report_cet": "2026-12-28T18:46:40+01:00",
+    "affected": "Admin UI custom CSS/JS layout across login, MFA, dashboard",
+    "network_screenshot_cet": "2026-12-28T18:50:53+01:00",
+    "observed_custom_canonical_css_http_503": 5,
+    "tabler_css_http_200": 1,
+    "authentication_and_export_functional": true,
+    "root_cause": "not established; suspected host private Admin rules or delivery",
+    "temporary_17_byte_exact_restore": "owner reports no resolution",
+    "renderer_root_rollback_delivered_cet": "2026-12-28T18:51:28+01:00",
+    "release_manifest_unchanged": true,
+    "recovery_pending": true
+  },
+  "provider_acquisition": false,
+  "next": "Restore Admin renderer and authorized legacy names; review owner redacted private rewrite rules; no further deletion; retain all runtime config"
+}
