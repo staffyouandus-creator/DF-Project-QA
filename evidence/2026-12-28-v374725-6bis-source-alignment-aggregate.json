@@ -1,0 +1,26 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.25",
+  "phase": "6-bis",
+  "scope": "source-only",
+  "owner_approved": true,
+  "asset_count_removed": 4,
+  "files_before": 1755,
+  "files_after": 1751,
+  "bytes_before": 72401982,
+  "bytes_after": 71965391,
+  "bytes_removed": 436591,
+  "observed_previous_urls_http_404": 4,
+  "observed_active_assets_http_200": 2,
+  "source_references_detected": 0,
+  "github_comparison": {
+    "removed": 4,
+    "added": 0,
+    "modified": 0
+  },
+  "production_changes": 0,
+  "version_changed": false,
+  "physical_ftp_inventory_verified": false,
+  "previous_revision_preserved": true,
+  "phase_7_started": false
+}
