@@ -1,0 +1,37 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.29",
+  "evidence_received_cet": "14:16",
+  "worker": {
+    "events_info_cet": [
+      "11:00:37.920",
+      "12:00:39.541",
+      "13:00:37.905",
+      "14:00:37.310"
+    ],
+    "visible_window_success_count": 5,
+    "visible_window_error_count": 2,
+    "exact_14_http_status_not_visible": true
+  },
+  "receipt": {
+    "day": "2026-12-28",
+    "attempts": 6,
+    "state": "ok",
+    "last_attempt_cet": "12:00:38",
+    "cursor": 2,
+    "successful_market_inferred_from_cursor_and_installed_code": "UK"
+  },
+  "last_failure": {
+    "time_cet": "10:00:37",
+    "market": "IT",
+    "stage": "transport",
+    "transport_reason": "market_configuration",
+    "http_status": 0,
+    "curl_errno": 0,
+    "interpretation": "retained prior failure; not current"
+  },
+  "verified_by_source": "state ok stored only after snapshot validation, atomic publication and readback; diagnostic preserved on success",
+  "fourteen_cet": "Receipt unchanged. Worker event 14:00:37.310 is consistent with the 7200-second minimum interval; exact 14:00 endpoint status not shown.",
+  "conclusion": "Natural successful snapshot publication evidenced on one market; prior pre-transport incident resolved in the observed run, not all seven marketplaces proven live. No new forced refresh, provider call or runtime mutation by QA.",
+  "phase_7": "E technical evidence met in documented scope; external Trends indexing remains monitored; explicit global owner acceptance outstanding."
+}
