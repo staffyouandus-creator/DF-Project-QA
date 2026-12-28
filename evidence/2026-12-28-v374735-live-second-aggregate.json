@@ -1,0 +1,22 @@
+{
+  "release": "3.7.47.35",
+  "second_check": {
+    "started_utc": "2026-12-28T16:49:15.091550+00:00",
+    "ended_utc": "2026-12-28T16:50:32.093802+00:00",
+    "image_checks": {
+      "old_urls": 70,
+      "new_urls": 70,
+      "http_200_sha256_exact_no_redirect": 140,
+      "bytes": 18117162,
+      "errors": 0
+    },
+    "pages": {
+      "http_200_all_35": 20,
+      "expected_404": 2,
+      "http_500": 0,
+      "account_and_three_articles_included": true
+    }
+  },
+  "provider_acquisition": false,
+  "next": "Owner given exact 70-file cleanup authorization; post-removal verification required"
+}
