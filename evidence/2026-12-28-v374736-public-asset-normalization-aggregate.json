@@ -1,0 +1,71 @@
+{
+  "release": "3.7.47.36",
+  "base": "3.7.47.35",
+  "public_assets": {
+    "renamed": 45,
+    "css": 16,
+    "js": 25,
+    "notices": 4,
+    "sha256_unchanged": 45,
+    "exact_internal_aliases": 45,
+    "old_lazy_dependencies_preserved": 4
+  },
+  "source_only": {
+    "baseline_files": 1741,
+    "candidate_files": 1741,
+    "baseline_bytes": 71615814,
+    "candidate_bytes": 71623184,
+    "replace": 33,
+    "added": 45,
+    "retired": 45
+  },
+  "php": {
+    "8.0.30": {
+      "syntax": 638,
+      "new_deprecations": 0,
+      "actual_route_gates": 462,
+      "actual_components": 65,
+      "main_seo_asset_regression": 567,
+      "blog_cases": 581,
+      "sri": 3934
+    },
+    "8.4.29": {
+      "syntax": 638,
+      "existing_deprecations": 26,
+      "new_deprecations": 0,
+      "actual_route_gates": 462,
+      "actual_components": 65,
+      "main_seo_asset_regression": 567,
+      "blog_cases": 581,
+      "sri": 3934
+    }
+  },
+  "next_export": 527,
+  "js_syntax": 25,
+  "apache": {
+    "version": "2.4.71",
+    "exact_get_head": 180,
+    "revision_sha_checks": 82,
+    "cache_valid_invalid_checks": 30,
+    "historical_bridge_redirects": 2,
+    "private_denials": 3,
+    "prior_media_aliases": 2,
+    "total": 299
+  },
+  "browser": {
+    "version": "151.0.7922.34",
+    "radix_activated": true,
+    "radix_trigger": true,
+    "lightbox_opened": true,
+    "old_lazy_aliases": 4,
+    "external_network_blocked": true
+  },
+  "zip": {
+    "patch_bytes": 816871,
+    "rollback_bytes": 816200,
+    "crc": true,
+    "replay_exact": true,
+    "rollback_replay_exact": true
+  },
+  "production_deploy": false
+}
