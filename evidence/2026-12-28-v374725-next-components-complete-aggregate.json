@@ -1,0 +1,59 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.24",
+  "candidate": "3.7.47.25",
+  "state": "locally validated candidate; not installed",
+  "qa": {
+    "php_cli": "8.0.30 verified official source",
+    "node": "24.24.0",
+    "next": "16.5.1",
+    "react": "19.2.1",
+    "real_static_export_routes": 462,
+    "real_static_export_components": 64,
+    "total_reexported": 526,
+    "all_stored_entries_verified": 653,
+    "other_existing_entries_guard_covered": 127,
+    "other_route_locale_cases": 133,
+    "other_route_main_seo_parity": 133,
+    "route_dom_parity": 462,
+    "route_bridge_gate_pass": 462,
+    "route_full_main_seo_parity": 462,
+    "synthetic_dynamic_slot_parity": 462,
+    "negative_route_guards": 9,
+    "component_baseline_probe_route_cases": 56,
+    "component_direct_hero_cases": 24,
+    "component_synthetic_home_and_invalid_compare_cases": 2,
+    "enhanced_hero_fallback_cases": 2,
+    "component_coverage": 64,
+    "negative_component_guards": 16,
+    "paired_desktop_mobile_geometry_pixel_parity": 70,
+    "paired_js_interaction_cases": 14,
+    "browser": "Chrome for Testing 151.0.7922.34",
+    "php_lint": 2,
+    "provider_calls": 0,
+    "production_changes": 0,
+    "limits": [
+      "All provider data synthetic or absent; no production provider calls or data verification.",
+      "Component symbolic models first validated against current PHP fallback in explicit cases, then actual Next build.",
+      "Known Hero flags/emphasis use exact PHP fallback; no forced activation.",
+      "Visual replay isolated, JS tests limited to Home menu and Compare picker."
+    ]
+  },
+  "files_replaced": 16,
+  "files_added": 0,
+  "files_removed": 0,
+  "archives": [
+    {
+      "name": "DealFinder-v3.7.47.25-PATCH-DA-v3.7.47.24.zip",
+      "size": 132420,
+      "sha256": "f64d2d91abeeb9ed75abc16dcbd84770f7463f77cec36cc87ec55d9506767afb"
+    },
+    {
+      "name": "DealFinder-v3.7.47.25-ROLLBACK-A-v3.7.47.24.zip",
+      "size": 133935,
+      "sha256": "b019249916c4ae684f5c443f17616d7ef608209139c44c7b0f3c95411a4c5772"
+    }
+  ],
+  "source_file_count": 1755,
+  "scope": "526 actual Next exports; 127 existing entries verified; standard Hero fragment excluded only for enhanced flag/emphasis fields. No changes to worker/provider/DB/cache/JS/CSS/routes."
+}
