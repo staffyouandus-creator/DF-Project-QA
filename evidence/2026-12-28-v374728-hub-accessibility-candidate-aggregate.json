@@ -4,8 +4,8 @@
   "scope": "Phase 7 targeted Hub text contrast and accessible names; no layout or commercial logic changes",
   "initial_portal_scan": {
     "scenarios": 39,
-    "automated_wcag22_a_aa_detected_violations": 0,
-    "manual_review_required": true
+    "manual_review_required": true,
+    "automated_wcag_2_0_2_1_a_aa_detected_violations": 0
   },
   "hub": {
     "axe_core": "4.14.1",
@@ -24,11 +24,15 @@
       "keyboard_menu_pass": 56,
       "js_error_scenarios": 0,
       "correct_language": 56,
-      "correct_theme": 56
+      "correct_theme": 56,
+      "baseline_no_overflow": 28,
+      "geometry_parity": 56,
+      "unchanged_overflow_observations": 28
     },
     "removed_redundant_store_labels": 185,
     "affected_content_files": 65,
-    "actual_hub_route_render_pairs": 21
+    "actual_hub_route_render_pairs": 21,
+    "axe_rules": "WCAG 2.0 and 2.1 A/AA tags"
   },
   "regression": {
     "real_next_exports": 527,
@@ -51,6 +55,7 @@
   "limits": [
     "axe automated detection is not WCAG conformance; incomplete/manual-review nodes remain",
     "Offline fixture and sample representative extension detail, no claim of actual production install",
-    "No change to Hub independent version, links, provider, credentials, DB/cache/Worker, quotas or deployment"
+    "No change to Hub independent version, links, provider, credentials, DB/cache/Worker, quotas or deployment",
+    "28 mobile detail/webapp scenarios had pre-existing viewport overflow in this network-isolated fixture; geometry is identical before and after. Investigate actual rendered live pages separately; not claimed fixed by this targeted patch."
   ]
 }
