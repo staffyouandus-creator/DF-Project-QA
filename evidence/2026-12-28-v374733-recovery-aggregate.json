@@ -1,0 +1,21 @@
+{
+  "release": "3.7.47.33",
+  "observed_at_cet": "2026-12-28T16:38:00+01:00",
+  "owner_reported_stabilization_without_rollback": true,
+  "owner_previously_reported_old_directory_removal": true,
+  "rollback_applied": false,
+  "passive_route_locale_pairs": 84,
+  "checks_passed": 84,
+  "http_200": 77,
+  "http_404": 7,
+  "http_500": 0,
+  "version_33_all": 84,
+  "main_footer_complete_all": true,
+  "prior_incident_cause_unverified": true,
+  "source_only_files": 1752,
+  "source_only_delta_bytes": -1130,
+  "legacy_modules_retired_owner_reported": 3,
+  "private_physical_deletions_not_publicly_verifiable": true,
+  "provider_refresh_forced": false,
+  "production_mutation_by_assistant": false
+}
