@@ -1,0 +1,48 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.23",
+  "candidate": "3.7.47.24",
+  "state": "locally validated candidate; not installed",
+  "qa": {
+    "php_cli": "8.0.30 verified official source",
+    "node": "24.24.0",
+    "next": "16.5.1",
+    "react": "19.2.1",
+    "real_static_export_routes": 462,
+    "php_reference_capture": 462,
+    "fragment_dom_parity": 462,
+    "bridge_gate_pass": 462,
+    "full_route_main_seo_parity": 462,
+    "synthetic_dynamic_slot_parity": 462,
+    "negative_gate_cases": 9,
+    "additional_route_locale_pairs": 84,
+    "additional_assertions": 505,
+    "browser": "Chrome for Testing 151.0.7922.34",
+    "paired_desktop_mobile_geometry_and_hero_pixel_parity": 56,
+    "php_lint": 1,
+    "provider_calls": 0,
+    "production_changes": 0,
+    "limits": [
+      "Empty-snapshot offline fixture; dynamic slot checks use synthetic markup.",
+      "Browser visual tests without client JS; unchanged JS assets, no live interactions certified.",
+      "64 other component entries remain deliberately untouched; Next realignment continues in next tranche."
+    ]
+  },
+  "files_replaced": 7,
+  "files_added": 0,
+  "files_removed": 0,
+  "archives": [
+    {
+      "name": "DealFinder-v3.7.47.24-PATCH-DA-v3.7.47.23.zip",
+      "size": 119101,
+      "sha256": "542a7a2bec4afaa7824e3b4355851629f464f4d90f07f15a46bffb7cd37a2085"
+    },
+    {
+      "name": "DealFinder-v3.7.47.24-ROLLBACK-A-v3.7.47.23.zip",
+      "size": 119038,
+      "sha256": "dc31716fdaeff5470f1a4c8918db07ff4bf0e9e97334e6178f7c1f5b384e6f6f"
+    }
+  ],
+  "source_file_count": 1755,
+  "scope": "actual re-export of route-level static fragments; existing guarded fallback unchanged. Smart Search diagnostics preserved. No production/provider requests during QA."
+}
