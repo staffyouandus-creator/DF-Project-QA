@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.22",
+  "scope": "offline read-only inventory and digest validation; operational report reviewed privately",
+  "next": {
+    "bundles": 12,
+    "entries": 653,
+    "entry_digests_valid": 653,
+    "sidecar_hashes_valid": 11,
+    "embedded_bundle_hash_valid": 1,
+    "shared_fingerprint_mismatch": {
+      "category_detail": 252,
+      "collection_detail": 196,
+      "offers_seasonal": 14,
+      "total": 462
+    },
+    "component_source_digest_mismatch": {
+      "home": 16,
+      "blog": 17,
+      "compare": 7,
+      "hero": 24,
+      "total": 64
+    },
+    "other_entries_runtime_selection_not_certified": 127,
+    "search_reference_matches_legacy_static_slice": true,
+    "php_runtime_test": false,
+    "next_build": false,
+    "visual_parity_test": false,
+    "production_test": false
+  },
+  "worker": {
+    "report_reviewed": true,
+    "error_status": "503 intermittent",
+    "classification": "origin-side status confirmed; exact cause unresolved",
+    "raw_diagnostic_not_published": true,
+    "receipt_required_for_correlation": true
+  },
+  "changes": {
+    "source": 0,
+    "production": 0,
+    "worker": 0,
+    "db": 0,
+    "cache": 0
+  },
+  "conclusion": "Fail-closed expected; regenerate real static export from current PHP references and validate parity, do not edit digests to bypass checks. No new release."
+}
