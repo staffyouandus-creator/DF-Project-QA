@@ -1,0 +1,49 @@
+{
+  "reference": "3.7.47.37",
+  "mode": "temporary metadata-only diagnostic, not release",
+  "reference_files": 1741,
+  "known_retired_paths": 164,
+  "source_release_targets_absent": 148,
+  "source_schema_files_retained": 25,
+  "api_contract_directories_retained": 1,
+  "changed_existing_php_files": 3,
+  "new_permanent_files": 0,
+  "activation_bytes": 56140,
+  "deactivation_bytes": 30640,
+  "activation_replay_exact": true,
+  "deactivation_replay_exact": true,
+  "owner_only_verified_mfa": true,
+  "authentication_core_and_version_unchanged": true,
+  "read_only_metadata_no_hash_or_contents": true,
+  "limits": {
+    "entries": 40000,
+    "depth": 48,
+    "seconds": 12
+  },
+  "runtimes": {
+    "8.0.30": {
+      "syntax": 3,
+      "security_gates": 9,
+      "clean_reference_files": 1741,
+      "known_retired_fixture": 2,
+      "unknown_candidates_fixture": 7,
+      "sensitive_names_redacted_fixture": 3,
+      "symlinks_not_followed_fixture": 1,
+      "metadata_delta_cases": 2,
+      "role_visibility_cases": 2
+    },
+    "8.4.29": {
+      "syntax": 3,
+      "security_gates": 9,
+      "clean_reference_files": 1741,
+      "known_retired_fixture": 2,
+      "unknown_candidates_fixture": 7,
+      "sensitive_names_redacted_fixture": 3,
+      "symlinks_not_followed_fixture": 1,
+      "metadata_delta_cases": 2,
+      "role_visibility_cases": 2
+    }
+  },
+  "owner_delivery": "activation and restoration provided; user controls deployment, export and restoration",
+  "live_inventory_pending": true
+}
