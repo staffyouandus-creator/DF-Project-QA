@@ -1,0 +1,13 @@
+{
+  "release": "3.7.47.37",
+  "time": "2026-12-28T19:35:41+01:00",
+  "owner_confirmed": {
+    "legacy_admin_duplicates_removed": 17,
+    "admin_normal": true,
+    "temporary_root_inventory_deactivated": true
+  },
+  "previous_authenticated_css_http_200": 5,
+  "previous_authenticated_js_http_200": 3,
+  "private_configuration_published": false,
+  "scope": "Owner-confirmed post-cleanup. No anonymous probes of protected assets."
+}
