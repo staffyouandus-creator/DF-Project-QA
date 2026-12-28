@@ -1,0 +1,31 @@
+{
+  "release": "3.7.47.36",
+  "third_check": {
+    "started_utc": "2026-12-28T17:19:28.267179+00:00",
+    "ended_utc": "2026-12-28T17:21:17.319801+00:00",
+    "asset_checks": {
+      "old_new": 90,
+      "revision_queries": 82,
+      "http_200_sha256_exact_no_redirect": 172,
+      "bytes": 7874094,
+      "errors": 0
+    },
+    "pages": {
+      "http_200": 18,
+      "version_36": 16,
+      "version_35": 0,
+      "hub_9_4_0": 2,
+      "expected_404": 2,
+      "http_500": 0
+    },
+    "cache_observed": {
+      "max-age=86400": 68,
+      "max-age=604800": 14
+    },
+    "bridge_redirects_expected": 2,
+    "admin_anonymous_status": 401
+  },
+  "two_aligned_spaced_checks": true,
+  "provider_acquisition": false,
+  "next": "Owner given exact 45-file removal authorization, no directories; post-cleanup test pending"
+}
