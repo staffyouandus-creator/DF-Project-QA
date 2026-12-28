@@ -1,0 +1,29 @@
+{
+  "release": "3.7.47.37",
+  "owner_installation_confirmed_cet": "2026-12-28T18:26:56+01:00",
+  "first_check": {
+    "started_utc": "2026-12-28T17:28:02.247146+00:00",
+    "ended_utc": "2026-12-28T17:29:10.931849+00:00",
+    "pages": {
+      "http_200": 18,
+      "portal_37": 16,
+      "hub_9_4_0": 2,
+      "expected_404": 2,
+      "http_500": 0
+    },
+    "anonymous_admin": {
+      "asset_old_new_get_head": 68,
+      "entrypoints": 3,
+      "expected_401_challenge": 71,
+      "cache_observed": {
+        "missing": 37,
+        "max-age=14400": 34
+      },
+      "frame_robots_headers_not_seen_on_401": 71
+    },
+    "prior_alias_sample_sha256_exact": 16
+  },
+  "authenticated_asset_bytes": "verified in local simulation only; production owner UI check",
+  "provider_acquisition": false,
+  "next": "Second spaced check before exact removal"
+}
