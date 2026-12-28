@@ -1,0 +1,57 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.29 accepted phase 7",
+  "candidate": "3.7.47.30",
+  "scope": "approved /offerte/cat/ pilot; candidate not yet installed",
+  "source": {
+    "files": 1756,
+    "bytes": 71607585,
+    "replacements": 19,
+    "additions": 4,
+    "deletions": 0
+  },
+  "qa": {
+    "php": "8.0.30",
+    "php_lint": 648,
+    "next_actual_exports": 528,
+    "next_route_exports": 462,
+    "next_components": 66,
+    "next_route_gates": 462,
+    "main_seo_parity_routes": 462,
+    "actual_php_route_cases": 294,
+    "category_projection_cases": 252,
+    "markets": 7,
+    "page_locale_pairs": 105,
+    "sri_verified": 700,
+    "synthetic_cards_per_market": 48,
+    "responsive_replays": 56,
+    "overflow_count": 0,
+    "page_errors": 0,
+    "keyboard_locale_transitions": 14,
+    "reciprocal_mode_tests": 2,
+    "axe_main_cases": 28,
+    "axe_detected_violations": 0,
+    "axe_incomplete_nodes": 3108,
+    "axe_limitation": "Manual theme DOM attribute and synthetic product fixtures; automatic findings not certification."
+  },
+  "pilot": {
+    "robots": "noindex,follow",
+    "sitemap_unchanged": true,
+    "provider_requests": 0,
+    "commercial_data_in_evidence": false,
+    "no_new_refresh_or_db_write": true,
+    "production_unchanged": true
+  },
+  "packaging": {
+    "dos_crc_relative_paths_no_extra_manifest_last": true,
+    "replay_patch_exact": true,
+    "replay_rollback_exact_after_removal_four_new_files": true,
+    "patch_entries": 23,
+    "patch_bytes": 174589,
+    "patch_sha256": "78b214af7087ba72ea0accb9d171fd0fb727f6b7fe157ca0d6b2b86e0b6f3560",
+    "rollback_entries": 19,
+    "rollback_bytes": 166729,
+    "rollback_sha256": "b64bd353197f3419612d22700aa660336226ebe0ae2bde4d976adbb527703176"
+  },
+  "pending": "Owner manual installation and live/operational verification; no deletion during install."
+}
