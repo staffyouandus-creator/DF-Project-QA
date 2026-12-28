@@ -1,0 +1,103 @@
+{
+  "release": "3.7.47.38",
+  "base": "3.7.47.37 corrected; owner accepted 19:35 CET",
+  "scope": [
+    "Home editorial path",
+    "category contextual links to published localized Blog articles",
+    "Offers existing buying advice"
+  ],
+  "source_files": 1742,
+  "delta": {
+    "replace": 14,
+    "add": 1,
+    "retire": 0
+  },
+  "next_export": 527,
+  "php_lint": {
+    "8.0.30": {
+      "lint": 639,
+      "existing_deprecations": 0,
+      "new_deprecations": 0
+    },
+    "8.4.29": {
+      "lint": 639,
+      "existing_deprecations": 26,
+      "new_deprecations": 0
+    }
+  },
+  "actual_route_gates_per_runtime": 462,
+  "actual_component_gates_per_runtime": 64,
+  "runtime_tests": {
+    "8.0.30": {
+      "route_parity_outside_approved_changes": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "302": 132,
+          "404": 152
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "editorial": {
+        "category_locale_cases": 252,
+        "context_blocks": 32,
+        "links": 91,
+        "unique_targets_200_canonical_title": 56,
+        "home_offer_locales": 7
+      }
+    },
+    "8.4.29": {
+      "route_parity_outside_approved_changes": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "302": 132,
+          "404": 152
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "editorial": {
+        "category_locale_cases": 252,
+        "context_blocks": 32,
+        "links": 91,
+        "unique_targets_200_canonical_title": 56,
+        "home_offer_locales": 7
+      }
+    }
+  },
+  "fallback": {
+    "8.0.30": {
+      "cases": 28,
+      "exact_dom": true
+    },
+    "8.4.29": {
+      "cases": 28,
+      "exact_dom": true
+    }
+  },
+  "browser": {
+    "cases": 20,
+    "all_pass": true
+  },
+  "patch_and_rollback_exact_replay": true,
+  "private_config_files": 0,
+  "physical_deletions_required": 0,
+  "live_status": "candidate delivered; installation not yet confirmed",
+  "no_provider_network": true
+}
