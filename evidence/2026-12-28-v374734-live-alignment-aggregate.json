@@ -1,0 +1,23 @@
+{
+  "date": "2026-12-28",
+  "time_cet": "17:26-17:27",
+  "release": "3.7.47.34",
+  "owner_confirmation": {
+    "physical_release_manifest": "3.7.47.34",
+    "admin_portal_blog": "3.7.47.34",
+    "php": "8.4.29",
+    "source": "owner screenshots, redacted aggregate only"
+  },
+  "passive_http": {
+    "requests": 18,
+    "http_200": 15,
+    "http_404_expected": 3,
+    "http_500": 0,
+    "version_34": 15,
+    "version_33": 0,
+    "empty": 0,
+    "provider_acquisition": false
+  },
+  "root_cause": "not established",
+  "next": "3.7.47.35 patch delivered for owner installation; no legacy removal until two spaced checks"
+}
