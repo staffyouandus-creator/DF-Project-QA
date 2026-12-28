@@ -1,0 +1,27 @@
+{
+  "release": "3.7.47.37",
+  "owner_cleanup_and_ui_confirmation_cet": "2026-12-28T18:36:04+01:00",
+  "post_cleanup": {
+    "started_utc": "2026-12-28T17:36:10.884597+00:00",
+    "ended_utc": "2026-12-28T17:37:24.068412+00:00",
+    "pages": {
+      "http_200": 18,
+      "portal_37": 16,
+      "hub_9_4_0": 2,
+      "expected_404": 2,
+      "http_500": 0
+    },
+    "anonymous_admin": {
+      "asset_old_new_get_head": 68,
+      "entrypoints": 3,
+      "expected_401_challenge": 71,
+      "cache_observed_missing": 71,
+      "frame_robots_headers_not_seen_on_401": 71
+    },
+    "prior_alias_sample_sha256_exact": 16
+  },
+  "cumulative_admin_401": 213,
+  "authenticated_asset_bytes": "verified in local simulation only; production owner UI check",
+  "provider_acquisition": false,
+  "physical_removal": "owner confirmed; actual ROOT audit pending"
+}
