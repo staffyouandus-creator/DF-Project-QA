@@ -1,0 +1,73 @@
+{
+  "baseline": "3.7.47.25",
+  "candidate": "3.7.47.26",
+  "date": "2026-12-28",
+  "status": "candidate_offline_tests_passed_not_installed",
+  "source_only_files": 1751,
+  "replacements": 12,
+  "additions": 0,
+  "deletions": 0,
+  "next": {
+    "real_exports": 526,
+    "routes": {
+      "category": 252,
+      "collection": 196,
+      "seasonal": 14
+    },
+    "components": {
+      "home": 16,
+      "blog": 17,
+      "compare": 7,
+      "hero": 24
+    },
+    "unchanged_existing_verified": 127,
+    "total_verified": 653,
+    "route_gate_pass": 462,
+    "dynamic_slot_pass": 462,
+    "route_main_seo_parity": 462,
+    "component_route_probe_pass": 56,
+    "component_entries_covered": 64,
+    "hero_standard_probe_pass": 24,
+    "hero_enhanced_fallback_pass": 2,
+    "synthetic_extra_probes": 2,
+    "other_route_locale_probes": 133,
+    "other_route_locale_main_seo_parity": 133,
+    "negative_component_fallbacks": 16,
+    "negative_route_fallbacks": 9
+  },
+  "frontend": {
+    "product_bundle_before_bytes": 589487,
+    "product_bundle_after_bytes": 220532,
+    "estimated_gzip_before": 108345,
+    "estimated_gzip_after": 70032,
+    "react_notices_preserved": 5,
+    "lucide_notice_preserved": true,
+    "php_lint_pass": 3,
+    "js_syntax_pass": 1,
+    "paired_visual_desktop_mobile": 70,
+    "paired_menu_compare_interaction": 14,
+    "route_locale_pairs": 105,
+    "main_seo_equal": 105,
+    "asset_declarations_delta_exact": 105,
+    "sri_verified": 700,
+    "quick_inclusions_removed": 56,
+    "paired_browser_cases": 14,
+    "actual_product_replacements_each_implementation": 42,
+    "share_parity": 14,
+    "guest_favorite_no_write": 14,
+    "carousel_parity": 28,
+    "provider_calls_real": 0
+  },
+  "qa_toolchain": {
+    "php": "8.0.30",
+    "next": "16.5.1",
+    "react": "19.2.1",
+    "esbuild": "0.27.0",
+    "chromium": "151.0.7922.34"
+  },
+  "package_roundtrip_verified": true,
+  "no_new_provider_requests": true,
+  "production_changes": 0,
+  "db_cache_worker_config_unchanged": true,
+  "phase_7_started": false
+}
