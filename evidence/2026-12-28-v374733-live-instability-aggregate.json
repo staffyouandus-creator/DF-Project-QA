@@ -1,0 +1,22 @@
+{
+  "release": "3.7.47.33",
+  "state": "live_instability_reported_rollback_requested_not_confirmed",
+  "owner_reported_old_directory_removal": true,
+  "owner_confirmed_rollback_not_applied_at_162925": true,
+  "worker_or_cache_cause_unverified": true,
+  "initial_passive_routes": 12,
+  "initial_expected_http": 12,
+  "assets_55_checked": 55,
+  "assets_all_pass": true,
+  "recheck_route_locale_pairs": 84,
+  "expected_status_version_structure_pass": 79,
+  "http200": 74,
+  "http404": 7,
+  "http500": 2,
+  "empty_html_response": 1,
+  "mixed_older_release_responses_within_recheck": 4,
+  "rollback_target": "3.7.47.32",
+  "rollback_restore_old_paths_keep_new_paths": true,
+  "provider_refresh_forced": false,
+  "production_mutation_by_assistant": false
+}
