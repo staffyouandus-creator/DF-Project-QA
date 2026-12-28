@@ -1,0 +1,56 @@
+{
+  "release": "3.7.47.28",
+  "status": "candidate_not_installed",
+  "scope": "Phase 7 targeted Hub text contrast and accessible names; no layout or commercial logic changes",
+  "initial_portal_scan": {
+    "scenarios": 39,
+    "automated_wcag22_a_aa_detected_violations": 0,
+    "manual_review_required": true
+  },
+  "hub": {
+    "axe_core": "4.14.1",
+    "chromium": "151.0.7922.34",
+    "locales": 7,
+    "light_dark": true,
+    "fixture_scenarios": {
+      "scenarios": 56,
+      "baseline_violation_occurrences": 280,
+      "baseline_scenarios_with_violations": 56,
+      "candidate_scenarios_with_violations": 0,
+      "candidate_violation_occurrences": 0,
+      "automated_passes": 1522,
+      "manual_review_nodes": 6260,
+      "no_overflow": 28,
+      "keyboard_menu_pass": 56,
+      "js_error_scenarios": 0,
+      "correct_language": 56,
+      "correct_theme": 56
+    },
+    "removed_redundant_store_labels": 185,
+    "affected_content_files": 65,
+    "actual_hub_route_render_pairs": 21
+  },
+  "regression": {
+    "real_next_exports": 527,
+    "route_exports": 462,
+    "hub_exports": 65,
+    "other_entries_verified": 126,
+    "total_next_entries": 653,
+    "hub_bridge_reference_matches": 105,
+    "full_route_main_seo_parity": 462,
+    "sample_page_locale_main_seo_asset_parity": 105,
+    "sri_verified": 700,
+    "php_lint": "645/645 PHP 8.0.30",
+    "patch_entries": 76,
+    "rollback_entries": 76,
+    "local_full_tree_rollback_equal": true,
+    "source_files": 1752,
+    "source_bytes": 71585514,
+    "real_provider_calls": 0
+  },
+  "limits": [
+    "axe automated detection is not WCAG conformance; incomplete/manual-review nodes remain",
+    "Offline fixture and sample representative extension detail, no claim of actual production install",
+    "No change to Hub independent version, links, provider, credentials, DB/cache/Worker, quotas or deployment"
+  ]
+}
