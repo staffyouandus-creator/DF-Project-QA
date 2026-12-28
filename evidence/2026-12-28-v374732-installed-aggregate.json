@@ -1,0 +1,13 @@
+{
+  "release": "3.7.47.32",
+  "owner_installation_cleanup_confirmation": true,
+  "observed_live_route_locale_pairs": 49,
+  "http_200": 49,
+  "footer_matching": 49,
+  "homepage_quick_carousel": 7,
+  "retired_pilot_links_absent": true,
+  "legacy_redirect_head_301_observed": true,
+  "retired_public_css_and_js_404": 2,
+  "private_deletion_owner_report_not_independently_visible": true,
+  "owner_requested_redirect_removal_next_release": true
+}
