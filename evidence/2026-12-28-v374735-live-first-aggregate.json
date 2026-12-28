@@ -1,0 +1,24 @@
+{
+  "release": "3.7.47.35",
+  "owner_installation_confirmed_cet": "2026-12-28T17:41:52+01:00",
+  "first_check": {
+    "started_utc": "2026-12-28T16:42:53.810013+00:00",
+    "ended_utc": "2026-12-28T16:44:02.368560+00:00",
+    "image_checks": {
+      "old_urls": 70,
+      "new_urls": 70,
+      "http_200_sha256_exact_no_redirect": 140,
+      "bytes": 18117162,
+      "errors": 0
+    },
+    "pages": {
+      "initial_http_200": 12,
+      "expected_404": 2,
+      "supplemental_version_checks": 12,
+      "version_35": 12,
+      "http_500": 0
+    }
+  },
+  "provider_acquisition": false,
+  "next": "Second spaced check before manual removal; no removal authorization yet"
+}
