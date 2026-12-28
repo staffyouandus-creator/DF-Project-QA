@@ -1,0 +1,52 @@
+{
+  "release": "3.7.47.28",
+  "status": "owner_confirmed_installed",
+  "owner_confirmation": "2026-12-28 12:19 CET",
+  "reconstructed_source": {
+    "files": 1752,
+    "bytes": 71585514,
+    "archive_hashes_verified": 7,
+    "tree_verified": true
+  },
+  "passive_live": {
+    "portal_page_locale_samples": 75,
+    "hub_routes": 105,
+    "hub_home": 7,
+    "hub_extension_detail": 91,
+    "hub_webapp": 7,
+    "http_200": 180,
+    "language_canonical_h1_title_jsonld_match": 180,
+    "portal_version_match": 75,
+    "hub_accessibility_revision_and_language_labels_match": 105,
+    "store_links_with_redundant_label_removed": 185,
+    "local_asset_urls": 53,
+    "exact_source_sha256": 53,
+    "sri_unique": 10,
+    "sri_declarations": 565,
+    "jsonld_valid": 257,
+    "trends_snapshot_cells": 19,
+    "trends_editorial_cells": 44,
+    "trends_market_selection": {
+      "IT": 3,
+      "UK": 3,
+      "DE": 3,
+      "FR": 3,
+      "ES": 3,
+      "NL": 3,
+      "PL": 1
+    }
+  },
+  "mobile_diagnosis": {
+    "representative_live_pages_replayed": 2,
+    "viewport_css_px": 390,
+    "root_width_before": 634,
+    "root_width_experimental_fix": 390,
+    "cause": "unintended literal escape before CSS rule suppresses section containment",
+    "no_live_change": true
+  },
+  "limits": [
+    "Passive HTML/asset observations; no commercial data collected or provider calls, no live database, files, authenticated Admin or worker state inspected.",
+    "Trends availability markers only; data freshness and Search Console not independently verified.",
+    "User confirmation is not proof of all private server file hashes. Phase 7 ongoing."
+  ]
+}
