@@ -1,0 +1,42 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.30",
+  "owner_pdf_footer": "v3.7.47.30",
+  "passive_http_200": 63,
+  "footer_v30": 63,
+  "markets": [
+    "IT",
+    "UK",
+    "DE",
+    "FR",
+    "ES",
+    "NL",
+    "PL"
+  ],
+  "offer_cat_cards": [
+    35,
+    33,
+    32,
+    25,
+    26,
+    26,
+    0
+  ],
+  "groups": [
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    0
+  ],
+  "noindex_canonical_checked": 7,
+  "quick_cards_per_page": 9,
+  "mode_tabs": 2,
+  "no_duplicate_product_links": true,
+  "max_cards_group": 4,
+  "max_cards_page": 48,
+  "commercial_payload_published": false,
+  "scope": "Owner supplied feedback, not final pilot acceptance; passive observation only."
+}
