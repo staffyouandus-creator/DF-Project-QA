@@ -1,0 +1,144 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.25",
+  "state": "6-bis A/B read-only inventory; no source or production deletion",
+  "source_inventory": {
+    "source_tree": "7cb9eae5bde3a0c6ccfbcec885001353cc67cbbd",
+    "files": 1755,
+    "bytes": 72401982,
+    "types": {
+      "raster": {
+        "files": 815,
+        "bytes": 54828628
+      },
+      "PHP": {
+        "files": 644,
+        "bytes": 7409544
+      },
+      "JS": {
+        "files": 50,
+        "bytes": 3172532
+      },
+      "Next export": {
+        "files": 23,
+        "bytes": 2788182
+      },
+      "CSS": {
+        "files": 41,
+        "bytes": 2349403
+      },
+      "data/config": {
+        "files": 32,
+        "bytes": 1425090
+      },
+      "other": {
+        "files": 44,
+        "bytes": 255155
+      },
+      "vector": {
+        "files": 103,
+        "bytes": 94604
+      },
+      "font": {
+        "files": 3,
+        "bytes": 78844
+      }
+    },
+    "directories": {
+      "assets": {
+        "files": 461,
+        "bytes": 25624760
+      },
+      "search": {
+        "files": 451,
+        "bytes": 24579760
+      },
+      "app": {
+        "files": 679,
+        "bytes": 11501923
+      },
+      "hub": {
+        "files": 93,
+        "bytes": 8360870
+      },
+      "admin": {
+        "files": 21,
+        "bytes": 1654789
+      },
+      "compare": {
+        "files": 11,
+        "bytes": 320453
+      },
+      "blog": {
+        "files": 8,
+        "bytes": 208847
+      },
+      "developers": {
+        "files": 2,
+        "bytes": 76546
+      },
+      "(root)": {
+        "files": 9,
+        "bytes": 47562
+      },
+      "tools": {
+        "files": 9,
+        "bytes": 22076
+      },
+      "api": {
+        "files": 8,
+        "bytes": 2255
+      },
+      "forward": {
+        "files": 1,
+        "bytes": 1837
+      },
+      "account": {
+        "files": 1,
+        "bytes": 192
+      },
+      "favorites": {
+        "files": 1,
+        "bytes": 112
+      }
+    },
+    "text_files": 928,
+    "literal_reference_edges": 3009,
+    "unique_basename_candidate_edges": 350,
+    "dynamic_prefix_candidate_edges": 3640,
+    "ambiguous_basename_candidate_edges": 227,
+    "exact_duplicate_groups": 2,
+    "exact_duplicate_files": 9,
+    "theoretical_duplicate_bytes": 11906,
+    "visual_hash_candidate_groups": 136,
+    "no_literal_inbound": 525,
+    "raster_unreadable": 0
+  },
+  "live": {
+    "passive_public_routes_http200": 9,
+    "portal_footer_version_matched": 8,
+    "hub_independent": 1,
+    "ftp_inventory_available": false
+  },
+  "retirement_candidate": {
+    "files": 4,
+    "source_bytes": 436591,
+    "current_source_references_found": 0,
+    "public_http404": 4,
+    "active_replacements_http200": 2,
+    "owner_approval_required_before_source_alignment": true
+  },
+  "png_lossless_estimate": {
+    "images_examined": 76,
+    "smaller_in_memory": 55,
+    "bytes_saved_theoretical": 263852,
+    "pixels_identical": true,
+    "changed_on_server": 0
+  },
+  "limitations": [
+    "Source-only inventory distinct from physical production FTP.",
+    "Static graph underapproximates dynamic dependencies; no literal reference does not establish unused.",
+    "Visual hash groups are candidates, not byte-identical duplicates.",
+    "No deletions, deployment, provider requests beyond passive observation, DB or cache changes."
+  ]
+}
