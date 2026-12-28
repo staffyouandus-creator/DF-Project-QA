@@ -1,0 +1,43 @@
+{
+  "date": "2026-12-28",
+  "baseline": "3.7.47.22",
+  "status": "preliminary-read-only-diagnosis",
+  "continuity": {
+    "kit_integrity": "pass",
+    "source_file_count": 1755,
+    "source_manifest": "pass",
+    "production_version_observed": "3.7.47.22",
+    "owner_acceptance": "pending"
+  },
+  "worker_fixture": {
+    "cases": 8,
+    "passed": 8,
+    "upstream_statuses_simulated": [
+      204,
+      429,
+      503,
+      404,
+      302,
+      500
+    ],
+    "transport": "mocked",
+    "production_requests": 0,
+    "provider_requests": 0
+  },
+  "conclusions": [
+    "204 and 429 handled as normal completion; 503 as error.",
+    "Static review identifies distinct origin-side failure classes; no live root cause established."
+  ],
+  "limits": [
+    "Historical worker source tested, not deployed worker runtime.",
+    "No PHP runtime test in this checkpoint.",
+    "Existing operational report and sanitized evidence required for correlation."
+  ],
+  "changes": {
+    "source": 0,
+    "production": 0,
+    "database": 0,
+    "worker": 0,
+    "cache": 0
+  }
+}
