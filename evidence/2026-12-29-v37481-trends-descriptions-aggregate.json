@@ -1,0 +1,131 @@
+{
+  "release": "3.7.48.1",
+  "baseline": "3.7.48",
+  "source_files": 1742,
+  "modified": 10,
+  "added": 0,
+  "removed": 0,
+  "runtime_qa": {
+    "8.0.30": {
+      "lint": {
+        "lint": 639,
+        "existing_deprecations": 0,
+        "new_deprecations": 0
+      },
+      "route_regression": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "404": 152,
+          "302": 132
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "admin": {
+        "view_cases": 54,
+        "asset_declarations": 465,
+        "security_gate_cases": 19,
+        "all_passed": true
+      },
+      "description_data_cases": 21,
+      "description_cards": 189,
+      "next_runtime_detail_gates": 469,
+      "trends_fixture": {},
+      "trends_actual_entrypoint_synthetic": {}
+    },
+    "8.4.29": {
+      "lint": {
+        "lint": 639,
+        "existing_deprecations": 26,
+        "new_deprecations": 0
+      },
+      "route_regression": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "404": 152,
+          "302": 132
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "admin": {
+        "view_cases": 54,
+        "asset_declarations": 465,
+        "security_gate_cases": 19,
+        "all_passed": true
+      },
+      "description_data_cases": 21,
+      "description_cards": 189,
+      "next_runtime_detail_gates": 469,
+      "trends_fixture": {},
+      "trends_actual_entrypoint_synthetic": {}
+    }
+  },
+  "next": {
+    "version": "16.5.1",
+    "build_real": true,
+    "routes": {
+      "category": 252,
+      "collection": 196,
+      "seasonal": 14,
+      "category-index": 7
+    },
+    "components": {
+      "home": 16,
+      "blog": 17,
+      "compare": 7,
+      "hero": 24,
+      "search": 1
+    },
+    "fingerprints": {
+      "collection": "4fe7a4f3b43dc430c539a83115d3f6cd8d7f7cc33c0cfe6782146798b02f94f5",
+      "category": "7c4612f22bd7d1f3dafe99d9a1e3efb7e273f936998874a0cdbc913515a2a05a",
+      "seasonal": "de42acbec0fc9505d17c64476b5549e799c9c2455725997fbd921cf99e58f855"
+    },
+    "total": 534
+  },
+  "browser": {
+    "version": "Google Chrome for Testing 151.0.7922.34",
+    "cases": 28,
+    "visible_descriptions": 252,
+    "page_errors": 0,
+    "mode": "synthetic, external requests intercepted"
+  },
+  "patch_crc_and_hash_verified": true,
+  "rollback_roundtrip_exact": true,
+  "source_tree": "2b19a46ce0ee104a0a57cfedd99153071ceca9dc",
+  "scope": "isolated offline fixtures; no new GitHub Actions run claimed",
+  "limits": [
+    "All new QA offline; real production Admin and post-install public check pending.",
+    "No acquisition, DB or provider change; commercial selection/condition service byte-identical to .48.",
+    "Fixture assets are synthetic."
+  ],
+  "description_cases": {
+    "locales": 7,
+    "collections": 9,
+    "scenarios": [
+      "strict",
+      "below",
+      "editorial fallback"
+    ],
+    "total_cards_checked": 378,
+    "one_visible_description_per_card": true,
+    "exact_non_description_markup_and_links": true
+  }
+}

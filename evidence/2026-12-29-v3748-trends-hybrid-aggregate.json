@@ -1,0 +1,154 @@
+{
+  "release": "3.7.48",
+  "baseline": "3.7.47.40",
+  "source_files": 1742,
+  "modified": 12,
+  "added": 0,
+  "removed": 0,
+  "runtime_qa": {
+    "8.0.30": {
+      "lint": {
+        "lint": 639,
+        "existing_deprecations": 0,
+        "new_deprecations": 0
+      },
+      "stress_projection": {
+        "rows": 12000,
+        "payload_bytes": 7064896,
+        "projection_s": 1.3256,
+        "peak_bytes": 178257920,
+        "cap_50": true
+      },
+      "route_regression": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "404": 152,
+          "302": 132
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "admin": {
+        "view_cases": 54,
+        "asset_declarations": 465,
+        "security_gate_cases": 19,
+        "all_passed": true
+      },
+      "next_runtime_detail_gates": 469,
+      "provider_primary_and_nonportal_equal": true,
+      "authority_unavailable_no_legacy_fallback": true,
+      "trends_fixture": {
+        "php": "8.0.30",
+        "mode": "fixture",
+        "checks": 238,
+        "markets": 7
+      },
+      "trends_actual_entrypoint_synthetic": {
+        "cells": 63,
+        "cells_with_products": 56,
+        "product_tiles": 112,
+        "cell_count_is_not_live": true
+      }
+    },
+    "8.4.29": {
+      "lint": {
+        "lint": 639,
+        "existing_deprecations": 26,
+        "new_deprecations": 0
+      },
+      "stress_projection": {
+        "rows": 12000,
+        "payload_bytes": 7064896,
+        "projection_s": 1.245,
+        "peak_bytes": 171966464,
+        "cap_50": true
+      },
+      "route_regression": {
+        "route_locale_pairs": 567,
+        "main_seo_equal": 567,
+        "asset_declarations_delta_exact": 567,
+        "sri_verified": 3934,
+        "quick_home_only": true
+      },
+      "blog": {
+        "blog_route_locale_cases": 581,
+        "matched": 581,
+        "status_counts": {
+          "200": 297,
+          "404": 152,
+          "302": 132
+        },
+        "published_future_unknown_archive_cases": true
+      },
+      "admin": {
+        "view_cases": 54,
+        "asset_declarations": 465,
+        "security_gate_cases": 19,
+        "all_passed": true
+      },
+      "next_runtime_detail_gates": 469,
+      "provider_primary_and_nonportal_equal": true,
+      "authority_unavailable_no_legacy_fallback": true,
+      "trends_fixture": {
+        "php": "8.4.29",
+        "mode": "fixture",
+        "checks": 238,
+        "markets": 7
+      },
+      "trends_actual_entrypoint_synthetic": {
+        "cells": 63,
+        "cells_with_products": 56,
+        "product_tiles": 112,
+        "cell_count_is_not_live": true
+      }
+    }
+  },
+  "next": {
+    "version": "16.5.1",
+    "build_real": true,
+    "routes": {
+      "category": 252,
+      "collection": 196,
+      "seasonal": 14,
+      "category-index": 7
+    },
+    "components": {
+      "home": 16,
+      "blog": 17,
+      "compare": 7,
+      "hero": 24,
+      "search": 1
+    },
+    "fingerprints": {
+      "collection": "d5fa69d7547e8463dcfd2bcf9e75fa476934eece2131ffc319c38ffe0dd167ab",
+      "category": "ae07840bdfc28016556044014c0750e7cf441fb32f716594c05ee3dccefa9be4",
+      "seasonal": "6fc5e8a3e50ec2a9408007720811d97ae8d49d3302f7a97b077aaf8d26cb6191"
+    },
+    "total": 534
+  },
+  "browser": {
+    "version": "Google Chrome for Testing 151.0.7922.34",
+    "cases": 28,
+    "javascript_errors": 0,
+    "all_pass": true,
+    "data": "synthetic, network intercepted"
+  },
+  "patch_crc_and_hash_verified": true,
+  "rollback_roundtrip_exact": true,
+  "source_tree": "445184307e0759a3d9bee61def3f4cbd38d4e759",
+  "scope": "isolated offline fixtures; no new GitHub Actions run claimed",
+  "limits": [
+    "DB MySQL live non accessibile; autorità SQL indisponibile testata in fail-closed con fixture, non simulata come prova transazionale live.",
+    "Copertura 56/63 esclusivamente fixture controllata; nessuna promessa di disponibilità reale.",
+    "Admin autenticato produzione richiede riscontro owner; test offline 54 viste e 19 gate per PHP."
+  ],
+  "official_header_links_preserved": 63
+}

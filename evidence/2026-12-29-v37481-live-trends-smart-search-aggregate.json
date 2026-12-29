@@ -1,0 +1,569 @@
+{
+  "release": "3.7.48.1",
+  "at_utc": "2026-12-29T08:17:58.117746+00:00",
+  "owner_confirmed_installation": true,
+  "public_observation_only": true,
+  "http_status_counts": {
+    "200": 20,
+    "404": 1
+  },
+  "http_500": 0,
+  "php_error": false,
+  "public_portal_versions": [
+    "Portaal v3.7.48.1",
+    "Portail v3.7.48.1",
+    "Portal v3.7.48.1",
+    "Portale v3.7.48.1"
+  ],
+  "cards": 63,
+  "descriptions": 63,
+  "with_products": 49,
+  "tiles": 190,
+  "coverage_pct": 77.8,
+  "by_collection": {
+    "deals": 7,
+    "coupons": 0,
+    "renewed": 0,
+    "resale": 7,
+    "best": 7,
+    "new": 7,
+    "movers": 7,
+    "wished": 7,
+    "gifted": 7
+  },
+  "tiles_by_collection": {
+    "deals": 28,
+    "coupons": 0,
+    "renewed": 0,
+    "resale": 22,
+    "best": 28,
+    "new": 28,
+    "movers": 28,
+    "wished": 28,
+    "gifted": 28
+  },
+  "rank_date_proof_by_collection": {
+    "deals": 0,
+    "coupons": 0,
+    "renewed": 0,
+    "resale": 0,
+    "best": 28,
+    "new": 28,
+    "movers": 0,
+    "wished": 0,
+    "gifted": 0
+  },
+  "no_discount_tiles_by_collection": {
+    "deals": 0,
+    "coupons": 0,
+    "renewed": 0,
+    "resale": 22,
+    "best": 0,
+    "new": 10,
+    "movers": 0,
+    "wished": 28,
+    "gifted": 2
+  },
+  "market_observations": {
+    "IT": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "UK": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 3,
+          "descriptions": 1,
+          "plain": 3,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 2,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "DE": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "FR": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 3,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "ES": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 2,
+          "descriptions": 1,
+          "plain": 2,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "NL": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 1,
+          "descriptions": 1,
+          "plain": 1,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 1,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    },
+    "PL": {
+      "cards": {
+        "deals": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "coupons": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "renewed": {
+          "source": "editorial",
+          "tiles": 0,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "resale": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "best": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 4
+        },
+        "new": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 4
+        },
+        "movers": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 0,
+          "verified_rank_or_date_badges": 0
+        },
+        "wished": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 4,
+          "verified_rank_or_date_badges": 0
+        },
+        "gifted": {
+          "source": "snapshot",
+          "tiles": 4,
+          "descriptions": 1,
+          "plain": 2,
+          "verified_rank_or_date_badges": 0
+        }
+      },
+      "smart_search_source": "amazon-autocomplete",
+      "smart_search_keyword_count": 24
+    }
+  },
+  "PL_below_threshold": {
+    "explicit": true,
+    "verified_discounts": [
+      12,
+      12,
+      5,
+      5
+    ]
+  },
+  "smart_search_native_markets": 7,
+  "smart_search_native_keywords_per_market": 24,
+  "limits": [
+    "Public HTML and HTTP only, not a proof of raw data, all private MySQL states or latest scheduler receipt.",
+    "Authenticated Admin owner-confirmed for .48; .48.1 owner confirms installation, no anonymous Admin probing.",
+    "Coupon deliberately editorial; Renewed zero in this sample; natural verification pending.",
+    "No additional provider calls, writes, artificial refresh, config changes or automatic deployment."
+  ]
+}
