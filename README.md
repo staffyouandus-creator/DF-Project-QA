@@ -1,5 +1,8 @@
 # DF-Project-QA — DealFinder Automated Testing & Quality Assurance
 
+**30/12/2026 — v3.7.48.13 ufficializzata stabile:** audit 775 sitemap, 186 pagine HTTP 200, 159 hero, 134 WebP, 78 layout Chromium replay. Release finale: 450 controlli superati, 28 Trends + 14 confronti, overlay/rollback 11 file esatti; verifica successiva 9/9 pagine pubbliche v3.7.48.13 e artwork verificato. Hub ed estensioni esclusi. [Evidenza aggregata](evidence/2026-12-30-v374813-stable-aggregate.json). Nessuna nuova esecuzione Actions, certificazione WCAG integrale, prova MySQL live o test dispositivi reali dichiarata. I record sotto sono storico.
+
+
 **Aggiornamento 29/12/2026, 09:18 CET — .48 e .48.1 installate:** QA locale sintetica in PHP 8.0.30/8.4.29 reali, Next 16.5.1 build effettivo, 534 frammenti, 469 gate per runtime, 639 lint, 567 coppie pagina/lingua, 581 casi Blog, 54 viste Admin/19 gate, 28 browser per release. .48: 238 assert Trends per runtime; .48.1: 378 card con una descrizione ciascuna, link e tessere preservati, 252 descrizioni visibili in 28 test browser. [QA .48](evidence/2026-12-29-v3748-trends-hybrid-aggregate.json), [QA .48.1](evidence/2026-12-29-v37481-trends-descriptions-aggregate.json), [live aggregato](evidence/2026-12-29-v37481-live-trends-smart-search-aggregate.json). Live: 20 HTTP 200 e 1 404 previsto; 49/63 con snapshot, 190 tessere, 63/63 descrizioni; Smart Search 7/7 con 24 keyword native. Nessuna nuova CI Actions dichiarata; nessun codice operativo, credenziale, screenshot owner o dato riservato pubblicato.
 
 

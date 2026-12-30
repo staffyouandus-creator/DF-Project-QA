@@ -1,0 +1,126 @@
+{
+  "release": "3.7.48.13",
+  "accepted_by_owner": "2026-12-30T16:09:59+01:00",
+  "source_files": 1749,
+  "source_tree": "b36ddba557d2f04167404fd2c7ef382ae0fdea5c",
+  "source_commit": "a4198e79038366b316905411feb78a28853f4faa",
+  "audit_baseline": {
+    "version": "3.7.48.12",
+    "sitemap_urls": 775,
+    "representative_public_http_200": 186,
+    "shared_hero": 159,
+    "source_webp_unique": 134,
+    "chromium_replay_layouts": 78,
+    "global_horizontal_overflows": 0
+  },
+  "release_qa": {
+    "checks": 450,
+    "failures": 0,
+    "trends_layouts": 28,
+    "other_hero_layouts": 14,
+    "php_lint_changed": 5,
+    "patch_files": 11,
+    "overlay_and_rollback_exact_files": 1749,
+    "contrast_sample_min": {
+      "h1": 7.93,
+      "description": 6.44,
+      "breadcrumb": 9.24
+    },
+    "method": "controlled replay of real public HTML and source assets, external requests blocked; not full WCAG certification"
+  },
+  "live": {
+    "checked_at": "2026-12-30T15:11:47.991917+00:00",
+    "method": "passive public GET Purpose/Sec-Purpose prefetch",
+    "results": [
+      {
+        "path": "/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/trends/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": true,
+        "sha256": null
+      },
+      {
+        "path": "/offerte/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/categorie/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/collezioni/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/brand/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/blog/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/search/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/compare/",
+        "status": 200,
+        "version": [
+          "3.7.48.13"
+        ],
+        "plum": false,
+        "sha256": null
+      },
+      {
+        "path": "/assets/img/portal/hero-art/trends-index.webp?v=8c7bbf4fd535",
+        "status": 200,
+        "version": [],
+        "plum": false,
+        "sha256": "8c7bbf4fd53589decc1a243357f6dd959bd5da17e794ef88e4b705dd5fe168e1"
+      }
+    ]
+  },
+  "scope": "Portal only; Hub and extension landings excluded; no new API calls, DB writes or deploy; no real device certification"
+}
